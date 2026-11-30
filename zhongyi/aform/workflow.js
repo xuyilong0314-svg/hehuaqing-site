@@ -263,7 +263,7 @@ export function renderStageForm(c,o,stage,ctx,h){
    '</div></div>':'<p class="small muted">这是学员保存的原始记录。评语可在「老师整理」填写。</p>';
   return '<form id="observation-form" class="panel observation-sheet quick-followup" data-id="'+esc(o?.id||'')+'">'+
    '<p id="stage-arrival" class="stage-arrival" role="status" tabindex="-1" hidden></p>'+
-   '<header class="followup-heading"><div><h2>第 3 天回访</h2><p>'+esc(c.name)+' · '+esc(status)+'</p></div>'+
+   '<header class="followup-heading"><div><h2 id="observation-entry">第 3 天回访</h2><p>'+esc(c.name)+' · '+esc(status)+'</p></div>'+
    (ctx.isOwner?'<button type="button" class="text-btn" data-open-paper-entry aria-controls="followup-record-details">补录纸质记录</button>':'')+
    '</header>'+followupReceipt(c,o,scheduledNext)+quickFollowupContext(c,ctx.previous)+disabledFields+
    feedback+execution+schedule+extra+'</fieldset>'+finish+'</form>';
@@ -282,7 +282,7 @@ export function renderStageForm(c,o,stage,ctx,h){
  </div>`;
  return '<form id="observation-form" class="panel observation-sheet" data-id="'+esc(o?.id||'')+'">'+
   '<p id="stage-arrival" class="stage-arrival" role="status" tabindex="-1" hidden></p>'+guide+shortcuts+
-  '<div class="form-top"><div><h2>'+stageName(stage)+'</h2><p>'+esc(c.name)+' · '+esc(c.code)+'<br>'+status+'</p></div>'+
+  '<div class="form-top"><div><h2 id="observation-entry">'+stageName(stage)+'</h2><p>'+esc(c.name)+' · '+esc(c.code)+'<br>'+status+'</p></div>'+
   recordingDate+'</div>'+disabledFields+recordingSource+execution+
   '<section class="form-section"><h3>'+(first?'首次体感评分 · A-01':'本次体感评分')+'</h3>'+ratingScale+'</section>'+
   photos+tongue+(ctx.weekReviewHTML?'</fieldset>'+ctx.weekReviewHTML+disabledFields:'')+

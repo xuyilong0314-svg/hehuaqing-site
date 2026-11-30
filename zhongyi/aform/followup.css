@@ -317,3 +317,89 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.due-queue {
+  max-inline-size: 47rem;
+  margin-inline: auto;
+  font-size: 1rem;
+}
+
+.due-queue-heading {
+  margin: 0 0 .75rem;
+}
+
+.due-queue-heading h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  line-height: 1.3;
+}
+
+.due-queue-heading p,
+.due-task-person small {
+  margin: .22rem 0 0;
+  color: var(--muted);
+}
+
+.due-queue-filters {
+  margin-bottom: .7rem;
+  padding: 0;
+  border: 0;
+}
+
+.due-queue-filters > summary {
+  display: list-item;
+  inline-size: fit-content;
+  min-block-size: 2.75rem;
+  padding: .65rem .25rem;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.due-queue-filters .filters {
+  margin: .3rem 0 .85rem;
+}
+
+.due-task-list {
+  display: grid;
+  gap: .65rem;
+}
+
+.due-task {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem 1rem;
+  min-block-size: 4.5rem;
+  padding: .75rem 1rem;
+  background: var(--white);
+  border: 1px solid #b8cbc0;
+  border-radius: .75rem;
+  overflow-wrap: anywhere;
+}
+
+.due-task-person strong,
+.due-task-person small {
+  display: block;
+}
+
+.due-task-person strong {
+  font-size: 1.1rem;
+}
+
+.due-task-person small {
+  font-size: .875rem;
+}
+
+.due-task-action {
+  color: var(--deep);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.due-task:is(:hover,:focus-visible),
+.due-queue-filters > summary:focus-visible {
+  outline: 2px solid #23614c;
+  outline-offset: 2px;
+}
