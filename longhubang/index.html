@@ -7,7 +7,7 @@
 <title>龙虎榜 · 活动计分工作台</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src wss://mdwbtgjyrdqfwupvadir.supabase.co; base-uri 'none'; form-action 'none'; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-0LNiSqrpa2uSL8BILeuQsU25MaLiB4yEcGGWAJSshjw='; style-src 'unsafe-inline'; connect-src wss://mdwbtgjyrdqfwupvadir.supabase.co; base-uri 'none'; form-action 'none'; img-src data:">
 
 <style>
   :root {
@@ -524,13 +524,17 @@
   .score-card .group-index { margin-right: 5px; padding: 1px 4px; border-radius: 3px; background: #523737; color: var(--gold); font-size: 11px; }
   .day-slots { grid-template-columns: repeat(auto-fit, minmax(min(70px, 100%), 1fr)); }
   .period, .batch-team { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
-  #web-login { min-height: 100dvh; display: grid; place-items: center; padding: 18px; }
+  #web-login, #web-launcher { min-height: 100dvh; display: grid; place-items: center; padding: 18px; }
+  body:has(#web-login:not([hidden]), #console:not([hidden]), #screen:not([hidden])) #web-launcher { display: none; }
   .web-login-panel { width: min(100%, 440px); padding: clamp(22px, 5vw, 40px); }
   .web-login-panel h1 { font-size: clamp(25px, 4vw, 36px); margin-bottom: 12px; }
   .web-login-panel p { color: var(--muted); margin: 0 0 14px; }
   .web-login-panel form, .web-login-panel label { display: grid; gap: 9px; }
   .web-login-panel form { gap: 15px; }
   #web-login-status { min-height: 1.4em; color: var(--peach, #ffbfaa); margin: 0; }
+  #web-login-status:not(:empty) { margin: 14px 0 0; }
+  #web-login-retry { width: 100%; margin-top: 12px; }
+  .web-login-panel:has(#web-login-retry:not([hidden])) #web-login-help { display: none; }
   .brand { min-width: 0; }
   #web-brand { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .mast-actions { flex-wrap: wrap; }
@@ -554,6 +558,13 @@
 </head>
 <body>
 
+<main id="web-launcher">
+  <section class="panel web-login-panel" aria-labelledby="web-launch-title">
+    <h1 id="web-launch-title">龙虎榜计分工作台</h1>
+    <a class="button primary" id="web-live-entry" href="https://www.hehuaqing.com/longhubang/?v=3">打开官网工作台</a>
+  </section>
+</main>
+
 <main id="web-login" hidden>
   <section class="panel web-login-panel">
     <h1 id="web-login-heading">工作人员登录</h1>
@@ -561,8 +572,9 @@
     <form id="web-login-form">
       <label>录分密码<input id="web-login-password" type="password" minlength="4" maxlength="64" autocomplete="current-password" required></label>
       <button id="web-login-submit" type="submit" class="button primary">登录录分后台</button>
-      <p id="web-login-status" role="status"></p>
     </form>
+    <p id="web-login-status" role="status"></p>
+    <button id="web-login-retry" type="button" class="button primary" hidden>在此窗口继续</button>
   </section>
 </main>
 <div id="console" hidden>
@@ -824,6 +836,7 @@
 </dialog>
 <input type="file" id="backup-file" accept=".json,application/json" hidden>
 <div id="toast" class="toast" role="status" hidden></div>
-<script type="module" src="./workspace-v3.js"></script>
+<script>if (location.protocol === "file:") location.replace(document.getElementById("web-live-entry").href);</script>
+<script type="module" src="./workspace-v3.js?v=3.1"></script>
 </body>
 </html>

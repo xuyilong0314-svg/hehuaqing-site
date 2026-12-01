@@ -1606,6 +1606,8 @@ import { eventDate, freshSettings, maxGroups, maxMembers, maxSessions, memberTot
     }
   }
 
+  class BoardInUseError extends Error {}
+
   async function enterWorkspace(key) {
     if (navigator.locks && !releaseBoardLock) {
       const acquired = await new Promise((resolve) => {
@@ -1618,7 +1620,7 @@ import { eventDate, freshSettings, maxGroups, maxMembers, maxSessions, memberTot
           });
         }).catch(() => resolve(false));
       });
-      if (!acquired) throw Error("此场次已在另一个录分窗口打开。");
+      if (!acquired) throw new BoardInUseError("此场次已在另一个录分窗口打开。请切回原窗口继续录分。");
     }
     vault = staffVault(key);
     const encrypted = await vault.get(storageKey);
@@ -1670,9 +1672,11 @@ import { eventDate, freshSettings, maxGroups, maxMembers, maxSessions, memberTot
     }
     const message = importLocalBoard();
     const profile = readStaffProfile();
+    const form = byId("web-login-form");
     const input = byId("web-login-password");
     const button = byId("web-login-submit");
     const status = byId("web-login-status");
+    const retry = byId("web-login-retry");
     byId("web-login-heading").textContent = profile ? "工作人员登录" : "设置录分密码";
     byId("web-login-help").textContent = profile
       ? "输入本机录分密码，打开已保存的场次。"
@@ -1685,13 +1689,36 @@ import { eventDate, freshSettings, maxGroups, maxMembers, maxSessions, memberTot
         await rememberStaff(key);
         await enterWorkspace(key);
       } catch (error) {
-        status.textContent = error.message || "无法打开录分台";
+        if (retry && error instanceof BoardInUseError) {
+          form.hidden = true;
+          retry.hidden = false;
+          status.textContent = "此场次已在另一个窗口录分。请切回原窗口，或关闭它后在此继续。";
+        } else {
+          form.hidden = false;
+          if (retry) retry.hidden = true;
+          status.textContent = error.message || "无法打开录分台";
+        }
       }
     };
+    retry?.addEventListener("click", async () => {
+      retry.disabled = true;
+      try {
+        const key = await restoreStaff(readStaffProfile());
+        if (key) await continueWith(key);
+        else {
+          retry.hidden = true;
+          form.hidden = false;
+          status.textContent = "请重新输入录分密码。";
+          input.focus();
+        }
+      } finally {
+        retry.disabled = false;
+      }
+    });
     const remembered = await restoreStaff(profile);
     if (remembered) await continueWith(remembered);
     if (staffReady) return;
-    byId("web-login-form").addEventListener("submit", async (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       button.disabled = true;
       status.textContent = "";
