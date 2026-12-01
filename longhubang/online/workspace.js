@@ -1,4 +1,5 @@
 import { currentScorer, scoreRequest, scorerStillActive, ScoreSyncError } from "../cloud-client.js?v=1";
+import { hasScoreboardAccess } from "/account/scoreboard-entry.js?v=2";
 
 import { eventDate, freshSettings, maxGroups, maxMembers, maxSessions, memberTotal, newGroup, newSession, normalizeSettings, remapRecords, sessionSlots } from "./event-settings.js";
 
@@ -1579,6 +1580,7 @@ import { eventDate, freshSettings, maxGroups, maxMembers, maxSessions, memberTot
   }
 
   function lockOnline(message, showLogin = false) {
+    document.title = "活动入口";
     staffReady = false;
     clearInterval(pollTimer);
     clearRaceTimer();
@@ -1598,6 +1600,7 @@ import { eventDate, freshSettings, maxGroups, maxMembers, maxSessions, memberTot
   function renderLobby() {
     const permissionPage = new URLSearchParams(location.search).has("permissions");
     const permissions = permissionPage && access.admin;
+    document.title = permissions ? "龙虎榜权限" : "龙虎榜 · 活动计分";
     const permissionsUrl = new URL(activationUrl());
     permissionsUrl.searchParams.set("permissions", "1");
     byId("online-lobby").hidden = false;
@@ -1673,6 +1676,11 @@ import { eventDate, freshSettings, maxGroups, maxMembers, maxSessions, memberTot
     try {
       scorer = await currentScorer();
       access = await scoreRequest("access", scorer);
+      if (!hasScoreboardAccess(access)) {
+        lockOnline("此功能仅向已开通账号开放。");
+        byId("online-retry").hidden = true;
+        return;
+      }
       byId("online-retry").hidden = true;
       bindSettings();
       if (!boardId) {

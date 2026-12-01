@@ -11,7 +11,7 @@ import {authReturnUrl} from '../zhongyi/aform/auth.js?v=20261119-ux-1';
 import {getClient,refreshAccount,signOut,friendly,hasSession,onAccount,storageKey,sessionUserId,prepareAccount} from './client.js?v=20261121-gender-1';
 import {escapeHtml as esc} from '../analytics/metrics.js?v=20261031-20';
 import {accountRequest,accountChanged} from './requests.js?v=20261119-ux-1';
-import {mountScoreboardAdmin} from "./scoreboard-entry.js?v=1";
+import {mountScoreboardEntries} from "./scoreboard-entry.js?v=2";
 const root=document.querySelector('#account-app');let mode='login',busy=false,profileDirty=false,context=null,history=[],view='loading',loadVersion=0,accountEpoch=0,editRevision=0,writeController=null;
 const dirtyForms=new Set();
 let historyState='idle',historyVersion=0,historyOwner=null,historyPending=null,historyController=null;
@@ -61,10 +61,12 @@ function loadHistory(db,userId,{force=false}={}){
  })();
  const pending=work.finally(()=>{if(historyPending===pending){historyPending=null;historyController=null;}});historyPending=pending;return pending;
 }
-function render(){
+function render(db){
  view='account';
  profileDirty=false;dirtyForms.clear();
- root.innerHTML=`<div class="my-reading"><header class="my-heading"><div><p class="eyebrow">我的账号</p><h1>${esc(context.display_name)}，你好。</h1><p>阅读、健康记录与团队工作台，沿用同一次登录。</p></div><button class="text-button" data-action="logout">退出登录</button></header><nav class="account-destinations"><a class="primary" href="../#books">继续读书 →</a><a class="secondary" href="../zhongyi/aform/#/new">为新会员建档 ＋</a><a class="secondary" href="../zhongyi/aform/#/home">上医健康管理服务表 ↗</a><a class="secondary" href="../team/">团队工作台 ↗</a><a class="secondary" href="/longhubang/online/">龙虎榜 ↗</a><a class="secondary" id="scoreboard-admin-link" href="/longhubang/online/?permissions=1" hidden style="display:none">龙虎榜权限 ↗</a>${context.is_admin?'<a class="secondary" href="../zhongyi/aform/#/students">会员账号管理 ↗</a><a class="secondary" href="../analytics/#/overview">网站管理台 ↗</a>':''}</nav><div id="account-message" role="status" hidden></div>${!sessionPersistence()?'<p class="message">'+esc(temporarySessionNotice)+'</p>':''}<section id="email-status" class="email-status" aria-label="邮箱验证"></section><form id="personal-profile" data-user-id="${esc(context.user_id)}" class="personal-profile"><h2>个人资料</h2><p>与上医健康管理服务表共用，在任一入口修改都会同步。</p>${context.profile_version!==2?'<p class="profile-notice">请补全真实姓名、出生年月日、手机号，并核对学习情况。</p>':''}${profileFields(context,'account')}<button class="secondary" type="submit">保存资料</button></form><form id="reader-settings" data-user-id="${esc(context.user_id)}" class="settings reading-settings"><div><label class="check"><input type="checkbox" name="save_history" ${context.save_history?'checked':''}><span>保存阅读历史</span></label><small>记录方式与管理见<a href="../analytics/privacy.html#reading">阅读记录说明</a>。</small></div><button class="secondary" type="submit">保存设置</button></form><section id="account-history" class="history" aria-live="polite">${historyMarkup()}</section></div>`;
+ root.innerHTML=`<div class="my-reading"><header class="my-heading"><div><p class="eyebrow">我的账号</p><h1>${esc(context.display_name)}，你好。</h1><p>阅读、健康记录与团队工作台，沿用同一次登录。</p></div><button class="text-button" data-action="logout">退出登录</button></header><nav class="account-destinations"><a class="primary" href="../#books">继续读书 →</a><a class="secondary" href="../zhongyi/aform/#/new">为新会员建档 ＋</a><a class="secondary" href="../zhongyi/aform/#/home">上医健康管理服务表 ↗</a><a class="secondary" href="../team/">团队工作台 ↗</a><a class="secondary" href="/longhubang/online/" data-scoreboard-access="entry" hidden style="display:none">龙虎榜 ↗</a><a class="secondary" id="scoreboard-admin-link" href="/longhubang/online/?permissions=1" data-scoreboard-access="admin" hidden style="display:none">龙虎榜权限 ↗</a>${context.is_admin?'<a class="secondary" href="../zhongyi/aform/#/students">会员账号管理 ↗</a><a class="secondary" href="../analytics/#/overview">网站管理台 ↗</a>':''}</nav><div id="account-message" role="status" hidden></div>${!sessionPersistence()?'<p class="message">'+esc(temporarySessionNotice)+'</p>':''}<section id="email-status" class="email-status" aria-label="邮箱验证"></section><form id="personal-profile" data-user-id="${esc(context.user_id)}" class="personal-profile"><h2>个人资料</h2><p>与上医健康管理服务表共用，在任一入口修改都会同步。</p>${context.profile_version!==2?'<p class="profile-notice">请补全真实姓名、出生年月日、手机号，并核对学习情况。</p>':''}${profileFields(context,'account')}<button class="secondary" type="submit">保存资料</button></form><form id="reader-settings" data-user-id="${esc(context.user_id)}" class="settings reading-settings"><div><label class="check"><input type="checkbox" name="save_history" ${context.save_history?'checked':''}><span>保存阅读历史</span></label><small>记录方式与管理见<a href="../analytics/privacy.html#reading">阅读记录说明</a>。</small></div><button class="secondary" type="submit">保存设置</button></form><section id="account-history" class="history" aria-live="polite">${historyMarkup()}</section></div>`;
+ const userId=context.user_id;
+ void mountScoreboardEntries(db,root,()=>context?.user_id===userId&&sessionUserId()===userId);
 }
 function connectionError(){
  if(!hasSession()){if(view!=='auth')login();message('连接暂未完成，请重试或先逛逛。',true);return;}
@@ -85,10 +87,9 @@ async function load({forceHistory=false}={}){
   const userId=next.user_id;if(userId!==sessionUserId())return;
   if(profileDirty||edit!==editRevision)return;
   if(context?.user_id!==userId)resetHistory();
-  context=next;render();
-  const db=await getClient();if(!current()||userId!==sessionUserId())return;
+  const db=await getClient();if(!current()||userId!==sessionUserId()||profileDirty||edit!==editRevision)return;
+  context=next;render(db);
   mountEmailPanel(db,document.querySelector('#email-status'));
-  void mountScoreboardAdmin(userId,document.querySelector('#scoreboard-admin-link'));
   // Secondary history never holds up the account or re-renders an edited form.
   loadHistory(db,userId,{force:forceHistory});
  }catch(error){if(current()&&!profileDirty&&edit===editRevision)throw error;}finally{feedback?.finish();}
@@ -110,7 +111,7 @@ root.addEventListener('submit',async e=>{
   const db=await getClient();if(epoch!==accountEpoch)return;
   if(f.id==='personal-profile'||f.id==='reader-settings'){if(!f.dataset.userId||f.dataset.userId!==context?.user_id||f.dataset.userId!==sessionUserId())throw accountChanged();writeController=new AbortController();}
   if(f.id==='personal-profile'){
-   const saved=await savePersonalProfile(db,profileFromForm(f),{expectedUserId:f.dataset.userId,signal:writeController.signal});if(epoch!==accountEpoch)return;context={...context,...saved.profile};if(edit===editRevision)dirtyForms.delete(f.id);profileDirty=dirtyForms.size>0;if(!profileDirty){render();mountEmailPanel(db,document.querySelector('#email-status'));}refreshAccount().catch(()=>{});message(edit===editRevision?'资料已保存，网站账号与上医健康管理服务表已同步。':'本次提交的资料已保存；您随后修改的内容还未保存。');
+   const saved=await savePersonalProfile(db,profileFromForm(f),{expectedUserId:f.dataset.userId,signal:writeController.signal});if(epoch!==accountEpoch)return;context={...context,...saved.profile};if(edit===editRevision)dirtyForms.delete(f.id);profileDirty=dirtyForms.size>0;if(!profileDirty){render(db);mountEmailPanel(db,document.querySelector('#email-status'));}refreshAccount().catch(()=>{});message(edit===editRevision?'资料已保存，网站账号与上医健康管理服务表已同步。':'本次提交的资料已保存；您随后修改的内容还未保存。');
   }else if(f.id==='reader-settings'){
    await accountRequest(db,f.dataset.userId,'/rest/v1/rpc/set_site_reader_settings',{body:{p_display_name:context.display_name,p_save_history:fields.get('save_history')==='on'},signal:writeController.signal});if(epoch!==accountEpoch)return;context.save_history=fields.get('save_history')==='on';if(edit===editRevision)dirtyForms.delete(f.id);profileDirty=dirtyForms.size>0;if(!profileDirty)await load({forceHistory:true});message('设置已保存。');
   }else if(mode==='signup'){
