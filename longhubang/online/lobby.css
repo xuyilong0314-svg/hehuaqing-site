@@ -1,0 +1,36 @@
+.online-navigation { display: flex; padding-block: 1.1rem; }
+.online-navigation a { color: var(--muted); }
+.online-gate { display: grid; place-items: center; min-height: 66vh; padding: 1rem; }
+.online-gate .button { display: inline-flex; }
+.online-gate [hidden], .online-lobby [hidden] { display: none !important; }
+.online-lobby { max-width: 1060px; padding-block: clamp(1.7rem, 5vw, 4rem); }
+.online-lobby-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.2rem; margin-bottom: 1.4rem; }
+.online-lobby-head h1 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.04em; }
+#online-lobby-kicker, .online-event small { color: #f8b99f; font-weight: 620; font-size: .85rem; }
+#online-lobby-kicker { margin: 0 0 .5rem; }
+.online-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+#online-events { display: grid; gap: .65rem; }
+.online-event, .online-invitation, .online-grant, .online-applicant {
+  display: flex; align-items: center; justify-content: space-between; gap: .8rem 1.2rem;
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+}
+.online-event { text-decoration: none; color: inherit; }
+.online-event:hover, .online-event:focus-visible { border-color: #fdb796; }
+.online-event h2, .online-invitation h2 { margin: .32rem 0; font-size: clamp(1.1rem, 2.5vw, 1.5rem); }
+.online-event p, .online-invitation p { margin: .35rem 0 0; color: var(--muted); }
+.online-open { white-space: nowrap; color: #fdb796; font-size: .93rem; }
+.online-invitation { margin-top: 1.15rem; }
+.online-grant { align-items: end; }
+.online-grant label { display: grid; gap: .4rem; flex: 1; max-width: 30rem; color: var(--muted); }
+.online-grant input { width: 100%; padding: .7rem; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #191518; color: inherit; }
+.online-empty, #online-feedback { color: var(--muted); margin: .9rem 0; }
+.online-list-heading { font-size: 1.12rem; margin: 1.8rem 0 .5rem; }
+#online-applicants { padding: 0; margin: 0; list-style: none; }
+.online-applicant { justify-content: start; border-bottom: 1px solid var(--line); flex-wrap: wrap; padding-inline: 0; }
+.online-applicant > div { display: grid; min-width: 11rem; margin-right: auto; overflow-wrap: anywhere; }
+.online-applicant small { color: var(--muted); margin-top: .28rem; }
+@media (max-width: 620px) {
+  .online-event, .online-invitation, .online-grant { align-items: start; flex-direction: column; }
+  .online-grant label { width: 100%; }
+  .online-open { font-size: .85rem; }
+}
