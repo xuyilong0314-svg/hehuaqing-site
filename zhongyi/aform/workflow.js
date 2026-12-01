@@ -190,7 +190,12 @@ export function renderStageForm(c,o,stage,ctx,h){
  const photos='<section class="form-section"><h3>本次舌象</h3>'+choiceGroup('拍摄情况','photoStatus',d.photoStatus||(ctx.photoNumbers?.length?'已拍':''),['已拍','未拍'])+field('编号','photoReference',d.photoReference||ctx.photoNumbers?.join(' / ')||'','text','maxlength="240" placeholder="上传后自动编号；外部照片可填写原编号"')+'<p class="small muted">尽量同一时段、自然光、同一角度，不美颜、不滤镜。</p><div class="photo-grid">'+ctx.photosHTML+'</div>'+(c.consent_photo?'<div class="upload">'+icon('camera')+'<div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="btn tiny secondary" data-action="pick-photo">选择舌象照片</button><button type="button" class="btn tiny soft" data-action="take-photo">拍摄舌象</button></div><p>每次最多3张 · JPG / PNG / WebP · 单张≤10MB<br>选择照片后自动保存记录并上传；看到“已保存”才表示完成。</p><div id="upload-status">'+(ctx.uploadHTML||'')+'</div><input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden><input id="camera-input" type="file" accept="image/*" capture="environment" hidden></div>':'<div class="well"><p>本档案尚未同意保存照片，可继续填写文字记录。</p>'+(ctx.isOwner?'<a class="small" href="#/edit/'+esc(c.id)+'">编辑拍照授权 ↗</a>':'')+'</div>')+'</section>';
  const tongue='<section id="tongue-observation" class="record-detail paper-section" tabindex="-1"><h3>舌象观察与判断</h3><div class="record-select-grid">'+choiceGroup('光泽','gloss',t.gloss||'待定',['好','不好','待定'])+choiceGroup('力度','strength',t.strength||'待定',['好','不好','待定'])+select('力度观察来源','source',t.source||'未观察',['未观察','现场动作观察','本人描述'])+choiceGroup('苔象完整度','coating',t.coating||'待定',['好','不好','待定'])+choiceGroup('三判结果','yinyang',t.yinyang||'待定',['阳舌','阴舌','待定'])+'</div>'+shapeControls(t,field)+axisChoices(t.axis)+'<div class="paper-guidance"><p>三项明确后再取二；两好为阳、两不好为阴；不清楚选待定。</p><p>力度看伸出、保持、收回；苔象看缺、凹、齿痕；整体形态另记。</p></div>'+area('观察补充与判断依据','observationNote',d.observationNote,'把观察到的细节写清楚；不清楚的项目保留待定。')+(!first&&!ctx.weekReviewHTML?'<h3>与首次观察比较</h3><div class="record-select-grid">'+TONGUE_COMPARE_FIELDS.map((x,i)=>choiceGroup(x+'与首次相比','compare_'+i,d.compare?.[i]||'未评',[['主观感觉改善','好转'],'不变',['主观感觉变差','变差'],'未评'])).join('')+'</div><p class="small muted">同条件观察；未观察或看不清选“未评”。</p>':'')+'<p class="small muted">静态图片无法判断动作力度；没有观察动作时请保留“待定”。</p></section>';
  const planSection=flow.plan?'<section id="week-plan-form" class="record-detail plan-section paper-section" tabindex="-1"><h3>'+flow.plan+'</h3>'+(ctx.isOwner?'<button type="button" class="text-btn" data-jump-tongue-observation aria-controls="tongue-observation">回到舌象观察 ↑</button>':'')+(ctx.weekReviewHTML&&ctx.isOwner?'<button type="button" class="text-btn" data-jump-week-review aria-controls="week-review">查看上周对照 ↑</button>':'')+'<p class="small muted">'+(first?'首次填写准备执行的方案；实际执行情况从第3天再核对。':'先记录本次反馈，再填写接下来这一阶段的方案。')+'</p>'+area('方案依据与本阶段重点','plan_basis',plan.basis,'根据本次诉求、观察与反馈，写明为什么这样安排。')+choiceGroup('方案处理','plan_decision',plan.decision||'待填写',first?['待填写','拟定','暂不安排','专业咨询']:['待填写','沿用','调整','暂停','专业咨询'])+'<div class="record-select-grid">'+planDateField('方案开始日期','startDate',planStart)+planDateField('方案结束日期','endDate',planEnd)+'</div>'+planDatesTools+productEditor(plan.products||[],'plan')+area('方案补充说明','plan_note',plan.note,'填写需要交代的具体安排、注意事项或暂不安排的原因。')+'<p class="small muted">实际使用按产品标签及个人情况核对。</p><button type="button" class="btn plan-saved-entry" data-action="plan-image-save">保存并生成方案图片</button> <a class="btn secondary plan-saved-entry" href="#/case/'+esc(c.id)+'/plans?stage='+stage+'">查看已保存方案 · 可截图 →</a></section>':'';
- const actions='<details class="'+(quick?'followup-disclosure':'record-detail')+' four-actions"'+(quick?'':' open')+
+ const hasActionAgreements=FOUR_ACTIONS.some(([key])=>{
+  const action=d.actions?.[key];
+  return action?.agreed||action?.agreement||action?.frequency;
+ });
+ const openActions=!quick&&(!first||hasActionAgreements);
+ const actions='<details class="'+(quick?'followup-disclosure':'record-detail')+' four-actions"'+(openActions?' open':'')+
   '><summary>四有行动'+(first?'约定':quick?'':' · 执行核对与下次约定')+'</summary><div'+
   (quick?' class="followup-disclosure-body"':'')+'><p class="small muted">'+
   (first?'和本人一起商定能做到的具体行动，写清楚怎样做、何时做。':quick?'已带入上次约定。可以补记整体情况，也可以打开某一项具体填写。':
@@ -206,31 +211,32 @@ export function renderStageForm(c,o,stage,ctx,h){
     return quick?'<details class="followup-disclosure"><summary>'+label+'</summary><div class="followup-disclosure-body">'+
      content+'</div></details>':'<section class="action-agreement"><h3>'+label+'</h3>'+content+'</section>';
    }).join('')+'</div></details>';
- const quote=area(quick?'本人怎么说':first?'客户补充':'客户原话','quote',d.quote,
+ const quote=area(quick?'本人怎么说':first?'本人补充（选填）':'客户原话','quote',d.quote,
   first?'补充本人当前的感受与期待。':'尽量按本人原话记录感受。');
  const handling=choiceGroup('本次处理','handling',d.handling||'待定',['待定','维持','复核','调整','暂停','咨询'])+
   area('原因与行动','handlingReason',d.handlingReason);
  const contact='<div class="'+(quick?'followup-schedule-fields':'record-select-grid')+'"><div data-active-followup'+(paperOnly?' hidden':'')+'>'+
-  field(quick?'下次联系日期':flow.nextTitle,'nextDate',nextDate,'date',
+  field(first||quick?'下次联系日期':flow.nextTitle,'nextDate',nextDate,'date',
    (paperOnly?'disabled ':'')+(anchor||quick?'':'data-initial-date="'+esc(nextDate)+'"'))+'</div>'+
   choiceGroup('联系方法','nextMethod',d.nextMethod??(quick?ctx.previous?.data?.nextMethod:'')??'',['微信','电话','面访'])+'</div>';
  const suggestDate=nextDay?'<button type="button" class="text-btn" data-action="suggest-next-date" data-active-followup data-gap="'+
   (nextDay-day)+'"'+(paperOnly?' hidden':'')+'>按本次实际日期建议下次回访（间隔'+(nextDay-day)+'天）</button>':'';
  const nextFocus=area('下次联系重点','nextFocus',d.nextFocus,'写清下次要核对的照片、体感、方案或行动。');
- const review='<section class="form-section"><h3>'+(first?'本人补充与第3天约定':'本人反馈、本次处理与下次约定')+
-  '</h3>'+quote+(!first?handling:'')+contact+(nextDay?suggestDate:
+ const review='<section class="form-section"><h3>'+(first?'第3天联系':'本人反馈、本次处理与下次约定')+
+  '</h3>'+(!first?quote+handling:'')+contact+(nextDay?suggestDate:
   '<p class="small muted">完成本次记录后，可在表单末尾选择“继续服务7天”，新增下一次回访。</p>')+nextFocus+'</section>';
  const recap=Number(stage.slice(1))>=21?'<details class="record-detail" open><summary>'+ (stage==='d21'?'21天复盘与后续服务':'本周复盘与后续服务') +'</summary><div class="record-select-grid">'+choiceGroup('生活体感','lifeChange',d.lifeChange||'未评',[['主观感觉改善','好转'],'不变',['主观感觉变差','变差'],'未评'])+choiceGroup('舌象变化','tongueChange',d.tongueChange||'未评',[['主观感觉改善','向好'],'不变',['主观感觉变差','变差'],'未评'])+'</div>'+area('伙伴复盘','partnerReview',d.partnerReview,'回顾本阶段的实际执行、照片、体感、困难与后续关注。')+choiceGroup('后续服务','nextService',(paperOnly?d.paperNextService:d.nextService)||'',['继续服务','结束本阶段','专业咨询'])+'</details>':'';
  const advanceLabel=nextDay?'进入'+stageName('d'+nextDay):'继续服务7天';
  const status=o?.id?(o.status==='submitted'?'已提交':'草稿待提交')+(d.entrySource==='paper'?' · 纸质补录':''):'本次尚未记录';
- const guide=`<div class="flow-guide">
+ const ratingProgress='已评 '+ITEMS.filter(([key])=>Number(d.ratings?.[key])>0).length+' / 5 项';
+ const guide=first?'':`<div class="flow-guide">
   <strong>${esc(flow.page)} · ${flow.title}</strong>
-  <p id="observation-progress">已评 ${ITEMS.filter(([k])=>Number(d.ratings?.[k])>0).length} / 5 项</p>
+  <p id="observation-progress">${ratingProgress}</p>
   ${ctx.isOwner?'<button type="button" class="text-btn" data-open-paper-entry aria-controls="entry-source">补录纸质记录</button>':''}
   ${ctx.isOwner&&flow.plan?'<button type="button" class="text-btn" data-jump-week-plan aria-controls="week-plan-form">'+(day>=21?'填写下一周产品方案':'直接填写产品方案')+' ↓</button>':''}
   ${ctx.isOwner?'<button type="button" class="text-btn observation-save-jump" data-observation-save-jump aria-controls="observation-save">去保存或提交 ↓</button>':''}
  </div>`;
- const recordingDate=field(quick?'本次联系日期':'实际回访日期','actual_date',actual,'date',
+ const recordingDate=field(first?'首次观察日期':quick?'本次联系日期':'实际回访日期','actual_date',actual,'date',
   'required max="'+today()+'" data-initial-date="'+actual+'"');
  const recordingSource=paperEntryFields(d)+field('本次记录人','recordedBy',d.recordedBy||ctx.profile.display_name||c.partner_name||'',
   'text','maxlength="60"');
@@ -268,7 +274,16 @@ export function renderStageForm(c,o,stage,ctx,h){
    '</header>'+followupReceipt(c,o,scheduledNext)+quickFollowupContext(c,ctx.previous)+disabledFields+
    feedback+execution+schedule+extra+'</fieldset>'+finish+'</form>';
  }
- const shortcuts=flow.plan&&ctx.isOwner?'<div class="plan-product-quick"><strong>产品分组</strong>'+planProductButtons()+'</div>':'';
+ const shortcuts=!first&&flow.plan&&ctx.isOwner?'<div class="plan-product-quick"><strong>产品分组</strong>'+planProductButtons()+'</div>':'';
+ const firstLinks=first&&ctx.isOwner?'<div class="row">'+
+  '<button type="button" class="text-btn" data-jump-week-plan aria-controls="week-plan-form">直接填写产品方案 ↓</button>'+
+  '<button type="button" class="text-btn" data-open-paper-entry aria-controls="first-record-details">补录纸质记录</button></div>':'';
+ const firstRecordDetails='<details id="first-record-details" class="record-detail"'+(d.entrySource==='paper'?' open':'')+
+  '><summary>记录人和录入方式</summary>'+recordingSource+'</details>';
+ const scoreHeader=first?'<p class="small muted" id="observation-progress" role="status">'+ratingProgress+'</p>':'';
+ const ratingSection='<section class="form-section"><h3>'+(first?'首次体感评分 · A-01':'本次体感评分')+'</h3>'+
+  scoreHeader+ratingScale+(first?quote:'')+'</section>';
+ const observationFields=first?ratingSection+firstRecordDetails:recordingSource+execution+ratingSection;
  const finishActions=`<div id="observation-save" class="savebar" tabindex="-1" role="group" aria-label="保存与提交">
   <div id="form-error"></div>
   <small id="save-state" role="status">${ctx.demo?'体验模式，未上传云端':status}</small>
@@ -283,8 +298,7 @@ export function renderStageForm(c,o,stage,ctx,h){
  return '<form id="observation-form" class="panel observation-sheet" data-id="'+esc(o?.id||'')+'">'+
   '<p id="stage-arrival" class="stage-arrival" role="status" tabindex="-1" hidden></p>'+guide+shortcuts+
   '<div class="form-top"><div><h2 id="observation-entry">'+stageName(stage)+'</h2><p>'+esc(c.name)+' · '+esc(c.code)+'<br>'+status+'</p></div>'+
-  recordingDate+'</div>'+disabledFields+recordingSource+execution+
-  '<section class="form-section"><h3>'+(first?'首次体感评分 · A-01':'本次体感评分')+'</h3>'+ratingScale+'</section>'+
+  recordingDate+'</div>'+firstLinks+disabledFields+observationFields+
   photos+tongue+(ctx.weekReviewHTML?'</fieldset>'+ctx.weekReviewHTML+disabledFields:'')+
   planSection+actions+review+recap+'</fieldset>'+
   (ctx.isOwner?followupNotice+finishActions:

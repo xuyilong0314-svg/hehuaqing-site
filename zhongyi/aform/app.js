@@ -26,7 +26,7 @@ import {registrationOutcome,registrationCopy} from './registration.js?v=20261112
 import {publicApiFetch,authReturnUrl,authCallback} from './auth.js?v=20261119-ux-1';
 import {STAGES,ITEMS,PRODUCTS,NEEDS,FEELINGS,esc,today,addDays,dayNumber,stageName,nextFollow,stageDays,stageSchedule,stageRecord,extensionReady,applyActualFollowup,csv,canTeach,cleanImageType,caseStageActivity,caseActivityText,firstPlanDates,validDate} from './core.js?v=20261126-paper-entry-1';
 import {accountRole,roleName,summarize,memberSummaries,archiveFilter,managementHome} from './management.js?v=20261126-paper-entry-1';
-import {renderStageForm,readWorkflow,readProductRows,FOUR_ACTIONS,DETAIL_COLUMNS,detailValues,productWithPlanTime,productTemplate,paperPlanRows,choiceGroup,productElementLabel,readAxis,syncAxisChoices,syncActualDateFields,setPlanProductView} from './workflow.js?v=20261130-due-entry-1';
+import {renderStageForm,readWorkflow,readProductRows,FOUR_ACTIONS,DETAIL_COLUMNS,detailValues,productWithPlanTime,productTemplate,paperPlanRows,choiceGroup,productElementLabel,readAxis,syncAxisChoices,syncActualDateFields,setPlanProductView} from './workflow.js?v=20261201-first-observation-1';
 import {firstScorePreview,hasFollowupContent,syncDiscomfortFields} from './followup.js?v=20261130-followup-1';
 import {createPhotoTasks,runPhotoBatch,uploadCounts,renderUploadFeedback} from './photo-upload.js?v=20261121-photo-visibility-2';
 import {caseTimeline,comparisonAt,comparisonDetail,comparisonCards,savedPhotoPreview,photoPreviewBody} from './comparison.js?v=20261126-paper-entry-1';
@@ -1064,7 +1064,7 @@ root.addEventListener('click',event=>{
  const paper=event.target.closest('[data-open-paper-entry]');
  const dates=event.target.closest('[data-recalculate-plan-dates]');
  if(paper){
-  for(const detail of paper.form.querySelectorAll('#followup-record-details,#followup-photo-details'))detail.open=true;
+  for(const detail of paper.form.querySelectorAll('#first-record-details,#followup-record-details,#followup-photo-details'))detail.open=true;
   paper.form.elements.entrySource.value='paper';
   syncPaperEntry(paper.form,{sourceChanged:true});
   updateObservationProgress();
