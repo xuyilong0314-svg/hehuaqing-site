@@ -484,7 +484,7 @@
     @keyframes flame-sway { from { transform: scaleY(.91); } to { transform: scaleY(1.06); } }
   }
 
-  #web-settings { width: min(680px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); }
+  #web-settings { width: min(780px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); }
   #web-settings form, .web-fields { display: grid; gap: 13px; }
   .web-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .web-fields label, .web-board-picker { display: grid; gap: 6px; color: var(--muted); }
@@ -494,9 +494,36 @@
   .web-settings-more fieldset { border: 1px solid var(--line); border-radius: 9px; margin: 12px 0 0; padding: 12px; }
   .web-settings-more legend { padding: 0 7px; }
   .web-settings-actions { justify-content: space-between; }
-  .web-settings-actions .web-close-save { display: flex; gap: 8px; }
+  .web-settings-actions .web-close-save { display: flex; gap: 8px; margin-left: auto; }
   .web-board-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .web-board-actions label { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+  .event-context { margin-top: 5px; color: var(--muted); font-size: 14px; }
+  #stage-context { color: #ccc1d1; font-size: clamp(13px, 1vw, 18px); }
+  .setup-section { border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-width: 0; }
+  .setup-section summary { cursor: pointer; font-size: 16px; font-weight: 700; }
+  .setup-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 12px; margin: 10px 0; }
+  .setup-tools .setup-size { display: inline-flex; align-items: center; gap: 8px; }
+  .setup-size input { width: 68px; }
+  #web-group-total { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .setup-items { display: grid; gap: 5px; }
+  .setup-row { display: grid; align-items: end; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); }
+  .setup-row[data-kind="groups"] { grid-template-columns: 2ch minmax(0, 1fr) minmax(64px, 100px) auto; }
+  .setup-row[data-kind="sessions"] { grid-template-columns: 2ch minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .setup-row label { display: grid; gap: 4px; color: var(--muted); font-size: 13px; }
+  .setup-row input { width: 100%; min-width: 0; }
+  .web-fields input, .setup-row input, .setup-size input {
+    min-height: 36px; padding: 5px 8px; color: var(--text); background: #19151a;
+    border: 1px solid #624a55; border-radius: 6px;
+  }
+  #web-extra-settings .web-fields { margin-top: 10px; }
+  .setup-row .setup-number { align-self: center; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .setup-remove { padding-inline: 8px; }
+  #web-setup-status { color: var(--gold); font-size: 14px; margin: 0; }
+  .setup-footer { position: sticky; bottom: -1px; background: #261e24; padding: 6px 0 2px; }
+  .score-card .group-members { padding-left: 5px; color: var(--soft); font-size: 11px; white-space: nowrap; }
+  .score-card .group-index { margin-right: 5px; padding: 1px 4px; border-radius: 3px; background: #523737; color: var(--gold); font-size: 11px; }
+  .day-slots { grid-template-columns: repeat(auto-fit, minmax(min(70px, 100%), 1fr)); }
+  .period, .batch-team { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
   #web-login { min-height: 100dvh; display: grid; place-items: center; padding: 18px; }
   .web-login-panel { width: min(100%, 440px); padding: clamp(22px, 5vw, 40px); }
   .web-login-panel h1 { font-size: clamp(25px, 4vw, 36px); margin-bottom: 12px; }
@@ -516,9 +543,12 @@
     .mast-actions .save-status { font-size: 12px; }
   }
   @media (max-width: 420px) {
-    #web-top-labels { grid-template-columns: 1fr; }
+    #web-top-labels > label:nth-child(-n+2) { grid-column: 1 / -1; }
     #web-settings .dialog-actions { gap: 6px; }
     #web-settings .button { padding-inline: 8px; }
+    .setup-row[data-kind="sessions"] { grid-template-columns: 2ch minmax(0, 1fr) minmax(0, 1fr) auto; }
+    .setup-row[data-kind="sessions"] label:first-of-type { grid-column: 2 / -2; }
+    .setup-row[data-kind="sessions"] .setup-remove { grid-column: -2; grid-row: 1; }
   }
 </style>
 </head>
@@ -546,6 +576,7 @@
       </nav>
       <div class="mast-actions">
         <span id="web-connection" class="save-status" role="status">正在连接投屏</span>
+        <button type="button" class="button quiet" id="web-new-board">新建场次</button>
         <button type="button" class="button quiet" id="web-open-settings">活动设置</button>
         <button type="button" class="button quiet" id="web-lock-staff">锁定后台</button>
         <button type="button" class="button quiet" id="web-copy-screen" disabled>复制投屏链接</button>
@@ -567,13 +598,14 @@
     <section class="hero" aria-label="活动概况">
       <div>
         <h1 id="web-event">活动计分工作台</h1>
-        <p id="web-subtitle">11 组 · 6 个时段</p>
+        <p id="web-subtitle"></p>
+        <p class="event-context" id="web-event-context" hidden></p>
       </div>
       <div class="overview">
         <label for="overall-progress">累计计分</label>
         <div class="overall-number"><span id="overall-count">0</span> <small>笔</small></div>
-        <div id="overall-coverage" class="coverage">已有分数 0 / 66 格</div>
-        <progress id="overall-progress" class="progress" max="66" value="0"></progress>
+        <div id="overall-coverage" class="coverage"></div>
+        <progress id="overall-progress" class="progress" value="0"></progress>
       </div>
     </section>
     <div id="entry-view" class="workspace">
@@ -589,7 +621,7 @@
         </div>
         <div class="quick-entry">
           <form id="fast-form" class="quick-form">
-            <label>组号<input id="fast-group" type="text" inputmode="numeric" autocomplete="off" placeholder="1–11" aria-describedby="fast-help"></label>
+            <label>组号<input id="fast-group" type="text" inputmode="numeric" autocomplete="off" aria-describedby="fast-help"></label>
             <label>本次分数<input id="fast-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="输入数字" aria-describedby="fast-help"></label>
             <button class="button primary" type="submit">记一笔</button>
             <span id="fast-feedback" role="status"></span>
@@ -642,7 +674,7 @@
     <header class="screen-top">
       <div class="screen-name">
         <span class="brand-mark" aria-hidden="true"></span>
-        <div><h1 id="stage-title">龙虎榜</h1><p class="stage-event" id="stage-event"></p></div>
+        <div><h1 id="stage-title">龙虎榜</h1><p class="stage-event" id="stage-event"></p><p class="event-context" id="stage-context" hidden></p></div>
       </div>
       <div class="screen-actions">
         <span id="web-stage-connection" class="save-status" role="status">正在连接投屏</span>
@@ -747,34 +779,51 @@
     <h2 id="web-settings-title">活动设置</h2>
     <div class="web-fields" id="web-top-labels">
       <label>活动名称<input type="text" name="event" maxlength="60" required autocomplete="off"></label>
-      <label>计分榜标题<input type="text" name="title" maxlength="32" required autocomplete="off"></label>
-      <label>录分台副标题<input type="text" name="subtitle" maxlength="60" autocomplete="off"></label>
+      <label>计分榜标题<input type="text" name="title" maxlength="25" required autocomplete="off"></label>
+      <label>开始日期<input type="date" name="startDate"></label>
+      <label>结束日期<input type="date" name="endDate"></label>
     </div>
-    <details class="web-settings-more">
-      <summary>组名与时段</summary>
-      <fieldset><legend>组名</legend><div class="web-fields" id="web-groups"></div></fieldset>
-      <fieldset><legend>日期标题</legend><div class="web-fields" id="web-days"></div></fieldset>
-      <fieldset><legend>时段名称</legend><div class="web-fields" id="web-sessions"></div></fieldset>
+    <details class="web-settings-more" id="web-extra-settings">
+      <summary>主办方、地点与副标题</summary>
+      <div class="web-fields">
+        <label>主办方<input type="text" name="organizer" maxlength="40" autocomplete="off"></label>
+        <label>活动地点<input type="text" name="venue" maxlength="50" autocomplete="off"></label>
+        <label>活动副标题<input type="text" name="subtitle" maxlength="50" autocomplete="off"></label>
+      </div>
     </details>
-    <details class="web-settings-more">
+    <details class="setup-section" open>
+      <summary>小组与人数</summary>
+      <div class="setup-tools">
+        <label class="setup-size">组数<input id="web-group-count" type="number" min="1" max="99" step="1" inputmode="numeric" required></label>
+        <span id="web-group-total" aria-live="polite"></span>
+        <button type="button" class="button quiet" id="web-add-group">添加小组</button>
+      </div>
+      <div class="setup-items" id="web-groups"></div>
+    </details>
+    <details class="setup-section" open>
+      <summary>计分时段</summary>
+      <div class="setup-tools"><button type="button" class="button quiet" id="web-add-session">添加时段</button></div>
+      <div class="setup-items" id="web-sessions"></div>
+    </details>
+    <details class="web-settings-more" id="web-saved-boards">
       <summary>切换本机的场次</summary>
       <label class="web-board-picker">已保存的场次<select id="web-switch-board"></select></label>
     </details>
-    <div class="dialog-actions web-settings-actions">
-      <div class="web-board-actions">
-        <button type="button" class="button quiet" id="web-new-board">新建场次</button>
+    <p id="web-setup-status" role="status" hidden></p>
+    <div class="dialog-actions web-settings-actions setup-footer">
+      <div class="web-board-actions" id="web-copy-actions">
         <button type="button" class="button quiet" id="web-copy-board">复制场次</button>
         <label><input type="checkbox" id="web-copy-records">同时复制计分记录</label>
       </div>
       <div class="web-close-save">
         <button type="button" class="button quiet" id="web-close-settings">取消</button>
-        <button type="submit" class="button primary">保存抬头</button>
+        <button type="submit" id="web-save-settings" class="button primary">保存设置</button>
       </div>
     </div>
   </form>
 </dialog>
 <input type="file" id="backup-file" accept=".json,application/json" hidden>
 <div id="toast" class="toast" role="status" hidden></div>
-<script type="module" src="./workspace.js"></script>
+<script type="module" src="./workspace-v3.js"></script>
 </body>
 </html>
