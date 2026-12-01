@@ -15,17 +15,17 @@ export function decodeBytes(text) {
   return Uint8Array.from(atob(text.replaceAll("-", "+").replaceAll("_", "/")), (char) => char.charCodeAt(0));
 }
 
-export async function getRoomKeys(storageKey) {
-  const current = localStorage.getItem(storageKey);
+export async function getRoomKeys(storageKey, vault) {
+  const current = await vault.get(storageKey) ?? localStorage.getItem(storageKey);
   if (current) {
     const { id, privateKey } = JSON.parse(current);
+    if (localStorage.getItem(storageKey) !== null) await vault.set(storageKey, current);
     return { id, signer: await crypto.subtle.importKey("jwk", privateKey, keyAlgorithm, false, ["sign"]) };
   }
   const keys = await crypto.subtle.generateKey(keyAlgorithm, true, ["sign", "verify"]);
   const id = encodeBytes(new Uint8Array(await crypto.subtle.exportKey("raw", keys.publicKey)));
   const privateKey = await crypto.subtle.exportKey("jwk", keys.privateKey);
-  if (localStorage.getItem(storageKey)) return getRoomKeys(storageKey);
-  localStorage.setItem(storageKey, JSON.stringify({ id, privateKey }));
+  await vault.set(storageKey, JSON.stringify({ id, privateKey }));
   return { id, signer: keys.privateKey };
 }
 

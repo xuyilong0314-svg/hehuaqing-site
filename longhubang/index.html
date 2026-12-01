@@ -495,6 +495,15 @@
   .web-settings-more legend { padding: 0 7px; }
   .web-settings-actions { justify-content: space-between; }
   .web-settings-actions .web-close-save { display: flex; gap: 8px; }
+  .web-board-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .web-board-actions label { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+  #web-login { min-height: 100dvh; display: grid; place-items: center; padding: 18px; }
+  .web-login-panel { width: min(100%, 440px); padding: clamp(22px, 5vw, 40px); }
+  .web-login-panel h1 { font-size: clamp(25px, 4vw, 36px); margin-bottom: 12px; }
+  .web-login-panel p { color: var(--muted); margin: 0 0 14px; }
+  .web-login-panel form, .web-login-panel label { display: grid; gap: 9px; }
+  .web-login-panel form { gap: 15px; }
+  #web-login-status { min-height: 1.4em; color: var(--peach, #ffbfaa); margin: 0; }
   .brand { min-width: 0; }
   #web-brand { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .mast-actions { flex-wrap: wrap; }
@@ -514,6 +523,18 @@
 </style>
 </head>
 <body>
+
+<main id="web-login" hidden>
+  <section class="panel web-login-panel">
+    <h1 id="web-login-heading">工作人员登录</h1>
+    <p id="web-login-help"></p>
+    <form id="web-login-form">
+      <label>录分密码<input id="web-login-password" type="password" minlength="4" maxlength="64" autocomplete="current-password" required></label>
+      <button id="web-login-submit" type="submit" class="button primary">登录录分后台</button>
+      <p id="web-login-status" role="status"></p>
+    </form>
+  </section>
+</main>
 <div id="console" hidden>
   <header class="masthead">
     <div class="mast-inner shell">
@@ -526,6 +547,7 @@
       <div class="mast-actions">
         <span id="web-connection" class="save-status" role="status">正在连接投屏</span>
         <button type="button" class="button quiet" id="web-open-settings">活动设置</button>
+        <button type="button" class="button quiet" id="web-lock-staff">锁定后台</button>
         <button type="button" class="button quiet" id="web-copy-screen" disabled>复制投屏链接</button>
         <span id="save-status" class="save-status" role="status">本机自动保存</span>
         <details class="menu" id="export-menu">
@@ -739,7 +761,11 @@
       <label class="web-board-picker">已保存的场次<select id="web-switch-board"></select></label>
     </details>
     <div class="dialog-actions web-settings-actions">
-      <button type="button" class="button quiet" id="web-new-board">新建场次</button>
+      <div class="web-board-actions">
+        <button type="button" class="button quiet" id="web-new-board">新建场次</button>
+        <button type="button" class="button quiet" id="web-copy-board">复制场次</button>
+        <label><input type="checkbox" id="web-copy-records">同时复制计分记录</label>
+      </div>
       <div class="web-close-save">
         <button type="button" class="button quiet" id="web-close-settings">取消</button>
         <button type="submit" class="button primary">保存抬头</button>

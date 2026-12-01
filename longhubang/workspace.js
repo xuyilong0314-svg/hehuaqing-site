@@ -1,5 +1,6 @@
 
-import { decodeBytes, getRoomKeys, joinProjectionRoom, openVerifier, projectionId, signSnapshot, verifySnapshot } from "./realtime.js";
+import { getRoomKeys, joinProjectionRoom, openVerifier, projectionId, signSnapshot, verifySnapshot } from "./realtime.js";
+import { lockStaff, readStaffProfile, readTransferCapsule, rememberStaff, restoreStaff, staffProfileKey, staffVault, unlockStaff } from "./staff.js";
 
   const boardPrefix = "longhubang:website:v1:";
   const currentBoard = boardPrefix + "selected";
@@ -7,12 +8,14 @@ import { decodeBytes, getRoomKeys, joinProjectionRoom, openVerifier, projectionI
   const fragment = new URLSearchParams(location.hash.slice(1));
   const screenKey = fragment.has("screen") ? fragment.get("screen") || "invalid" : "";
   const restoreToken = screenKey ? null : fragment.get("restore");
+  const transfer = readTransferCapsule(restoreToken);
   const requestedBoard = new URLSearchParams(location.search).get("board");
   const previousBoard = screenKey ? "" : localStorage.getItem(currentBoard);
-  const boardId = restoreToken ? crypto.randomUUID() : [requestedBoard, previousBoard].find(
+  const boardId = [transfer?.id, requestedBoard, previousBoard].find(
     (id) => typeof id === "string" && validBoardId.test(id)
   ) ?? crypto.randomUUID();
   const storageKey = boardPrefix + boardId;
+  let staffReady = false;
   if (!screenKey) {
     localStorage.setItem(currentBoard, boardId);
     if (!restoreToken && boardId !== requestedBoard) {
@@ -179,12 +182,6 @@ import { decodeBytes, getRoomKeys, joinProjectionRoom, openVerifier, projectionI
 
   const backupText = (records) => JSON.stringify({ version: 2, records });
 
-  function readDisk() {
-    if (screenKey) return [];
-    const raw = localStorage.getItem(storageKey);
-    return raw === null ? [] : readBackup(raw);
-  }
-
   function loadRecords(records) {
     journal = records;
     const ledger = replay(records);
@@ -197,28 +194,16 @@ import { decodeBytes, getRoomKeys, joinProjectionRoom, openVerifier, projectionI
     }));
   }
 
-  function persist(records, restore = false) {
-    if (storageReady || restore) {
-      try {
-        localStorage.setItem(storageKey, backupText(records));
-        storageReady = true;
-      } catch {
-        storageReady = false;
-      }
-    }
+  function persist(records) {
+    if (!staffReady) return;
     loadRecords(records);
+    saveStaffScores(records);
     update();
     publishBoard();
   }
 
   function appendScores(updates, period, type = "add") {
-    if (storageReady) {
-      try {
-        loadRecords(readDisk());
-      } catch {
-        storageReady = false;
-      }
-    }
+    if (!staffReady) return null;
     const time = new Date().toISOString();
     const ledger = replay(journal);
     const changes = [];
@@ -386,7 +371,7 @@ import { decodeBytes, getRoomKeys, joinProjectionRoom, openVerifier, projectionI
     });
     const save = byId("save-status");
     save.classList.toggle("is-warning", !storageReady);
-    save.textContent = !storageReady ? "本机保存失败，请下载备份" :
+    save.textContent = pendingSaves ? "正在保存" : !storageReady ? "本机保存失败，请下载备份" :
       journal.length ? "本机已保存 " + timePart(journal.at(-1).time) : "本机自动保存";
     const journalCount = byId("history-count");
     journalCount.hidden = !journal.length;
@@ -768,12 +753,14 @@ import { decodeBytes, getRoomKeys, joinProjectionRoom, openVerifier, projectionI
       cancelAnimationFrame(race.animation);
       race.active = false;
     }
-    byId("console").hidden = stage;
+    const login = !stage && !staffReady;
+    byId("console").hidden = stage || login;
+    byId("web-login").hidden = !login;
     byId("screen").hidden = !stage;
     byId("stage-static").hidden = replay;
     byId("race-view").hidden = !replay;
     byId("show-race").textContent = replay ? "返回比分" : "追分动画";
-    document.title = byId("stage-title").textContent + (replay ? " · 追分动画" : stage ? " · 投屏" : " · 计分工作台");
+    document.title = login ? "龙虎榜 · 工作人员登录" : byId("stage-title").textContent + (replay ? " · 追分动画" : stage ? " · 投屏" : " · 计分工作台");
     update();
   }
 
@@ -988,15 +975,6 @@ import { decodeBytes, getRoomKeys, joinProjectionRoom, openVerifier, projectionI
     periods.map(({ label }, index) => '<option value="' + index + '">' + label + "</option>").join("");
   byId("filter-team").innerHTML = '<option value="">全部小组</option>' +
     teams.map((name, index) => '<option value="' + index + '">' + name + "</option>").join("");
-  try {
-    const records = readDisk();
-    loadRecords(records);
-    activePeriod = records.findLast(({ type }) => type === "add" || type === "set")?.period ?? 0;
-    if (!isScreen() && localStorage.getItem(storageKey) === null) localStorage.setItem(storageKey, backupText(records));
-  } catch {
-    storageReady = false;
-  }
-
   for (const button of bySelector(".nav button")) button.addEventListener("click", () => {
     if (button.dataset.view === "history") showJournal();
     else changeView(button.dataset.view);
@@ -1214,6 +1192,10 @@ import { decodeBytes, getRoomKeys, joinProjectionRoom, openVerifier, projectionI
   let lastSequence = 0;
   let lastSnapshot = 0;
   let remoteBackup = "";
+  let vault;
+  let saveQueue = Promise.resolve();
+  let pendingSaves = 0;
+  let releaseBoardLock;
 
   function cleanLabel(value, fallback, max) {
     if (typeof value !== "string") return fallback;
@@ -1394,6 +1376,31 @@ import { decodeBytes, getRoomKeys, joinProjectionRoom, openVerifier, projectionI
     picker.disabled = saved.length === 1;
   }
 
+  function saveStaffScores(records) {
+    const backup = backupText(records);
+    pendingSaves++;
+    saveQueue = saveQueue.then(() => vault.set(storageKey, backup)).then(
+      () => { storageReady = true; },
+      () => { storageReady = false; notice("保存失败，请下载备份。"); },
+    ).finally(() => {
+      pendingSaves--;
+      if (!pendingSaves) update();
+    });
+  }
+
+  async function createBoard(copy) {
+    await saveQueue;
+    const id = crypto.randomUUID();
+    if (copy) {
+      const duplicated = { ...settings, event: [...settings.event].slice(0, 35).join("") + "（副本）" };
+      const key = boardPrefix + id;
+      const records = byId("web-copy-records").checked ? journal : [];
+      await vault.set(key, backupText(records));
+      localStorage.setItem(key + ":settings", JSON.stringify(duplicated));
+    }
+    location.assign(activationUrl(id));
+  }
+
   function bindSettings() {
     const dialog = byId("web-settings");
     const form = byId("web-settings-form");
@@ -1417,12 +1424,23 @@ import { decodeBytes, getRoomKeys, joinProjectionRoom, openVerifier, projectionI
         if (Array.isArray(value)) value.forEach((name, index) => { form.elements.namedItem(key + "-" + index).value = name; });
         else form.elements.namedItem(key).value = value;
       }
+      byId("web-copy-records").checked = false;
       showBoardPicker();
     };
     byId("web-open-settings").addEventListener("click", () => { loadFields(); dialog.showModal(); });
     byId("web-close-settings").addEventListener("click", () => dialog.close());
-    byId("web-new-board").addEventListener("click", () => location.assign(activationUrl(crypto.randomUUID())));
-    byId("web-switch-board").addEventListener("change", (event) => location.assign(activationUrl(event.target.value)));
+    byId("web-new-board").addEventListener("click", () => { void createBoard(false); });
+    byId("web-copy-board").addEventListener("click", async () => {
+      const button = byId("web-copy-board");
+      button.disabled = true;
+      try { await createBoard(true); }
+      catch { button.disabled = false; notice("复制场次失败，请重试。"); }
+    });
+    byId("web-switch-board").addEventListener("change", async (event) => {
+      const id = event.target.value;
+      await saveQueue;
+      location.assign(activationUrl(id));
+    });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const data = new FormData(form);
@@ -1440,40 +1458,63 @@ import { decodeBytes, getRoomKeys, joinProjectionRoom, openVerifier, projectionI
   function importLocalBoard() {
     if (!restoreToken) return;
     try {
-      if (restoreToken.length > 380000) throw Error("备份过大");
-      const data = JSON.parse(new TextDecoder().decode(decodeBytes(restoreToken)));
-      const records = readBackup(JSON.stringify(data.backup));
-      useSettings(data.settings);
-      localStorage.setItem(settingsKey, settingsText);
-      persist(records, true);
-      activePeriod = records.findLast(({ type }) => type === "add" || type === "set")?.period ?? 0;
-      notice("已导入 " + records.length + " 笔计分记录。");
+      if (!transfer || transfer.id !== boardId || !validBoardId.test(transfer.id)) throw Error("备份格式有误");
+      const profile = readStaffProfile();
+      if (profile && profile.check !== transfer.profile.check) throw Error("本浏览器已设有其他录分密码");
+      if (localStorage.getItem(storageKey + ":encrypted") === null && localStorage.getItem(storageKey) === null) {
+        if (!profile) localStorage.setItem(staffProfileKey, JSON.stringify(transfer.profile));
+        localStorage.setItem(storageKey + ":encrypted", transfer.backup);
+        localStorage.setItem(settingsKey, JSON.stringify(validatedSettings(transfer.settings)));
+      }
+      return "已带入原有记录，请登录。";
     } catch {
-      notice("无法导入这份备份，可从导出菜单重新恢复。");
+      return "无法导入备份。登录后可从「导出」恢复。";
     } finally {
       history.replaceState(null, "", activationUrl(boardId));
     }
   }
 
-  async function startWebsite() {
-    byId("leave-screen").hidden = true;
-    if (screenKey) {
-      try { await startViewer(); }
-      catch { setRoomStatus("web-stage-connection", "投屏连接失败", true); }
-      return;
+  async function enterWorkspace(key) {
+    if (navigator.locks && !releaseBoardLock) {
+      const acquired = await new Promise((resolve) => {
+        void navigator.locks.request(storageKey, { ifAvailable: true }, (lock) => {
+          if (!lock) return resolve(false);
+          resolve(true);
+          return new Promise((release) => {
+            releaseBoardLock = release;
+            window.addEventListener("pagehide", release, { once: true });
+          });
+        }).catch(() => resolve(false));
+      });
+      if (!acquired) throw Error("此场次已在另一个录分窗口打开。");
+    }
+    vault = staffVault(key);
+    const encrypted = await vault.get(storageKey);
+    const legacy = localStorage.getItem(storageKey);
+    const records = encrypted ?? legacy;
+    if (records !== null) {
+      loadRecords(readBackup(records));
+      if (encrypted === null) await vault.set(storageKey, backupText(journal));
+      activePeriod = journal.findLast(({ type }) => type === "add" || type === "set")?.period ?? 0;
     }
     useSettings(readSettings());
     if (!localStorage.getItem(settingsKey)) localStorage.setItem(settingsKey, settingsText);
     bindSettings();
-    importLocalBoard();
+    staffReady = true;
     refreshMode();
+    chooseFastGroup();
+    byId("web-lock-staff").addEventListener("click", async () => {
+      await saveQueue;
+      lockStaff();
+      location.reload();
+    });
     byId("web-copy-screen").addEventListener("click", async () => {
       const url = screenUrl();
       try { await navigator.clipboard.writeText(url); notice("投屏链接已复制。"); }
       catch { window.prompt("复制投屏链接", url); }
     });
     try {
-      roomKeys = await getRoomKeys(storageKey + ":keys");
+      roomKeys = await getRoomKeys(storageKey + ":keys", vault);
       byId("open-screen").disabled = false;
       byId("web-copy-screen").disabled = false;
       room = await joinProjectionRoom(roomKeys.id, {
@@ -1488,6 +1529,58 @@ import { decodeBytes, getRoomKeys, joinProjectionRoom, openVerifier, projectionI
     }
   }
 
+  async function startWebsite() {
+    byId("leave-screen").hidden = true;
+    if (screenKey) {
+      try { await startViewer(); }
+      catch { setRoomStatus("web-stage-connection", "投屏连接失败", true); }
+      return;
+    }
+    const message = importLocalBoard();
+    const profile = readStaffProfile();
+    const input = byId("web-login-password");
+    const button = byId("web-login-submit");
+    const status = byId("web-login-status");
+    byId("web-login-heading").textContent = profile ? "工作人员登录" : "设置录分密码";
+    byId("web-login-help").textContent = profile
+      ? "输入本机录分密码，打开已保存的场次。"
+      : "首次使用，请为这台电脑的录分后台设置密码。";
+    input.autocomplete = profile ? "current-password" : "new-password";
+    button.textContent = profile ? "登录录分后台" : "设置密码并进入";
+    if (message) status.textContent = message;
+    const continueWith = async (key) => {
+      try {
+        await rememberStaff(key);
+        await enterWorkspace(key);
+      } catch (error) {
+        status.textContent = error.message || "无法打开录分台";
+      }
+    };
+    const remembered = await restoreStaff(profile);
+    if (remembered) await continueWith(remembered);
+    if (staffReady) return;
+    byId("web-login-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      status.textContent = "";
+      try {
+        const key = await unlockStaff(input.value, readStaffProfile());
+        if (!key) {
+          status.textContent = "密码不正确，请重试。";
+          input.select();
+        } else {
+          input.value = "";
+          await continueWith(key);
+        }
+      } catch {
+        status.textContent = "无法登录，请检查浏览器存储。";
+      } finally {
+        button.disabled = false;
+      }
+    });
+    input.focus();
+  }
+
 
   window.addEventListener("hashchange", () => {
     const params = new URLSearchParams(location.hash.slice(1));
@@ -1496,18 +1589,17 @@ import { decodeBytes, getRoomKeys, joinProjectionRoom, openVerifier, projectionI
     else refreshMode();
   });
   window.addEventListener("storage", (event) => {
-    if (screenKey || ![storageKey, settingsKey].includes(event.key)) return;
-    try {
-      if (event.key === settingsKey) useSettings(readSettings());
-      else loadRecords(readDisk());
-      refreshMode();
-      publishBoard();
-    } catch {
-      storageReady = false;
-      update();
-    }
+    if (!staffReady || event.key !== settingsKey) return;
+    useSettings(readSettings());
+    refreshMode();
+    publishBoard();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted && !screenKey) location.reload();
+  });
+  window.addEventListener("beforeunload", (event) => {
+    if (pendingSaves) event.preventDefault();
   });
 
   refreshMode();
   void startWebsite();
-  if (!isScreen()) chooseFastGroup();
