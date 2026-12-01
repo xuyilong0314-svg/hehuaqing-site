@@ -1,7 +1,8 @@
 import {esc,stageName,validStage,validDate} from './core.js?v=20261126-paper-entry-1';
 import {caseTimeline,visitPhotos} from './comparison.js?v=20261126-paper-entry-1';
 import {planEntries,planTitle,planUsageLabel,hasPlan} from './case-workspace.js?v=20261126-paper-entry-1';
-import {choiceGroup,TONGUE_COMPARE_FIELDS} from './workflow.js?v=20261126-paper-entry-1';
+import {choiceGroup,TONGUE_COMPARE_FIELDS} from './workflow.js?v=20261201-form-guide-1';
+import {formGuideButton,withFormGuide} from './form-guide.js?v=20261201-form-guide-1';
 
 const dayOf=stage=>Number(stage?.slice(1));
 const dateText=value=>validDate(value)?value.replaceAll('-','.'):'';
@@ -113,10 +114,12 @@ export function weekReviewMarkup(c,stage,observations,photos,url,{owner=false}={
     return '<option value="'+o.stage+'"'+(o.stage===ref?' selected':'')+'>'+weekly+esc(stageName(o.stage))+
       (o.actual_date?' · '+dateText(o.actual_date):'')+status+'</option>';
   }).join('');
+  const guide=(name,label)=>owner?formGuideButton(name,label):'';
   return '<section class="week-review paper-section" id="week-review" tabindex="-1" data-reference="'+ref+'">'+
-    '<h3>上周对照</h3><label class="field">对照哪次观察<select class="input" name="week_compare_reference">'+options+'</select></label>'+
+    '<h3>上周对照</h3><div class="field">'+withFormGuide('<label for="week-compare-reference">对照哪次观察</label>',guide('week_compare_reference','对照哪次观察'))+
+    '<select class="input" id="week-compare-reference" name="week_compare_reference">'+options+'</select></div>'+
     '<input type="hidden" name="week_compare_drafts" value=""><div data-week-review-content>'+weekReviewContent(c,stage,ref,observations,photos,url)+'</div>'+
     '<fieldset class="week-review-assessment"'+(owner?'':' disabled')+'><legend>本次舌象与所选记录比较</legend><div class="record-select-grid">'+
-    TONGUE_COMPARE_FIELDS.map((label,i)=>choiceGroup(label,'compare_'+i,scores[i],compareChoices)).join('')+
+    TONGUE_COMPARE_FIELDS.map((label,i)=>choiceGroup(label,'compare_'+i,scores[i],compareChoices,{example:guide('compare_'+i,label+'对照')})).join('')+
     '</div><p class="small muted">同条件观察。未观察或看不清时选「未评」。</p></fieldset></section>';
 }
