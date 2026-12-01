@@ -1,6 +1,6 @@
 import {ITEMS,PRODUCTS,esc,stageName,today,addDays,validDate,validStage,stageDays,stageSchedule,firstPlanDates,keepsFollowupSchedule} from './core.js?v=20261126-paper-entry-1';
-import {paperEntryFields} from './paper-entry.js?v=20261201-first-guide-1';
-import {firstExampleButton,firstExampleDialog,withFirstExample} from './first-observation-guide.js?v=20261201-first-guide-1';
+import {paperEntryFields} from './paper-entry.js?v=20261201-form-guide-1';
+import {formGuideButton,withFormGuide} from './form-guide.js?v=20261201-form-guide-1';
 import {discomfortFields, followupReceipt, quickFollowupContext, readDiscomfort} from './followup.js?v=20261130-followup-1';
 
 // Printed constants from the six-page A-form V1.1. Quantities/frequency stay blank.
@@ -35,7 +35,7 @@ export function choiceGroup(label,name,value,options,{required=false,example=''}
   const [v,l]=Array.isArray(option)?option:[option,option];
   return '<label><input type="radio" name="'+esc(name)+'" value="'+esc(v)+'"'+(v===value?' checked':'')+(required?' required':'')+'><span>'+esc(l)+'</span></label>';
  }).join('');
- return '<fieldset class="paper-choice"><legend>'+withFirstExample(label,example)+'</legend><div class="paper-options">'+choices+'</div></fieldset>';
+ return '<fieldset class="paper-choice"><legend>'+withFormGuide(label,example)+'</legend><div class="paper-options">'+choices+'</div></fieldset>';
 }
 export const AXIS_OPTIONS=['火扶正','土水固本','金木起势','待定'];
 export function axisValues(value){
@@ -45,7 +45,7 @@ export function axisValues(value){
 export const readAxis=f=>axisValues(f.getAll('axis')).join('、');
 export function axisChoices(value='待定',example=''){
  const selected=axisValues(value),options=[...new Set([...AXIS_OPTIONS,...selected])];
- return '<fieldset class="paper-choice"><legend>'+withFirstExample('本次主轴（可多选）',example)+'</legend><div class="paper-options">'+options.map(x=>'<label><input type="checkbox" name="axis" value="'+esc(x)+'"'+(selected.includes(x)?' checked':'')+'><span>'+esc(x)+'</span></label>').join('')+'</div></fieldset>';
+ return '<fieldset class="paper-choice"><legend>'+withFormGuide('本次主轴（可多选）',example)+'</legend><div class="paper-options">'+options.map(x=>'<label><input type="checkbox" name="axis" value="'+esc(x)+'"'+(selected.includes(x)?' checked':'')+'><span>'+esc(x)+'</span></label>').join('')+'</div></fieldset>';
 }
 export function syncAxisChoices(form,changed){
  if(!changed.checked)return;
@@ -55,7 +55,7 @@ export function syncAxisChoices(form,changed){
 }
 export function shapeControls(t,field,example=()=> ''){
  const selected=t.elements||[...String(t.form||'')].filter(x=>['金','木','土','水'].includes(x));
- return '<fieldset class="paper-choice"><legend>'+withFirstExample('整体形态（可多选）',example('shape_elements','整体形态'))+'</legend><div class="paper-options">'+['金','木','土','水'].map(x=>'<label><input type="checkbox" name="shape_elements" value="'+x+'"'+(selected.includes(x)?' checked':'')+'><span>'+x+'</span></label>').join('')+'</div></fieldset>'+field('组合','form',t.form||'','text','maxlength="80" placeholder="按本次观察填写组合"')+'<div class="shape-presets"><span>常用组合</span>'+['金木','木土','土水'].map(x=>'<button type="button" class="btn tiny secondary" data-shape-combo="'+x+'">'+x+'</button>').join('')+example('shape_presets','常用组合')+'</div>';
+ return '<fieldset class="paper-choice"><legend>'+withFormGuide('整体形态（可多选）',example('shape_elements','整体形态'))+'</legend><div class="paper-options">'+['金','木','土','水'].map(x=>'<label><input type="checkbox" name="shape_elements" value="'+x+'"'+(selected.includes(x)?' checked':'')+'><span>'+x+'</span></label>').join('')+'</div></fieldset>'+field('组合','form',t.form||'','text','maxlength="80" placeholder="按本次观察填写组合"')+'<div class="shape-presets"><span>常用组合</span>'+['金木','木土','土水'].map(x=>'<button type="button" class="btn tiny secondary" data-shape-combo="'+x+'">'+x+'</button>').join('')+example('shape_presets','常用组合')+'</div>';
 }
 
 export const FOUR_ACTIONS=[['diet','饮食有节'],['movement','运动有度'],['emotion','情志有恒'],['rest','起居有常']];
@@ -141,8 +141,11 @@ function planProductButtons(example=''){
 export function renderStageForm(c,o,stage,ctx,h){
  const flow=stageFlow(stage),d=o?.data||{},t=d.tongue||{},plan=d.plan||{},first=stage==='d1';
  const {ratingControls,productsHTML,icon}=h;
- const showExamples=first&&ctx.isOwner;
- const example=(key,label,caption)=>showExamples?firstExampleButton(key,label,caption):'';
+ const showExamples=ctx.isOwner;
+ const followupGuideKeys={actual_date:'followup_date',quote:'followup_quote',plan_decision:'followup_plan_decision',save_options:'save_later_visit'};
+ const example=(key,label,caption)=>showExamples
+  ? formGuideButton(key,label,caption,first?key:(followupGuideKeys[key]||key))
+  : '';
  const field=(label,name,value,type,attrs)=>h.field(label,name,value,type,attrs,example(name,label));
  const area=(label,name,value,placeholder)=>h.area(label,name,value,placeholder,example(name,label));
  const select=(label,name,value,options)=>h.select(label,name,value,options,example(name,label));
@@ -164,7 +167,7 @@ export function renderStageForm(c,o,stage,ctx,h){
  const planDateField=(label,key,value)=>field(label,'plan_'+key,value,'date',
   planDates?'readonly':anchor||typeof plan[key]==='string'?'':'data-initial-date="'+esc(value)+'"');
  const planDatesTools=(anchor?'<input type="hidden" name="plan_date_anchor" value="'+esc(anchor.startDate)+'">'+
-  withFirstExample('<label class="service-shift"><input type="checkbox" name="plan_custom_dates" data-start="'+esc(anchor.startDate)+'" data-end="'+esc(anchor.endDate)+'"'+(!planDates?' checked':'')+'> 自定本套方案日期</label>',example('plan_custom_dates','自定本套方案日期')):'')+
+  withFormGuide('<label class="service-shift"><input type="checkbox" name="plan_custom_dates" data-start="'+esc(anchor.startDate)+'" data-end="'+esc(anchor.endDate)+'"'+(!planDates?' checked':'')+'> 自定本套方案日期</label>',example('plan_custom_dates','自定本套方案日期')):'')+
   (ctx.isOwner?'<button type="button" class="text-btn" data-recalculate-plan-dates data-first="'+first+'"'+(planDates?' hidden':'')+'>按本次实际日期重填方案日期</button>':'');
  const productEditor=(rows,scope)=>{
   const isPlan=scope==='plan';
@@ -174,7 +177,7 @@ export function renderStageForm(c,o,stage,ctx,h){
   const title=isPlan?'<h3 id="plan-product-heading" tabindex="-1">逐项填写产品方案</h3>'+
    (ctx.isOwner?planProductButtons(example('product_group','产品分组')):'')+
    '<p class="small muted">使用时间可按实际约定修改。每次量和每日次数按本次安排填写，未用项选「未用」。</p>':'';
-  return '<div class="product-editor"'+(isPlan?' id="plan-product-editor" data-plan-product-view="all"':'')+'>'+title+productsHTML(rows,scope,showExamples)+'<div class="product-add">'+withFirstExample('<label class="label" for="'+selectId+'">'+addLabel+'</label>',isPlan?example('add_plan_product',addLabel):'')+'<div class="row"><select id="'+selectId+'">'+choices.map(p=>'<option>'+esc(p)+'</option>').join('')+'<option value="other">其他产品（手填）</option></select><button type="button" class="btn tiny secondary" data-action="add-product" data-scope="'+scope+'">添加</button></div>'+
+  return '<div class="product-editor"'+(isPlan?' id="plan-product-editor" data-plan-product-view="all"':'')+'>'+title+productsHTML(rows,scope,showExamples)+'<div class="product-add">'+withFormGuide('<label class="label" for="'+selectId+'">'+addLabel+'</label>',example(isPlan?'add_plan_product':'add_actual_product',addLabel))+'<div class="row"><select id="'+selectId+'">'+choices.map(p=>'<option>'+esc(p)+'</option>').join('')+'<option value="other">其他产品（手填）</option></select><button type="button" class="btn tiny secondary" data-action="add-product" data-scope="'+scope+'">添加</button></div>'+
    (isPlan?'':'<button type="button" class="text-btn" data-action="add-product-template" data-scope="'+scope+'">展开原表六项产品清单</button>')+'</div></div>';
  };
  const overallAction=optionGroup('日常行动','action',d.action||'未核对',['已落实','部分落实','未落实','未核对']);
@@ -270,11 +273,11 @@ export function renderStageForm(c,o,stage,ctx,h){
    recordingSource+photos+tongue+'</div></details></div></details>';
   const finish=ctx.isOwner?'<div id="observation-save" class="savebar followup-save" tabindex="-1" role="group" aria-label="保存回访">'+
    '<div id="form-error" tabindex="-1"></div><p id="save-state" role="status">'+esc(status)+'</p>'+
-   '<div class="observation-save-actions">'+
+   example('finish_followup','保存回访')+'<div class="observation-save-actions">'+
    (o?.status==='submitted'?'':'<button type="submit" name="intent" value="draft" class="btn secondary">暂存草稿</button>')+
    '<button type="submit" name="intent" value="finish-followup" class="btn">完成本次回访</button>'+
    '</div></div>':'<p class="small muted">这是学员保存的原始记录。评语可在「老师整理」填写。</p>';
-  return '<form id="observation-form" class="panel observation-sheet quick-followup" data-id="'+esc(o?.id||'')+'">'+
+  return '<form id="observation-form" class="panel observation-sheet quick-followup" data-id="'+esc(o?.id||'')+'"'+(showExamples?' data-observation-guides':'')+'>'+
    '<p id="stage-arrival" class="stage-arrival" role="status" tabindex="-1" hidden></p>'+
    '<header class="followup-heading"><div><h2 id="observation-entry">第 3 天回访</h2><p>'+esc(c.name)+' · '+esc(status)+'</p></div>'+
    (ctx.isOwner?'<button type="button" class="text-btn" data-open-paper-entry aria-controls="followup-record-details">补录纸质记录</button>':'')+
@@ -294,7 +297,7 @@ export function renderStageForm(c,o,stage,ctx,h){
  const finishActions=`<div id="observation-save" class="savebar" tabindex="-1" role="group" aria-label="保存与提交">
   <div id="form-error"></div>
   <small id="save-state" role="status">${ctx.demo?'体验模式，未上传云端':status}</small>
-  <p class="small muted">${withFirstExample('暂存草稿可下次继续填写。填完后请提交。',example('save_options','保存与提交'))}</p>
+  <p class="small muted">${withFormGuide('暂存草稿可下次继续填写。填完后请提交。',example('save_options','保存与提交'))}</p>
   ${ctx.weekReviewHTML?'<button type="button" class="text-btn" data-jump-week-review aria-controls="week-review">查看上周对照 ↑</button>':''}
   <div class="observation-save-actions">
    <button type="submit" name="intent" value="draft" class="btn secondary">暂存草稿</button>
@@ -302,13 +305,12 @@ export function renderStageForm(c,o,stage,ctx,h){
    <button type="submit" name="intent" value="continue" class="btn" data-advance-label="${advanceLabel}">提交并${advanceLabel}</button>
   </div>
  </div>`;
- return '<form id="observation-form" class="panel observation-sheet" data-id="'+esc(o?.id||'')+'"'+(showExamples?' data-first-observation-examples':'')+'>'+
+ return '<form id="observation-form" class="panel observation-sheet" data-id="'+esc(o?.id||'')+'"'+(showExamples?' data-observation-guides':'')+'>'+
   '<p id="stage-arrival" class="stage-arrival" role="status" tabindex="-1" hidden></p>'+guide+shortcuts+
   '<div class="form-top"><div><h2 id="observation-entry">'+stageName(stage)+'</h2><p>'+esc(c.name)+' · '+esc(c.code)+'<br>'+status+'</p></div>'+
   recordingDate+'</div>'+firstLinks+disabledFields+observationFields+
   photos+tongue+(ctx.weekReviewHTML?'</fieldset>'+ctx.weekReviewHTML+disabledFields:'')+
   planSection+actions+review+recap+'</fieldset>'+
   (ctx.isOwner?followupNotice+finishActions:
-   '<div class="notice">正在查看学员的原始记录。请在“老师整理”中填写评语。</div>')+'</form>'+
-   (showExamples?firstExampleDialog():'');
+   '<div class="notice">正在查看学员的原始记录。请在“老师整理”中填写评语。</div>')+'</form>';
 }

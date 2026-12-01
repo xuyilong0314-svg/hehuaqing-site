@@ -1,16 +1,16 @@
 import {esc,today,addDays,validDate,keepsFollowupSchedule,preserveFollowupSchedule} from './core.js?v=20261126-paper-entry-1';
 
-import {withFirstExample} from './first-observation-guide.js?v=20261201-first-guide-1';
+import {withFormGuide} from './form-guide.js?v=20261201-form-guide-1';
 
 export function paperEntryFields(data={},example=()=> ''){
  const paper=data.entrySource==='paper';
  const sync=paper&&data.schedulePolicy==='adjust';
- return '<div class="observation-entry-source">'+withFirstExample('<label for="entry-source">录入方式</label>',example('entrySource','录入方式'))+
+ return '<div class="observation-entry-source">'+withFormGuide('<label for="entry-source">录入方式</label>',example('entrySource','录入方式'))+
   '<select class="input" id="entry-source" name="entrySource"><option value="online">电子录入</option>'+
   '<option value="paper"'+(paper?' selected':'')+'>纸质补录</option></select>'+
   '<div data-paper-entry-fields'+(paper?'':' hidden')+'>'+
-  withFirstExample('<label class="field" for="paper-next-date">纸上约定的下次日期（选填）<input class="input" id="paper-next-date" type="date" name="paperNextDate" value="'+esc(data.paperNextDate||'')+'"'+(paper?'':' disabled')+'></label>',example('paperNextDate','纸上约定的下次日期'))+
-  withFirstExample('<label class="service-shift"><input type="checkbox" name="paper_sync_followup"'+(sync?' checked':'')+(paper?'':' disabled')+'> 同步调整后续回访</label>',example('paper_sync_followup','同步调整后续回访'))+
+  withFormGuide('<label class="field" for="paper-next-date">纸上约定的下次日期（选填）<input class="input" id="paper-next-date" type="date" name="paperNextDate" value="'+esc(data.paperNextDate||'')+'"'+(paper?'':' disabled')+'></label>',example('paperNextDate','纸上约定的下次日期'))+
+  withFormGuide('<label class="service-shift"><input type="checkbox" name="paper_sync_followup"'+(sync?' checked':'')+(paper?'':' disabled')+'> 同步调整后续回访</label>',example('paper_sync_followup','同步调整后续回访'))+
   '<p class="small muted" data-paper-followup-note>'+paperFollowupNote(sync)+'</p></div></div>';
 }
 
