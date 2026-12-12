@@ -39,7 +39,7 @@ export function shareData(pathname, hash = '') {
     return {
       title: page.kind === 'chapter' ? page.title + '｜梦中灯｜何华清' : '梦中灯｜你睡吧，我在这里。｜何华清',
       description: '何华清写给病中读者的一百零八个梦。你摸到哪一颗，我就从哪一个梦讲起。',
-      url, image: ORIGIN + '/books/meng-zhong-deng/assets/cover.jpg?v=20261212',
+      url, image: ORIGIN + '/books/meng-zhong-deng/assets/cover.jpg?v=20261212-tear',
       width: '1024', height: '1536', type: 'book'
     };
   }
