@@ -1,0 +1,286 @@
+/* 《在人间读六祖坛经》《一周一会》《灯火与山路》
+   Load after the book's own reader stylesheet. Page fonts, scripts and print rules stay in place. */
+@media screen {
+  :root {
+    --paper: #fffefa;
+    --panel: #f7f8f7;
+    --ink: #1b2a40;
+    --accent: #123f6c;
+    --muted: #51687d;
+    --folio: #97541f;
+    --on-accent: #fffefa;
+    --line: #d5dfe4;
+    --rule: var(--line);
+    --selection: #e5edf2;
+    --green: var(--accent);
+    --margin: clamp(1.25rem, 5.6vw, 3.75rem);
+    --measure: 31em;
+  }
+
+  /* Keep the volume introductions identifiable in daylight and at night. */
+  :root[data-book="yizhou-yihui"] { --accent: #1e446c; --folio: #915120; }
+  :root[data-book="denghuo-yu-shanlu"] { --accent: #165068; --folio: #925117; --measure: 32em; }
+  :root[data-theme="dark"] {
+    --paper: #131f2b;
+    --panel: #1b2a39;
+    --ink: #e5e8e9;
+    --accent: #bad8f1;
+    --muted: #adc0d0;
+    --folio: #e9b97d;
+    --on-accent: #152330;
+    --line: #374c5d;
+    --selection: #2e4558;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-theme="dark"]) {
+      --paper: #131f2b;
+      --panel: #1b2a39;
+      --ink: #e5e8e9;
+      --accent: #bad8f1;
+      --muted: #adc0d0;
+      --folio: #e9b97d;
+      --on-accent: #152330;
+      --line: #374c5d;
+      --selection: #2e4558;
+    }
+  }
+  :root[data-book] { --reading-size: clamp(1.25rem, 1.12rem + .32vw, 1.375rem); }
+  :root[data-book][data-size="small"] { --reading-size: 1.125rem; }
+  :root[data-book][data-size="large"] { --reading-size: 1.5rem; }
+  :root[data-book] { --sans: var(--ui); }
+
+  body { line-break: strict; -webkit-text-size-adjust: 100%; }
+  ::selection { color: var(--ink); background: var(--selection); }
+  .toolbar-inner, .topbar-inner { max-width: 1160px; padding-inline: var(--margin); }
+  .shelf, .brand { color: var(--accent); font-family: var(--serif); }
+  .shelf { font-size: 1rem; letter-spacing: .025em; }
+  .control, .quiet-button, .text-button { font-size: .9rem; }
+  .toolbar-actions, .top-actions { gap: clamp(.375rem, 2.4vw, 1.5rem); }
+  .toolbar-inner { font-size: .875rem; }
+  .control { justify-content: center; min-width: 44px; }
+  .brand::before, .progress-fill { background: var(--folio); }
+  .primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .primary, .actions { font-size: .9375rem; }
+  .cover-art img, .book-cover {
+    aspect-ratio: auto;
+    object-fit: contain;
+    height: auto;
+    outline: 1px solid rgb(60 81 94 / 10%);
+    box-shadow: 1px 3px 7px rgb(13 32 50 / 10%), 6px 19px 40px -13px rgb(13 32 50 / 25%);
+  }
+
+  /* Front matter of the sutra reader. */
+  .landing { max-width: 1050px; padding: clamp(2.5rem, 6vw, 5rem) var(--margin) 2.75rem; }
+  .hero { min-height: auto; grid-template-columns: minmax(0, 1fr) minmax(248px, 35%); gap: clamp(2rem, 8vw, 7rem); }
+  .hero-copy { padding: 0; }
+  .hero h1 { font-size: clamp(2.5rem, 4.6vw, 3.875rem); color: var(--accent); font-weight: 600; }
+  .byline { font: 400 1rem/1.6 var(--serif); letter-spacing: .12em; color: var(--folio); margin-bottom: 1.25rem; }
+  .hero-subtitle { font-size: clamp(1.0625rem, 1.7vw, 1.3125rem); margin: 1.25rem 0 1.8rem; }
+  .hero-actions { gap: .6rem 1.3rem; }
+  .resume-detail:empty { display: none; }
+  .book-facts { margin-top: 2rem; font-size: .8125rem; line-height: 1.65; }
+  .landing-footer { flex-wrap: wrap; font-size: .875rem; gap: .5rem 1.5rem; margin-top: clamp(2.25rem, 5vw, 4rem); padding-top: 1rem; }
+  .landing-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .downloads { flex-wrap: wrap; gap: .5rem 1.25rem; }
+
+  /* Split readers. Give the yearly cycle its dates and the memoir its opening text. */
+  .cover { padding-inline: var(--margin); border-bottom: 1px solid var(--line); }
+  .cover-years { font-size: clamp(1.25rem, 2.2vw, 1.7rem); letter-spacing: .08em; color: var(--folio); }
+  .cover-count { font: 400 1rem/1.7 var(--serif); color: var(--muted); }
+  :root[data-book="denghuo-yu-shanlu"] .cover {
+    --cover-bg: var(--paper); --cover-ink: var(--ink); --cover-subtle: var(--muted);
+    --cover-action-ink: var(--on-accent);
+  }
+  .cover .primary { color: var(--on-accent); background: var(--accent); }
+  .cover .text-action { color: var(--accent); }
+  .cover-summary { text-wrap: pretty; font-size: clamp(1.0625rem, 1.65vw, 1.3125rem); line-height: 1.85; }
+  @media (min-width: 620px) {
+    :root[data-book="yizhou-yihui"] .cover {
+      grid-template-columns: minmax(216px, 310px) minmax(228px, 344px);
+      grid-template-rows: 1fr auto 1fr;
+      gap: 1.2rem clamp(2.25rem, 7.2vw, 6.5rem);
+    }
+    :root[data-book="yizhou-yihui"] .book-cover { grid-area: 1 / 1 / 4 / 2; }
+    :root[data-book="yizhou-yihui"] .cover > h1.visually-hidden,
+    :root[data-book="denghuo-yu-shanlu"] .cover-copy h1.visually-hidden {
+      position: static; clip-path: none; width: auto; height: auto; white-space: normal;
+      color: var(--accent); font-size: clamp(2.5rem, 4vw, 3.7rem);
+      letter-spacing: .07em; margin: 0; overflow: visible;
+    }
+    :root[data-book="yizhou-yihui"] .cover > h1 { grid-area: 1 / 2; align-self: end; }
+    :root[data-book="yizhou-yihui"] .cover-copy { grid-area: 2 / 2 / 4 / 3; align-self: start; }
+    :root[data-book="denghuo-yu-shanlu"] .cover-copy h1.visually-hidden { margin-bottom: 1.2rem; }
+  }
+
+  /* Contents use separate columns for folio, title and date. */
+  .cover-contents { padding: clamp(2.5rem, 5.6vw, 4.5rem) var(--margin); max-width: calc(42rem + 2 * var(--margin)); }
+  .cover-contents > h2, .panel-header h2, .drawer-head h2, .settings-head h2 { color: var(--accent); letter-spacing: .045em; }
+  .cover-contents > h2 { margin-bottom: 1rem; font-size: clamp(1.6rem, 2vw + 1rem, 2.125rem); }
+  .volume-jumps a { font: 400 1rem/1.55 var(--serif); }
+  .cover-contents .volume-jumps { gap: .25rem 1.8rem; margin: .375rem 0 1.7rem; }
+  .contents-list { font-size: 1.0625rem; }
+  .cover-contents .contents-list { row-gap: 1.8rem; font-size: clamp(1.0625rem, .95rem + .45vw, 1.25rem); }
+  .contents-part { color: var(--accent); padding: .95rem 0 .5rem; font-size: 1.1em; letter-spacing: .02em; }
+  .contents-part span { color: var(--folio); font: 400 .78em/1.6 var(--serif); }
+  .contents-list .toc-label { font: 400 .88em/1.6 var(--serif); font-variant-numeric: tabular-nums; color: var(--folio); }
+  .contents-list ol { margin: 0; }
+  .contents-list a { padding-inline: 0; line-height: 1.65; }
+  .contents-list ol a { padding-inline: 0; }
+  .contents-list time { font: 400 .8em/1.5 var(--serif); font-variant-numeric: tabular-nums; letter-spacing: .025em; }
+  .cover-contents .contents-list ol li + li { border-top: 0; }
+  .contents-list a[aria-current="page"] { box-shadow: -6px 0 var(--selection), -8px 0 var(--folio), 6px 0 var(--selection); }
+  .panel { background: var(--paper); max-height: min(88dvh, 48rem); }
+  .panel-header { background: var(--paper); }
+  .panel::backdrop, .drawer::backdrop, .settings::backdrop { background: rgb(8 25 43 / 35%); }
+  .drawer[open] { display: flex; flex-direction: column; }
+  .drawer-head, .book-search { flex: none; }
+  .contents-nav, .search-results { flex: 1; min-height: 0; height: auto; }
+  .contents-nav > ol > li > a { color: var(--accent); font-size: 1.125rem; font-weight: 600; }
+  .contents-nav ol ol a { color: var(--ink); font: 400 1rem/1.7 var(--serif); padding-left: 1rem; }
+  .contents-nav a[aria-current="location"] { color: var(--folio); }
+  .contents-nav a:hover { text-decoration: underline; }
+  .book-search input { font-size: 1rem; }
+  .settings { max-height: 90vh; max-height: 90dvh; overflow-y: auto; }
+
+  /* Each title retains its own Song-style fonts and existing user controls. */
+  .reader, main.reading {
+    padding-inline: var(--margin);
+    max-width: min(50rem, calc(var(--measure) + 2 * var(--margin)));
+    font-size: var(--reading-size);
+  }
+  .reader { position: relative; padding-top: 0; }
+  .reading-unit, .book-unit { padding-top: clamp(2.35rem, 5.2vw, 4.3rem); line-height: 1.85; }
+  /* The sharing module inserts its controls after the first frame. Keep existing
+     saved paragraph offsets stable while it initializes or changes chapters. */
+  .reader > .book-unit { padding-top: 4.4rem; }
+  .reader > .hhq-reading-actions {
+    position: absolute;
+    top: .4rem;
+    inset-inline: var(--margin);
+    margin: 0;
+    gap: 1rem;
+  }
+  .reader > .hhq-page-actions, .landing > .hhq-page-actions {
+    --hhq-ink: var(--muted);
+    --hhq-line: transparent;
+    --hhq-paper: transparent;
+  }
+  .reader > .hhq-page-actions button, .landing > .hhq-page-actions button {
+    padding-inline: .1rem;
+    border-radius: 0;
+    color: var(--muted);
+    font-size: .8125rem;
+  }
+  .reader > .hhq-page-actions button:hover, .landing > .hhq-page-actions button:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: .3em;
+  }
+  .landing > .hhq-page-actions { margin: 1rem 0 0; gap: 1.25rem; }
+  .landing > .hhq-page-actions + .landing-footer { margin-top: 1rem; }
+  .book-unit h1, .chapter-head h1, .endmatter .chapter-head h1 {
+    font-size: clamp(1.68rem, 1.44em + .42vw, 2.55rem);
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.48;
+    letter-spacing: .025em;
+    text-wrap: balance;
+    margin: 0;
+  }
+  .book-unit h1, .chapter-head { margin-bottom: 1.5rem; }
+  .book-unit h1 .chapter-label, .chapter-head .chapter-label {
+    font: 400 clamp(.95rem, .85rem + .25vw, 1.0625rem)/1.65 var(--serif);
+    letter-spacing: .09em;
+    color: var(--folio);
+    margin: 0 0 .6rem;
+  }
+  .chapter-head .lecture-date { margin-top: .6rem; color: var(--muted); font: 400 .94rem/1.6 var(--serif); }
+  .chapter-head .lecture-date time { letter-spacing: .035em; }
+  .book-unit h2, .chapter-prose h2 { color: var(--accent); font-size: 1.18em; font-weight: 600; line-height: 1.6; margin: 2.2em 0 .9em; }
+  .book-unit h1 + h2 { margin-top: 0; }
+  .book-unit h2 .section-no { color: var(--folio); font: 400 .85em/1.3 var(--serif); margin-right: .45em; }
+  .book-unit h3, .chronology h3 { font-size: 1em; color: var(--accent); }
+  .book-unit > p, .chapter-prose > p.body, .chapter-prose > p:not([class]) {
+    text-indent: 2em;
+    text-align: justify;
+    margin: 0 0 .3em;
+  }
+  .book-unit .source-text { text-indent: 0; font-size: .87em; line-height: 1.85; }
+  .chapter-prose .verse, .chapter-prose .quote, .chapter-prose .poem {
+    border-color: var(--folio);
+    margin-inline-start: .55em;
+    padding-inline-start: 1em;
+    text-indent: 0;
+    text-align: left;
+  }
+  .chapter-prose .verse-credit, .chapter-prose .note, .chapter-head .note { font-size: .88em; }
+  .chronology time, .chronology small { font-size: .82em; }
+  .chapter-navigation, .chapter-turns { margin-top: 2.5em; }
+  .chapter-link span, .turn-link { color: var(--accent); font-size: .93em; }
+  .chapter-link small, .turn-label { color: var(--folio); font: 400 .875rem/1.6 var(--serif); }
+  .chapter-link:last-child { align-items: flex-end; }
+  .reader-footer, .site-foot { font-size: .875rem; }
+
+  @media (max-width: 760px) {
+    .toolbar-inner, .topbar-inner { padding-inline: clamp(.75rem, 4vw, 1.25rem); gap: .375rem; }
+    .shelf { font-size: .94rem; }
+    .control, .quiet-button { font-size: .875rem; }
+    .toolbar-actions, .top-actions { gap: .375rem; }
+    .quiet-button { gap: .25rem; }
+    .reading .brand { display: inline-flex; align-items: center; justify-content: center; }
+    .reading .brand::before { width: .82rem; margin-right: .4rem; }
+    .landing { padding-top: 1.5rem; }
+    .hero { gap: 1.5rem; }
+    .landing > .hhq-page-actions { justify-content: center; margin-top: .5rem; }
+    .landing > .hhq-page-actions + .landing-footer { margin-top: .65rem; }
+    .cover-art { width: min(51vw, 14.5rem); }
+    .byline { margin-bottom: .65rem; font-size: .9rem; }
+    .hero h1 { font-size: clamp(1.8rem, 7.4vw, 2.25rem); line-height: 1.35; }
+    .hero-subtitle { margin: .9rem 0 1.1rem; font-size: 1rem; }
+    .hero-actions { gap: .65rem 1rem; }
+    .hero .primary { font-size: .9rem; padding-inline: 1rem; gap: .65rem; }
+    .book-facts { gap: .25rem 1rem; margin-top: 1.35rem; font-size: .8rem; }
+    .landing-footer { margin-top: 1.65rem; font-size: .8125rem; justify-content: center; column-gap: 1rem; }
+    .book-unit h1, .chapter-head h1, .endmatter .chapter-head h1 { font-size: clamp(1.6rem, 1.34em + .28vw, 2rem); }
+    .book-unit h2, .chapter-prose h2 { font-size: 1.1em; }
+    .book-unit h1, .chapter-head { margin-bottom: 1.25rem; }
+    .chapter-prose .verse, .chapter-prose .quote, .chapter-prose .poem { margin-inline-start: .15em; padding-inline-start: .8em; }
+    .chapter-prose .verse-credit { margin-inline-start: .95em; }
+    .contents-list time { font-size: .78rem; letter-spacing: 0; }
+    .panel .contents-list { font-size: 1rem; }
+  }
+  @media (max-width: 619px) {
+    .cover { padding-block: 1.75rem 2rem; gap: 1.5rem; }
+    .book-cover { width: min(58vw, 15.5rem); }
+    .cover-summary { font-size: 1.05rem; line-height: 1.8; text-align: justify; }
+    .cover-copy .actions { justify-content: center; font-size: .9rem; }
+    .edition { text-align: center; }
+    .cover-contents .contents-list { row-gap: 1.15rem; }
+    .cover-contents .volume-jumps { gap: .25rem 1.25rem; margin-bottom: 1rem; }
+    .contents-list ol a { column-gap: .55rem; }
+    .contents-list .toc-label { flex-basis: 4.1em; }
+    .contents-list .toc-title { text-wrap: pretty; }
+  }
+  @media (max-width: 374px) {
+    .toolbar-inner, .topbar-inner { padding-inline: .625rem; gap: .2rem; }
+    .shelf { font-size: .875rem; }
+    .control, .quiet-button { padding-inline: 0; font-size: .8125rem; }
+    .hero-actions { gap: .5rem .8rem; }
+    .hero .primary { flex: 0 0 100%; }
+    .panel .contents-list ol a { column-gap: .375rem; }
+    .reading .brand::before { width: .7rem; }
+  }
+}
+@media screen {
+ .cover-contents>h2::after,.landing .byline::after {
+    content:"";display:inline-block;width:clamp(56px,6.5vw,82px);aspect-ratio:1;
+    margin-left:1.5em;vertical-align:middle;background:url(/assets/covers/edition-20261212/spots.webp) var(--spot-pos,0% 100%) / 300% 300% no-repeat;mix-blend-mode:multiply;
+ }
+ [data-book=yizhou-yihui] {--spot-pos:50% 100%}
+ [data-book=denghuo-yu-shanlu] {--spot-pos:100% 100%}
+ [data-theme=dark] .cover-contents>h2::after,[data-theme=dark] .landing .byline::after {display:none}
+ .cover-art img, .book-cover {aspect-ratio:2/3;height:auto}
+}
+@media screen and (prefers-color-scheme:dark) {
+ html:not([data-theme=light]) .cover-contents>h2::after, html:not([data-theme=light]) .landing .byline::after {display:none}
+}

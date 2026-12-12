@@ -10,8 +10,19 @@ function link(rel, href) {
   if (!element) { element = document.createElement('link'); element.rel = rel; document.head.append(element); }
   element.href = href;
 }
+const bookCovers = {"guangyao-xinkangmei":["/assets/covers/edition-20261212/guangyao-xinkangmei.jpg","广药新康美"],"yuan-shang-ji-mo-de-cun-zhuang":["/assets/covers/edition-20261212/yuan-shang-ji-mo-de-cun-zhuang.jpg","原上寂寞的村庄"],"shenti-shiheng":["/assets/covers/edition-20261212/shenti-shiheng.jpg","身体为什么总在同一个地方失衡"],"renjian-huayan":["/assets/covers/edition-20261212/renjian-huayan.jpg","在人间读华严"],"geming-de-zuzhi-luoji":["/assets/covers/edition-20261212/geming-de-zuzhi-luoji.jpg","革命的组织逻辑"],"jing-mi-de-kuang-chao":["/assets/covers/edition-20261212/jing-mi-de-kuang-chao.jpg","静谧的狂潮"]};
 function update() {
-  const data = shareData(location.pathname, location.hash);
+  let data = shareData(location.pathname, location.hash);
+  const route=location.hash.match(/^#(books|read)\/([\w-]+)(?:\/([\w-]+))?(?:\?|$)/);
+  const physical=!location.hash && location.pathname.match(/^\/books\/([\w-]+)\/(?:[\w-]+\.html)?$/);
+  const id=route?.[2] || physical?.[1];
+  const book=Object.prototype.hasOwnProperty.call(bookCovers,id) && bookCovers[id];
+  const useBook=book && document.querySelector('script[src^="/assets/index-"]') && !/^\/(account|team|zhongyi\/aform|analytics)\//.test(location.pathname);
+  if(useBook) {
+    const section = route?.[1]==='read' && id!=='geming-de-zuzhi-luoji' && route[3] ? route[3]+'.html' : '';
+    const url = 'https://www.hehuaqing.com'+(physical && id!=='geming-de-zuzhi-luoji' ? location.pathname : '/books/'+id+'/'+section);
+    data={...data, width:'1024',height:'1536',type:'book',image:'https://www.hehuaqing.com'+book[0],url,title:'《'+book[1]+'》 · 何华清'};
+  }
   for (const [key,value] of Object.entries({title:data.title,description:data.description,url:data.url,image:data.image,type:data.type||'website',site_name:'何华清',locale:'zh_CN','image:width':data.width||'600','image:height':data.height||'600','image:type':'image/jpeg','image:alt':data.title,'image:secure_url':data.image})) meta('property', 'og:'+key, value);
   meta('name', 'description', data.description);
   meta('name', 'twitter:card', 'summary');
