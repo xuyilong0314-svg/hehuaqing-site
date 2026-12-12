@@ -1,4 +1,4 @@
-import {pages, routes} from '../analytics/catalog.js?v=20261118-name-2';
+import {pages, routes} from '../analytics/catalog.js?v=20261212-dream';
 
 export const ORIGIN = 'https://www.hehuaqing.com';
 const image = name => `${ORIGIN}/share/${name}-20261112.jpg`;
@@ -35,6 +35,14 @@ export function shareData(pathname, hash = '') {
   const url = /^(?:\/music\/|\/search\.html)/.test(key)
     ? new URL(page.href, ORIGIN).href
     : ORIGIN + key.replace(/\/index\.html$/, '/');
+  if (page.book_id === 'meng-zhong-deng') {
+    return {
+      title: page.kind === 'chapter' ? page.title + '｜梦中灯｜何华清' : '梦中灯｜你睡吧，我在这里。｜何华清',
+      description: '何华清写给病中读者的一百零八个梦。你摸到哪一颗，我就从哪一个梦讲起。',
+      url, image: ORIGIN + '/books/meng-zhong-deng/assets/cover.jpg?v=20261212',
+      width: '1024', height: '1536', type: 'book'
+    };
+  }
   return {
     title: `${page.title} · 何华清`,
     description: page.book_title

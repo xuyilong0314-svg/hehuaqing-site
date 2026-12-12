@@ -1,4 +1,4 @@
-import {shareData, publicNavigation} from './core.js?v=20261118-name-2';
+import {shareData, publicNavigation} from './core.js?v=20261212-dream';
 
 function meta(attribute, name, content) {
   let element = document.head.querySelector(`meta[${attribute}="${name}"]`);
@@ -12,7 +12,7 @@ function link(rel, href) {
 }
 function update() {
   const data = shareData(location.pathname, location.hash);
-  for (const [key,value] of Object.entries({title:data.title,description:data.description,url:data.url,image:data.image,type:'website',site_name:'何华清',locale:'zh_CN','image:width':'600','image:height':'600','image:type':'image/jpeg','image:alt':data.title,'image:secure_url':data.image})) meta('property', 'og:'+key, value);
+  for (const [key,value] of Object.entries({title:data.title,description:data.description,url:data.url,image:data.image,type:data.type||'website',site_name:'何华清',locale:'zh_CN','image:width':data.width||'600','image:height':data.height||'600','image:type':'image/jpeg','image:alt':data.title,'image:secure_url':data.image})) meta('property', 'og:'+key, value);
   meta('name', 'description', data.description);
   meta('name', 'twitter:card', 'summary');
   for (const [key,value] of Object.entries({title:data.title,description:data.description,image:data.image})) meta('name','twitter:'+key,value);
