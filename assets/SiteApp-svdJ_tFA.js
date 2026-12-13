@@ -4,3 +4,6 @@ sheet.rel='stylesheet';
 sheet.href='/assets/volume-20261212.css';
 document.head.append(sheet);
 export {App} from "./SiteApp-books-49efcda2b6b4.js";
+
+// Independent optional newspaper entrance for other reader routes.
+import("/morning/gate.js").catch(()=>{});
