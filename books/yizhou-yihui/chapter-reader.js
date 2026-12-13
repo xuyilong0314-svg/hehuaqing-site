@@ -30,7 +30,7 @@
 
     function followChapterLink() {
       const id = fragment();
-      const paragraph = id.match(/^(ch-\d{2})-p\d{3}$/);
+      const paragraph = id.match(/^(ch-\d{2}|preface|intro-[1-3])-p\d{3}$/);
       const entry = entries.get(paragraph?.[1] || id);
       if (!entry) return false;
       const destination = new URL(entry.href);
@@ -46,7 +46,7 @@
     function refreshStart() {
       const position = read(':position');
       const entry = position && entries.get(position.chapter);
-      start.href = entry ? entry.href + '?resume=1' : 'ch-01.html';
+      start.href = entry ? entry.href + '?resume=1' : 'preface.html';
       start.querySelector('span').textContent = entry ? '继续阅读' : '开始阅读';
       restart.hidden = !entry;
     }
@@ -72,7 +72,7 @@
     const target = blocks[index] || unit;
     const rect = target.getBoundingClientRect();
     return {
-      chapter: unit.id,
+      chapter: unit.id, edition: 'interview-20261213',
       block: index,
       anchor: target.id,
       fraction: index < 0 ? 0 : Math.max(0, Math.min(1, (line - rect.top) / Math.max(1, rect.height))),
@@ -83,8 +83,14 @@
 
   function restore(position) {
     if (position?.chapter !== unit.id) return;
+    if (!position.edition && Number.isFinite(position.ratio) && position.block >= 0) {
+      const bounds = unit.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, position.ratio));
+      window.scrollTo(0, window.scrollY + bounds.top + bounds.height * progress - readingLine());
+      return;
+    }
     const found = document.getElementById(position.anchor);
-    const target = found && unit.contains(found) ? found : blocks[position.block];
+    const target = found && unit.contains(found) ? found : blocks[Math.min(position.block, blocks.length - 1)];
     if (!target) {
       window.scrollTo(0, 0);
       return;
@@ -110,6 +116,7 @@
       const id = fragment();
       const linked = id && document.getElementById(id);
       if (linked && (linked === unit || unit.contains(linked))) linked.scrollIntoView();
+      else if (id.startsWith(unit.id+'-p') && /^p\d{3}$/.test(id.split('-').pop())) blocks.at(-1)?.scrollIntoView();
       else if (resume) restore(oldPosition);
       ready = true;
       save();

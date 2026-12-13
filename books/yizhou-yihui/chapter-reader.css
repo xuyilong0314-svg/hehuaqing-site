@@ -365,3 +365,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .chapter-head, .verse { break-inside: avoid; }
   .reading { max-width: none; padding-inline: 8mm; }
 }
+
+/* 一周一会 · 访谈修订本 */
+.cover-copy .book-files{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.4rem;margin-top:.85rem;border-top:1px solid var(--rule);padding-top:.55rem;font:14px/1.5 var(--ui)}
+.book-files a{display:inline-flex;gap:.42rem;color:var(--accent);text-decoration:none;align-items:center;min-height:44px}
+.book-files a:hover,.book-files a:focus-visible{text-decoration:underline;text-underline-offset:.27em}
+.book-files svg{width:1.05rem;height:1.05rem}
+.chapter-prose .signature{text-align:right;margin-top:1.7em;color:var(--muted);letter-spacing:.14em}
+.chapter-prose .editorial{color:var(--ink);font:.88em/1.85 var(--ui);border-inline-start:2px solid var(--folio);padding-inline-start:1rem;margin-block:1.3em}
+.contents-list a.intro-entry{color:var(--accent)}
+@media(max-width:619px){.cover-copy .book-files{justify-content:center;margin-inline:auto;gap:0 1.2rem}.cover-copy .actions{flex-wrap:wrap}}
+@media print{.book-files{display:none!important}}
