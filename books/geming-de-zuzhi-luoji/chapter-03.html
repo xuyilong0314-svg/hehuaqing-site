@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>第三章　组织复制与集体行动｜革命的组织逻辑｜何华清</title><meta name="author" content="何华清">
+<meta name="description" content="第一编　革命与组织 · 毛泽东与中国共产党研究"><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.hehuaqing.com/books/geming-de-zuzhi-luoji/chapter-03.html"><meta property="og:type" content="book">
+<meta property="og:site_name" content="何华清"><meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="第三章　组织复制与集体行动｜革命的组织逻辑｜何华清"><meta property="og:description" content="第一编　革命与组织 · 毛泽东与中国共产党研究">
+<meta property="og:url" content="https://www.hehuaqing.com/books/geming-de-zuzhi-luoji/chapter-03.html"><meta property="og:image" content="https://www.hehuaqing.com/books/geming-de-zuzhi-luoji/cover.jpg">
+<meta property="og:image:alt" content="何华清著《革命的组织逻辑》封面">
+<meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.hehuaqing.com/books/geming-de-zuzhi-luoji/cover.jpg">
+<link rel="icon" href="../icon.svg"><link rel="manifest" href="../manifest.webmanifest">
+<script>
+(()=>{
+ 'use strict'
+ const root='/books/geming-de-zuzhi-luoji/',slug='geming-de-zuzhi-luoji'
+ const physical=location.pathname.split('/').at(-1).replace(/\.html$/,'')
+ const valid=s=>/^chapter-(?:0[1-9]|[12]\d|3[0-4])$/.test(s)
+ const params=new URLSearchParams(location.search)
+ if(!/^https?:$/.test(location.protocol)||params.get('offline')==='1'||!navigator.onLine)return
+ let fragment=location.hash.slice(1)
+ try{fragment=decodeURIComponent(fragment)}catch{return}
+ const match=fragment.match(/^(?:read\/geming-de-zuzhi-luoji\/)?(chapter-(?:0[1-9]|[12]\d|3[0-4]))(?:\/([0-9]{1,4}))?$/)
+ const chapter=valid(physical)?physical:(match?.[1]||'')
+ let dest=chapter?'/#read/'+slug+'/'+chapter:'/#book/'+slug
+ const anchor=(fragment||params.get('at')||'').match(/^p-([1-9]\d{0,3})$/)
+ if(chapter&&anchor)dest+='/'+(Number(anchor[1])-1)
+ else if(chapter&&match?.[2])dest+='/'+Number(match[2])
+ const loopKey='book-open-bridge-v1:'+slug
+ try{
+  const t=sessionStorage.getItem(loopKey)
+  if(t&&Date.now()-Number(t)<6000&&document.referrer&&new URL(document.referrer).origin===location.origin&&['/','/index.html'].includes(new URL(document.referrer).pathname)){
+   sessionStorage.removeItem(loopKey);return
+  }
+ }catch{}
+ const controller=new AbortController()
+ const timeout=setTimeout(()=>controller.abort(),1700)
+ let active=true
+ for(const event of ['pointerdown','keydown','wheel','touchstart','pagehide'])addEventListener(event,()=>{active=false;controller.abort()},{once:true,passive:true})
+ fetch('/site-version.json',{cache:'no-store',signal:controller.signal}).then(r=>r.ok?r.json():null).then(v=>{
+  if(!active||!v?.edition)return
+  try{sessionStorage.setItem(loopKey,String(Date.now()))}catch{}
+  location.replace(dest)
+ }).catch(()=>{}).finally(()=>clearTimeout(timeout))
+})()
+</script>
+<link rel="stylesheet" href="../offline.css"><style>
+:root{--paper:#faf8f1;--ink:#182f27;--green:#154b40;--rule:#d8d7c9;--soft:#58635e;--red:#973825;--song:'Songti SC',STSong,'Noto Serif CJK SC','Source Han Serif SC',SimSun,serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding:20px;line-break:strict;overflow-wrap:anywhere}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.82 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:.3em;color:var(--red)}a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.skip{position:absolute;top:-200px}.skip:focus{top:5px;left:5px;background:var(--paper);padding:.5em}
+.top,footer,.next{display:flex;justify-content:space-between;align-items:center;gap:4px 18px;flex-wrap:wrap}
+.top,footer,main{width:min(89%,960px);margin:auto}
+.top{border-bottom:1px solid var(--green);padding-block:14px}.top a,footer a,.next a{display:inline-flex;align-items:center;min-height:44px;line-height:1.65}
+.top a:first-child{font:600 21px/1.6 var(--song);margin-right:auto;letter-spacing:.07em}
+.top a:not(:first-child){font-size:15px}footer{border-top:1px solid var(--rule);padding:19px 0 45px;color:var(--soft);font-size:14px}
+h1,h2,p,ol{margin:0}h1,h2{font-family:var(--song);line-height:1.48;text-wrap:balance;letter-spacing:.03em}
+h1{font-size:clamp(30px,4vw,46px)}h2{font-size:clamp(21px,2.1vw,27px);margin-bottom:12px}
+.eyebrow{font-size:14px;letter-spacing:.08em;color:var(--red);margin-bottom:13px}
+.intro{display:grid;grid-template-columns:24% minmax(0,1fr);align-items:center;gap:6%;margin-block:clamp(32px,5vw,60px)}
+.intro img{width:100%;height:auto;aspect-ratio:2/3;display:block;box-shadow:0 14px 24px #273b3022}
+.intro p{margin-block:12px;color:var(--soft);text-wrap:pretty}.intro .subtitle{font:20px/1.82 var(--song);color:var(--ink)}
+.begin{display:inline-flex;min-height:48px;background:var(--green);padding:8px 19px;margin:10px 14px 0 0;color:var(--paper);align-items:center;gap:17px;border-radius:3px}
+.begin:hover{color:var(--paper)}
+#toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 7%;margin:46px auto 52px}
+#toc section{border-top:1px solid var(--rule);padding-top:19px}
+#toc ol{padding-left:2.1em}#toc li{padding-left:.4em}#toc li::marker{font:15px Georgia,serif;color:var(--red);font-variant-numeric:tabular-nums}
+#toc a{display:block;min-height:44px;padding:8px 0;font:18px/1.7 var(--song);text-wrap:pretty}
+#chapter{max-width:700px;margin:clamp(38px,6vw,76px) auto 54px}
+#chapter header{border-bottom:1px solid var(--rule);padding-bottom:23px;margin-bottom:32px}
+#chapter header a{display:inline-block;font-size:15px;margin-top:18px;color:var(--soft)}
+.prose{font:clamp(19px,1.6vw,22px)/1.98 var(--song);letter-spacing:.018em}
+.prose p{margin-bottom:1.2em;white-space:pre-wrap;word-break:normal;text-wrap:pretty;orphans:2;widows:2;scroll-margin:1.5em}
+.prose p:target{background-color:#b48a3422;box-shadow:-2px 0 var(--red)}
+.next{border-top:1px solid var(--rule);margin:42px auto 26px;padding:15px 0;max-width:700px}
+@media(max-width:680px){#toc{grid-template-columns:minmax(0,1fr);gap:25px;margin:32px 0}.top{gap:3px 14px;padding:9px 0}.top a:first-child{font-size:19px}.top a:not(:first-child){font-size:14px}.intro{display:block}.intro img{max-width:154px;margin:0 auto 29px}.intro .subtitle{font-size:18px}.intro h1{font-size:clamp(26px,8.2vw,34px)}.next{gap:2px 9px;font-size:15px}#chapter header{padding-bottom:15px;margin-bottom:22px}#chapter h1{font-size:clamp(26px,7.5vw,34px)}}
+@media(prefers-color-scheme:dark){:root{--paper:#14221f;--ink:#eee8d8;--green:#a5d2b7;--soft:#c4cabf;--rule:#42544b;--red:#ed9c81;color-scheme:dark}}
+@media print{.top,.next,footer,.skip,.begin,[data-offline-slot],.online{display:none}body{background:white;color:black}#chapter,.prose{margin-top:0;font-size:13pt}}
+</style>
+<script defer src="../offline.js"></script>
+</head>
+<body data-page="chapter" data-access="free">
+<a href="#main" class="skip">跳到正文</a>
+<header class="top book-header"><a href="/#home">何华清</a><a href="./?offline=1#toc">全书目录</a><a class="offline-nav" href="../offline.html">离线书架</a></header>
+<main id="main"><article id="chapter" data-chapter="chapter-03">
+<header><div class="eyebrow">第一编　革命与组织　／　第三章</div>
+<h1>组织复制与集体行动</h1>
+<a href="./?offline=1#toc">《革命的组织逻辑》　·　何华清　·　3 / 34</a></header>
+<div class="prose"><p id="p-1" data-n="0">再往下挖，我们就会碰到这个问题真正的底层：</p>
+<p id="p-2" data-n="1">1949真正罕见的地方，不是“农民终于造反成功了”，而是一个原本极弱的小型政治组织，完成了从思想团体→革命党→军队→地方政权 → 战争型国家→ 全国国家的连续跃迁。</p>
+<p id="p-3" data-n="2">这已经不是“农民起义史”了。这是一个极其罕见的组织进化与国家生成案例。而且越研究到这一层，就越不能把一切简单归功于“毛泽东一个人”。毛是其中极重要的战略塑造者，但成功还依赖共产党整个组织、干部体系、军事领导层、地方实践，以及日本侵华、国民政府危机等历史条件共同作用。我这次再往下挖二十层。</p>
+<p id="p-4" data-n="3">第一层：毛泽东解决的其实是“集体行动悖论”</p>
+<p id="p-5" data-n="4">这是政治学最深的问题之一。假设一个村里有100个贫困农民。大家都觉得现状不好。但是造反有风险：成功了，大家受益；失败了，参与者可能死。于是每个人最理性的选择可能是什么？</p>
+<p id="p-6" data-n="5">别人去革命，我在家等结果。</p>
+<p id="p-7" data-n="6">这就是所谓的搭便车问题。所以：“大家都不满意”不等于“大家会共同革命”。这两件事情之间隔着一道巨大的鸿沟。历史上绝大多数社会不满，最终都没有变成革命。为什么？因为个人会计算：我为什么先冒险？中共真正建立起来的是一种“把公共问题转化为组织行动”的机器一个农民单独行动：风险极大。进入组织以后：有同伴；有干部；有武装；有信息；有奖励；有身份；有社会压力；有利益预期。</p>
+<p id="p-8" data-n="7">于是行动成本改变了。所以革命组织的第一个功能不是宣传。而是：改变一个普通人参与政治的成本收益结构。这非常重要。</p>
+<p id="p-9" data-n="8">第二层：中共真正创造的是一种“中间层”</p>
+<p id="p-10" data-n="9">这是我认为理解毛泽东革命最重要、也最容易被忽略的一件事：世界不会被最高领袖直接改变。真正改变社会的是：中间层。什么意思？毛泽东在延安写一篇文章。距离几千公里外某个村庄里的农民怎么知道？不是毛泽东本人跑过去。中间有：</p>
+<p id="p-11" data-n="10">中央干部</p>
+<p id="p-12" data-n="11">↓</p>
+<p id="p-13" data-n="12">省委干部</p>
+<p id="p-14" data-n="13">↓</p>
+<p id="p-15" data-n="14">地委干部</p>
+<p id="p-16" data-n="15">↓</p>
+<p id="p-17" data-n="16">县委干部</p>
+<p id="p-18" data-n="17">↓</p>
+<p id="p-19" data-n="18">区干部</p>
+<p id="p-20" data-n="19">↓</p>
+<p id="p-21" data-n="20">乡干部</p>
+<p id="p-22" data-n="21">↓</p>
+<p id="p-23" data-n="22">村干部</p>
+<p id="p-24" data-n="23">↓</p>
+<p id="p-25" data-n="24">党员</p>
+<p id="p-26" data-n="25">↓</p>
+<p id="p-27" data-n="26">积极分子</p>
+<p id="p-28" data-n="27">于是一个思想经过一条组织链条：最终进入村庄。这其实是一个“信号放大器”假设一个领袖只能直接影响100个人。那么：没有组织：</p>
+<p id="p-29" data-n="28">1个人→ 100个人</p>
+<p id="p-30" data-n="29">结束。如果每一层干部还能影响10个人：10^1→10^2→10^3→10^4→10^5五层以后就是10万人。这就是为什么：伟大的组织不是拥有最多追随者，而是拥有最多“能够继续组织别人的人”。这一点极其重要。传统农民起义通常拥有：大量追随者。共产党逐渐建立的是：大量组织者。两个完全不同。</p>
+<p id="p-31" data-n="30">第三层：真正稀缺的不是农民，而是“干部”</p>
+<p id="p-32" data-n="31">中国什么时候缺过农民？中国历史上长期以农业人口为主。真正稀缺的是：</p>
+<p id="p-33" data-n="32">能够把农民组织起来的人。</p>
+<p id="p-34" data-n="33">所以从组织科学看：共产党的核心资产其实不是“群众”。而是：干部资本。一个合格基层干部需要同时会：宣传；调查；开会；解决纠纷；征粮；组织生产；发展党员；做政治工作；组织民兵；与地方势力周旋；执行上级政策；向上反馈基层情况。这种人本质上是什么？微型政治企业家。一个县有1000个这样的人，国家就开始进入村庄。</p>
+<p id="p-35" data-n="34">这实际上改变了中国几千年的国家结构传统中国一个经典特点是：</p>
+<p id="p-36" data-n="35">皇权止于县政。</p>
+<p id="p-37" data-n="36">县以下国家直接行政能力有限，大量基层治理依赖：</p>
+<p id="p-38" data-n="37">宗族</p>
+<p id="p-39" data-n="38">乡绅</p>
+<p id="p-40" data-n="39">地主</p>
+<p id="p-41" data-n="40">地方精英</p>
+<p id="p-42" data-n="41">保甲</p>
+<p id="p-43" data-n="42">乡约</p>
+<p id="p-44" data-n="43">所以皇帝看起来权力极大，实际上北京离村庄非常远。共产党干了一件非常深刻的事情：把政治组织直接插进村庄。党支部进入村庄。农会进入村庄。民兵进入村庄。基层干部进入村庄。于是第一次形成非常高密度的：</p>
+<p id="p-45" data-n="44">国家—社会连接网络。</p>
+<p id="p-46" data-n="45">Skocpol研究中国革命时特别强调，中国革命最终形成的并不仅是一次政权更替，而是一个以群众动员为基础的新型党国体系；农民既成为革命力量，也成为新政权组织基础的一部分。</p>
+<p id="p-47" data-n="46">第四层：所以1949本质上不是“共产党打败国民党”</p>
+<p id="p-48" data-n="47">而是：两种国家建构模式竞争。这个角度特别重要。国民党也不是“没有组织”。实际上南京国民政府在1927—1937年间进行了大量现代国家建设，这一点今天研究中国近代史已经相当明确；问题不是“一边有国家、一边没国家”，而是两个政治体系最终形成了不同的基层渗透、财政汲取、动员和战争能力。</p>
+<p id="p-49" data-n="48">于是应该问：谁能够更有效地把：人口变成军队？粮食变成战争资源？地方社会变成行政网络？思想变成纪律？村庄变成治理节点？普通人变成干部？这才是1949背后的真正比赛。</p>
+<p id="p-50" data-n="49">第五层：革命组织必须同时完成两个看起来互相矛盾的任务</p>
+<p id="p-51" data-n="50">这是最精彩的一层。一个国家要打仗，必须从老百姓那里拿东西：粮食。钱。兵。劳动力。运输。这叫：汲取能力。可是拿得太多：老百姓反对你。拿得太少：你打不了仗。所以所有战争型政权都会面对一个终极矛盾：战争需要汲取但是：过度汲取→合法性下降怎么办？这就是治理。中共根据地真正做的是：一边从社会获取资源，一边重新给社会提供东西。</p>
+<p id="p-52" data-n="51">比如：秩序；土地政策；减租减息；司法；地方安全；政治参与；身份提升；某些公共服务。于是形成交换：</p>
+<p id="p-53" data-n="52">你给国家资源，国家给你秩序、利益和未来预期。</p>
+<p id="p-54" data-n="53">关于抗战时期根据地的研究特别值得注意：中共同样必须征兵、征粮、征收资源，并不存在一个完全不向社会汲取的浪漫化革命；区别之一在于它发展出更深入的基层组织和群众动员机制，以管理国家汲取与群众支持之间的矛盾。这已经完全进入：国家能力理论。</p>
+<p id="p-55" data-n="54">第六层：因此“群众路线”还有一个前文尚未展开的功能</p>
+<p id="p-56" data-n="55">不是宣传。不是亲民。甚至不仅仅是信息反馈。它还有一个非常重要的作用：减少治理的交易成本。什么意思？假设北京政府想管理全国50万个村。如果每个村都靠：警察 + 官员 + 武力成本极高。但是如果每个村里面本身就有：党员；干部；积极分子；民兵；妇女组织；青年组织；农会。那么国家无需每天派警察下去。</p>
+<p id="p-57" data-n="56">因为：社会的一部分已经成为组织本身。这叫一种非常强的：自我动员结构。这就是为什么中国革命最后产生的是一种非常独特的“群众动员型党国”。Skocpol正是从这个角度理解中国革命与法国、俄国革命之间的差异。</p>
+<p id="p-58" data-n="57">第七层：意识形态其实是一种“组织压缩算法”</p>
+<p id="p-59" data-n="58">这一层非常有意思。假设中央面对10万个干部。每天会出现100万个问题。中央不可能逐个指挥：这个村怎么办？那个地主怎么办？粮食怎么办？敌军来了怎么办？群众不满怎么办？干部腐败怎么办？所以一个大型组织必须解决：分权以后怎么保证方向一致？答案之一就是：原则化决策。也就是说：中央不是告诉你每一件事怎么做，而是给你一套：世界观；敌我框架；价值排序；政治目标；组织纪律。</p>
+<p id="p-60" data-n="59">于是基层干部遇到陌生情况，自己能够推导：</p>
+<p id="p-61" data-n="60">“按照组织的逻辑应该怎么做。”</p>
+<p id="p-62" data-n="61">这就是意识形态非常深的一种组织功能。所以思想统一为什么重要？不是因为所有人要背同样的话。而因为：它降低了分布式决策的协调成本。公司也一样。如果一个老板需要审批所有事情，最多管几十个人。真正上万人的组织一定需要：价值观；文化；制度；标准。否则信息一爆炸，中心就瘫痪。</p>
+<p id="p-63" data-n="62">第八层：所以“整风”应该从组织工程角度重新理解</p>
+<p id="p-64" data-n="63">延安整风当然有复杂的政治、思想与权力背景，不能简单美化。但从组织科学看，它还有一个非常重要的功能：标准化干部认知。共产党扩张以后发生一个问题：人数越来越多。来源越来越杂。有知识分子。农民。军人。地方干部。不同根据地的人。组织规模一大，就必然出现：地方主义；山头主义；理解差异；路线差异；执行差异。</p>
+<p id="p-65" data-n="64">这时候组织就会开始碎片化。所以整风的一部分功能实际上是：</p>
+<p id="p-66" data-n="65">重新统一语言、历史解释、组织规则和权威结构。</p>
+<p id="p-67" data-n="66">换句话说：早期共产党像很多不同版本的软件。延安时期越来越像：统一操作系统。</p>
+<p id="p-68" data-n="67">第九层：这里就出现毛泽东非常厉害的一种能力</p>
+<p id="p-69" data-n="68">不是“永远正确”。恰恰相反：中国革命早期犯过大量错误。真正重要的是：组织最终形成了一种筛选错误的能力。1927以前偏城市。失败。转农村。早期根据地多次受挫。改变军事策略。第五次反围剿失败。长征。抗战以后：统一战线。根据地政策又调整。所以你仔细观察，会发现共产党没有一开始就拥有一个：</p>
+<p id="p-70" data-n="69">1921—1949完美蓝图。</p>
+<p id="p-71" data-n="70">完全不是。它更像：不断试错的进化系统。革命根据地其实就是“实验室”井冈山一个实验。江西苏区一个实验。陕甘宁一个实验。晋察冀一个实验。山东一个实验。华中又是实验。每一个地方都会出现不同：土地政策。财政制度。组织方式。军事模式。干部制度。群众工作方式。然后：成功模式被传播。失败模式被淘汰。</p>
+<p id="p-72" data-n="71">所以共产党获得了一种非常强的：分布式试错能力。而关于华中、华东抗日根据地的研究恰恰表明，实际革命并不是中央设计一个模板然后机械复制，而是地方动员、既有社会网络、军事力量和党组织共同塑造，再逐渐形成基层夺权与国家建设两个同步过程。</p>
+<p id="p-73" data-n="72">第十层：这就能解释一个特别重要的问题</p>
+<p id="p-74" data-n="73">为什么毛泽东能够打破“农民起义周期律”？传统农民起义靠：领袖复制不了。张角死了怎么办？洪秀全不行了怎么办？李自成败了怎么办？整个组织高度依附领袖。共产党逐渐做到：组织能够复制组织。一个干部到了一个新县：发展党员。党员再发展基层组织。基层组织建立群众组织。群众组织产生积极分子。积极分子再成为干部。</p>
+<p id="p-75" data-n="74">于是：干部→组织→新干部→新组织这就是：自我复制系统。这与生物特别像。真正强大的生命不是体积最大。而是：</p>
+<p id="p-76" data-n="75">能够复制自己。</p>
+<p id="p-77" data-n="76">十一层：因此“农村包围城市”的终极秘密不是农村这个判断非常重要。如果只是：</p>
+<p id="p-78" data-n="77">农村人口多，所以在农村搞革命。</p>
+<p id="p-79" data-n="78">那太浅了。真正的逻辑是：在敌人组织密度最低的区域，建立自己的组织密度优势。这句话你记住。假设：南京：国民党组织密度100。共产党组织密度1。硬打：必败。山区：国民党组织密度5。共产党如果做到20。那么：局部优势出现。然后：20 → 50 → 100。最终再进入城市。所以它实际上是一种：非对称组织战略。</p>
+<p id="p-80" data-n="79">不是：用我的弱项撞你的强项。而是：</p>
+<p id="p-81" data-n="80">寻找你控制网络最稀薄的地方，建立我的高密度网络。</p>
+<p id="p-82" data-n="81">这比“农村包围城市”六个字更接近它的深层含义。十二层：日本侵华的真正作用也因此清楚了日本并不是简单“帮助共产党”。这样讲太粗糙。更准确的是：日本侵华极大破坏了原来的国家网络密度。尤其敌后地区：国民政府撤退。地方行政断裂。军事力量重新组合。社会秩序发生巨大变化。出现大量政治空间。这叫什么？</p>
+<p id="p-83" data-n="82">权力真空。而一个组织能力非常强的力量，最喜欢什么环境？权力真空。因为：旧组织离开。新组织可以进入。十三层：所以战争实际上是一场“组织生态竞争”这个角度非常漂亮。想象森林。原来一棵巨大的树：国民政府。覆盖整个空间。日本侵华像一场巨大风暴。树枝被折断。森林出现很多阳光空地。这时候各种物种进入：日伪政权；国民党地方武装；共产党；地方民团；秘密会社；土匪；乡绅武装。</p>
+<p id="p-84" data-n="83">然后开始竞争。最后谁赢？不是单纯谁枪最多。而是谁：繁殖速度更快。共产党恰恰是一种组织复制速度非常高的政治物种。十四层：于是我们终于进入最深的一层：毛泽东革命真正改变的是“政治生产方式”什么叫政治生产方式？传统社会生产政治权力通常依靠：血缘。门第。科举。土地。财富。军队。官僚任命。</p>
+<p id="p-85" data-n="84">而共产党创造另一条路径：</p>
+<p id="p-86" data-n="85">普通农民</p>
+<p id="p-87" data-n="86">↓</p>
+<p id="p-88" data-n="87">积极分子</p>
+<p id="p-89" data-n="88">↓</p>
+<p id="p-90" data-n="89">党员</p>
+<p id="p-91" data-n="90">↓</p>
+<p id="p-92" data-n="91">基层干部</p>
+<p id="p-93" data-n="92">↓</p>
+<p id="p-94" data-n="93">县级干部</p>
+<p id="p-95" data-n="94">↓</p>
+<p id="p-96" data-n="95">高级干部</p>
+<p id="p-97" data-n="96">一个原本没有任何社会地位的人，理论上可以通过：组织晋升获得权力。这太重要了。因为它打开了一条巨大的“社会上升通道”传统乡村社会：谁有权？地主。士绅。宗族长老。有文化的人。有钱的人。革命以后突然出现：一个贫农青年，因为：会组织群众；敢担当；能打仗；政治可靠；可能成为干部。于是革命开始产生非常强的：精英再生产机制。</p>
+<p id="p-98" data-n="97">十五层：这才是真正让革命拥有无限人才来源的原因如果一个组织永远只能招：大学生；地主子弟；知识分子。那么人口池很小。但共产党把干部选拔池扩大到了：几亿普通人。于是它可以不断筛选：有领导能力的人。有组织能力的人。勇敢的人。表达能力强的人。能吃苦的人。有政治敏感度的人。然后把这些人抽出来训练。</p>
+<p id="p-99" data-n="98">你可以把它理解成：一个巨大的社会人才挖掘系统。这也是传统农民起义很少真正制度化完成的。十六层：所以“阶级斗争”还有一个组织学维度先强调：这不是在为后来各种扩大化、暴力和政治迫害做正当化。历史代价必须单独讨论。但如果我们纯粹分析组织机制：“阶级”提供了一套非常简单的：社会分类系统。</p>
+<p id="p-100" data-n="99">过去一个村非常复杂：这个姓陈。那个姓林。这个宗族。那个宗族。这个欠债。那个有恩怨。共产党的阶级语言把这些复杂关系重新编码成：地主。富农。中农。贫农。雇农。于是几千种局部身份被压缩成：几个全国通用类别。这东西政治动员效率极高因为福建的贫农，和河北的贫农，以前没有任何共同身份。但是现在可以被告诉：</p>
+<p id="p-101" data-n="100">你们属于同一个阶级。</p>
+<p id="p-102" data-n="101">于是：地方身份被提升为：全国性政治身份。这就是现代政治极强的一种能力：创造想象共同体。十七层：所以革命实际上进行了三次“尺度跃迁”这是整个答案的精华之一。第一次：个人→村庄通过农会、党支部。第二次：村庄→根据地通过县、区、军队、政府。第三次：根据地→国家通过全国性政党、军队、意识形态。</p>
+<p id="p-103" data-n="102">传统农民起义往往卡在哪里？通常卡在：村庄→国家这一跳。他们能聚几十万人。但：聚众≠国家。十八层：这就解释朱元璋为什么是一个重要反例其实如果你真要找中国历史里最接近毛泽东的成功案例，不是李自成。是：朱元璋。朱元璋真正厉害的地方也不是起义。而是他后来迅速：吸纳知识分子。建立官僚。建立财政。</p>
+<p id="p-104" data-n="103">建立军制。建立制度。恢复农业。建立秩序。也就是说：</p>
+<p id="p-105" data-n="104">他从“造反者”变成了“国家建构者”。</p>
+<p id="p-106" data-n="105">所以朱元璋成功。李自成失败。这正好验证我们前面的模型：革命最后比拼的是国家生成能力。十九层：那么毛泽东到底个人贡献在哪里？我们现在可以非常冷静地回答。不是：“毛泽东一个人创造了一切。”错误。很多东西来自：马克思主义。列宁主义党组织。苏联经验。中共其他领导人。地方干部。军事将领。各根据地实践。</p>
+<p id="p-107" data-n="106">中国传统政治经验。战争环境。但毛泽东特别突出的地方，是他非常早地抓住了几个关键变量：① 中国革命最大的资源不是工业，而是人口。② 最大的人口资源在农村。③人口只有经过组织才能变成力量。④弱者必须避免按照强者设定的规则竞争。⑤ 根据地必须同时是军事基地和政治社会。⑥ 军事胜利取决于政治动员。</p>
+<p id="p-108" data-n="107">⑦ 战争可以成为组织扩张过程。⑧时间可以改变强弱关系。⑨调查、反馈和政策调整决定组织能否适应现实。这些拼到一起，才真正形成所谓：毛泽东式革命道路。二十层：如果让我今天重新建立一个最深模型我不会写：</p>
+<p id="p-109" data-n="108">毛泽东发动农民 → 农民多→ 成功。</p>
+<p id="p-110" data-n="109">我会写：社会危机→政治机会→组织进入→利益重构→身份重构→干部生产→基层嵌入→资源汲取→军事实力→根据地扩张→更多人口→更多干部→更强组织注意最后：它会重新回到开始。因此它不是一条直线。而是：一个自我强化飞轮。而国民党1940年代后期恰好出现相反飞轮</p>
+<p id="p-111" data-n="110">财政困难</p>
+<p id="p-112" data-n="111">↓</p>
+<p id="p-113" data-n="112">货币信用下降</p>
+<p id="p-114" data-n="113">↓</p>
+<p id="p-115" data-n="114">社会不满</p>
+<p id="p-116" data-n="115">↓</p>
+<p id="p-117" data-n="116">治理困难</p>
+<p id="p-118" data-n="117">↓</p>
+<p id="p-119" data-n="118">征兵征粮成本上升</p>
+<p id="p-120" data-n="119">↓</p>
+<p id="p-121" data-n="120">基层关系恶化</p>
+<p id="p-122" data-n="121">↓</p>
+<p id="p-123" data-n="122">军事失败</p>
+<p id="p-124" data-n="123">↓</p>
+<p id="p-125" data-n="124">控制区域减少</p>
+<p id="p-126" data-n="125">↓</p>
+<p id="p-127" data-n="126">财政更加困难</p>
+<p id="p-128" data-n="127">形成：恶性正反馈形成的衰退螺旋。所以最后的战争，某种意义上是：一个正向组织飞轮碰上一个负向国家飞轮。这比“谁更会打仗”深得多。最后，一个可能是前三章最重要的结论本书的核心问题是：</p>
+<p id="p-129" data-n="128">毛泽东与中国共产党如何形成组织优势并取得全国政权？</p>
+<p id="p-130" data-n="129">具体来说：</p>
+<p id="p-131" data-n="130">为什么一个现代列宁主义革命党，在一个人口绝大多数为农民、中央国家能力薄弱、经历长期战争与外敌入侵的中国，最终成功建立了一套比竞争对手更深入基层、更能动员人口、更能复制干部、更能持续战争的政治组织？</p>
+<p id="p-132" data-n="131">由此可见：组织战胜了无组织。再准确一点：高密度、可复制、能学习、能汲取资源又能生产合法性的组织网络，最终战胜了竞争中的其他政治组织。而最值得研究的地方也由此改变了。不要只研究：毛泽东怎么说。更应该研究：他说的一句话，为什么最后可以穿过五六层组织，变成几十万个村庄里普通人的行为？这才是毛泽东现象真正令人惊讶的地方。</p>
+<p id="p-133" data-n="132">如果再向下一层走，我们其实已经可以进入一个非常厉害的问题：为什么共产党能培养出如此大规模的“相信组织、愿意牺牲、又能独立开展工作的基层干部”？——这里会涉及延安整风、组织仪式、批评与自我批评、荣誉机制、身份重塑、牺牲叙事、晋升机制以及“组织人格”的形成。那一层，已经是组织心理学 + 宗教社会学 + 军事社会学交叉的位置了。</p></div></article>
+<nav class="next" aria-label="章节翻页"><a rel="prev" href="chapter-02.html?offline=1">← 上一章</a><a href="./?offline=1#toc">全书目录</a><a rel="next" href="chapter-04.html?offline=1">下一章 →</a></nav></main>
+<footer><span>何华清　／　革命的组织逻辑</span><a href="/#read/geming-de-zuzhi-luoji/chapter-03">进入在线阅读 →</a></footer>
+</body></html>

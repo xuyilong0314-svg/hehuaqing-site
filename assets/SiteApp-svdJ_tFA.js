@@ -14,3 +14,33 @@ import("/morning/gate.js").catch(()=>{});
 
 // Optional endpaper music. The recording only loads on a reader's tap.
 import('/assets/river-song-13e5d75da6a7.js').catch(()=>{});
+
+
+;(()=>{
+ const slug='geming-de-zuzhi-luoji'
+ const legacy=()=>{
+  const m=location.hash.match(/^#(?:books?|read)\/geming-de-zuzhi-luoji(?:\/(chapter-(?:0[1-9]|[12][0-9]|3[0-4])))?(?:[/?]|$)/)
+  if(m){location.replace('/#'+(m[1]?'read/'+slug+'/'+m[1]:'book/'+slug));return}
+ }
+ legacy()
+ window.addEventListener('hashchange',legacy)
+ const rewrite=()=>{
+  for(const a of document.querySelectorAll('a[href*="geming-de-zuzhi-luoji"]')){
+   const u=new URL(a.href,location.href)
+   if(u.origin!==location.origin||!/geming-de-zuzhi-luoji\/?$/.test(u.pathname+u.hash))continue
+   if(a.getAttribute('href')!=='/#book/'+slug)a.setAttribute('href','/#book/'+slug)
+   const walker=document.createTreeWalker(a,NodeFilter.SHOW_TEXT)
+   while(walker.nextNode()){
+    const n=walker.currentNode
+    if(n.nodeValue.includes('凭密码阅读'))n.nodeValue=n.nodeValue.replace('审阅版 · 凭密码阅读','免费在线阅读').replace('凭密码阅读','免费在线阅读')
+   }
+  }
+ }
+ const host=document.getElementById('root')
+ if(host){
+  let frame
+  new MutationObserver(()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;rewrite()})}).observe(host,{subtree:true,childList:true})
+  rewrite()
+ }
+})()
+

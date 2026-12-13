@@ -1,1 +1,100 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="description" content="何华清著《革命的组织逻辑》：毛泽东与中国共产党研究，五编三十四章，凭阅读密码进入，支持加密离线阅读。"><meta name="theme-color" content="#f6f3eb"><title>革命的组织逻辑｜何华清</title><link rel="stylesheet" href="reader.css?v=20261104-2"><link rel="stylesheet" href="../offline.css"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon.svg"><script type="module" src="reader.js"></script><script src="../offline.js" defer></script><script src="site-bridge.js" defer></script><meta property="og:image" content="https://www.hehuaqing.com/assets/covers/edition-20261213/geming-de-zuzhi-luoji.jpg"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="1536"><meta name="twitter:image" content="https://www.hehuaqing.com/assets/covers/edition-20261213/geming-de-zuzhi-luoji.jpg"></head><body data-page="locked" data-access="password"><a class="skip" href="#main">跳到正文</a><header class="book-header"><a href="/#books">← 我的著作</a><a href="../offline.html">离线书架</a><button id="lock" hidden>锁定阅读</button></header><main id="main"><section id="gate" class="gate"><img class="cover" src="cover.jpg" alt="《革命的组织逻辑》封面" width="600" height="900"><div class="intro"><p class="eyebrow">组织与社会 · 受邀阅读</p><h1>革命的组织逻辑</h1><p class="subtitle">毛泽东与中国共产党研究</p><p>何华清 著 · 五编三十四章</p><p class="description">从组织的形成与动员，到信息、判断与思想传承。沿着一个历史问题，追问持续合作与自我更新的条件。</p><p class="edition">完整阅读版 · 出版前审阅中</p><form id="unlock-form"><label for="password">阅读密码</label><div class="password-row"><input id="password" name="reading-password" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="unlock-status"><button type="button" id="show-password" aria-label="显示密码" aria-pressed="false">显示</button></div><button class="primary" type="submit" id="unlock">解锁阅读全文 →</button><p id="unlock-status" role="status">密码仅用于本次解锁。</p></form><div data-offline-slot></div></div></section><section id="reader" hidden><div class="reader-controls"><button id="toc-button">目录</button><button id="smaller" aria-label="缩小字号">A−</button><button id="larger" aria-label="放大字号">A＋</button><button id="theme" aria-pressed="false">夜间</button><button id="bookmark">记住此处</button><span id="chapter-count"></span></div><div class="edition-note">完整阅读版 · 出版前审阅中</div><article id="chapter" class="chapter-content" tabindex="-1"></article><nav class="chapter-nav" aria-label="章节翻页"><button id="previous">← 上一章</button><button id="next">下一章 →</button></nav><p id="reader-status" role="status"></p></section></main><dialog id="toc"><div class="toc-header"><h2>全书目录</h2><button id="close-toc" aria-label="关闭目录">关闭</button></div><form id="search-form"><label for="search">全书搜索</label><div class="search-row"><input id="search" type="search" minlength="2" placeholder="输入至少两个字"><button>查找</button></div></form><p id="search-status" role="status"></p><div id="search-results"></div><nav id="toc-items" aria-label="全书章节"></nav></dialog><footer>何华清 · 本机解锁与加密离线阅读</footer></body></html>
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>革命的组织逻辑｜何华清</title><meta name="author" content="何华清">
+<meta name="description" content="毛泽东与中国共产党如何形成组织优势并取得全国政权？"><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.hehuaqing.com/books/geming-de-zuzhi-luoji/"><meta property="og:type" content="book">
+<meta property="og:site_name" content="何华清"><meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="革命的组织逻辑｜何华清"><meta property="og:description" content="毛泽东与中国共产党如何形成组织优势并取得全国政权？">
+<meta property="og:url" content="https://www.hehuaqing.com/books/geming-de-zuzhi-luoji/"><meta property="og:image" content="https://www.hehuaqing.com/books/geming-de-zuzhi-luoji/cover.jpg">
+<meta property="og:image:alt" content="何华清著《革命的组织逻辑》封面">
+<meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.hehuaqing.com/books/geming-de-zuzhi-luoji/cover.jpg">
+<link rel="icon" href="../icon.svg"><link rel="manifest" href="../manifest.webmanifest">
+<script>
+(()=>{
+ 'use strict'
+ const root='/books/geming-de-zuzhi-luoji/',slug='geming-de-zuzhi-luoji'
+ const physical=location.pathname.split('/').at(-1).replace(/\.html$/,'')
+ const valid=s=>/^chapter-(?:0[1-9]|[12]\d|3[0-4])$/.test(s)
+ const params=new URLSearchParams(location.search)
+ if(!/^https?:$/.test(location.protocol)||params.get('offline')==='1'||!navigator.onLine)return
+ let fragment=location.hash.slice(1)
+ try{fragment=decodeURIComponent(fragment)}catch{return}
+ const match=fragment.match(/^(?:read\/geming-de-zuzhi-luoji\/)?(chapter-(?:0[1-9]|[12]\d|3[0-4]))(?:\/([0-9]{1,4}))?$/)
+ const chapter=valid(physical)?physical:(match?.[1]||'')
+ let dest=chapter?'/#read/'+slug+'/'+chapter:'/#book/'+slug
+ const anchor=(fragment||params.get('at')||'').match(/^p-([1-9]\d{0,3})$/)
+ if(chapter&&anchor)dest+='/'+(Number(anchor[1])-1)
+ else if(chapter&&match?.[2])dest+='/'+Number(match[2])
+ const loopKey='book-open-bridge-v1:'+slug
+ try{
+  const t=sessionStorage.getItem(loopKey)
+  if(t&&Date.now()-Number(t)<6000&&document.referrer&&new URL(document.referrer).origin===location.origin&&['/','/index.html'].includes(new URL(document.referrer).pathname)){
+   sessionStorage.removeItem(loopKey);return
+  }
+ }catch{}
+ const controller=new AbortController()
+ const timeout=setTimeout(()=>controller.abort(),1700)
+ let active=true
+ for(const event of ['pointerdown','keydown','wheel','touchstart','pagehide'])addEventListener(event,()=>{active=false;controller.abort()},{once:true,passive:true})
+ fetch('/site-version.json',{cache:'no-store',signal:controller.signal}).then(r=>r.ok?r.json():null).then(v=>{
+  if(!active||!v?.edition)return
+  try{sessionStorage.setItem(loopKey,String(Date.now()))}catch{}
+  location.replace(dest)
+ }).catch(()=>{}).finally(()=>clearTimeout(timeout))
+})()
+</script>
+<link rel="stylesheet" href="../offline.css"><style>
+:root{--paper:#faf8f1;--ink:#182f27;--green:#154b40;--rule:#d8d7c9;--soft:#58635e;--red:#973825;--song:'Songti SC',STSong,'Noto Serif CJK SC','Source Han Serif SC',SimSun,serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding:20px;line-break:strict;overflow-wrap:anywhere}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.82 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:.3em;color:var(--red)}a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.skip{position:absolute;top:-200px}.skip:focus{top:5px;left:5px;background:var(--paper);padding:.5em}
+.top,footer,.next{display:flex;justify-content:space-between;align-items:center;gap:4px 18px;flex-wrap:wrap}
+.top,footer,main{width:min(89%,960px);margin:auto}
+.top{border-bottom:1px solid var(--green);padding-block:14px}.top a,footer a,.next a{display:inline-flex;align-items:center;min-height:44px;line-height:1.65}
+.top a:first-child{font:600 21px/1.6 var(--song);margin-right:auto;letter-spacing:.07em}
+.top a:not(:first-child){font-size:15px}footer{border-top:1px solid var(--rule);padding:19px 0 45px;color:var(--soft);font-size:14px}
+h1,h2,p,ol{margin:0}h1,h2{font-family:var(--song);line-height:1.48;text-wrap:balance;letter-spacing:.03em}
+h1{font-size:clamp(30px,4vw,46px)}h2{font-size:clamp(21px,2.1vw,27px);margin-bottom:12px}
+.eyebrow{font-size:14px;letter-spacing:.08em;color:var(--red);margin-bottom:13px}
+.intro{display:grid;grid-template-columns:24% minmax(0,1fr);align-items:center;gap:6%;margin-block:clamp(32px,5vw,60px)}
+.intro img{width:100%;height:auto;aspect-ratio:2/3;display:block;box-shadow:0 14px 24px #273b3022}
+.intro p{margin-block:12px;color:var(--soft);text-wrap:pretty}.intro .subtitle{font:20px/1.82 var(--song);color:var(--ink)}
+.begin{display:inline-flex;min-height:48px;background:var(--green);padding:8px 19px;margin:10px 14px 0 0;color:var(--paper);align-items:center;gap:17px;border-radius:3px}
+.begin:hover{color:var(--paper)}
+#toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 7%;margin:46px auto 52px}
+#toc section{border-top:1px solid var(--rule);padding-top:19px}
+#toc ol{padding-left:2.1em}#toc li{padding-left:.4em}#toc li::marker{font:15px Georgia,serif;color:var(--red);font-variant-numeric:tabular-nums}
+#toc a{display:block;min-height:44px;padding:8px 0;font:18px/1.7 var(--song);text-wrap:pretty}
+#chapter{max-width:700px;margin:clamp(38px,6vw,76px) auto 54px}
+#chapter header{border-bottom:1px solid var(--rule);padding-bottom:23px;margin-bottom:32px}
+#chapter header a{display:inline-block;font-size:15px;margin-top:18px;color:var(--soft)}
+.prose{font:clamp(19px,1.6vw,22px)/1.98 var(--song);letter-spacing:.018em}
+.prose p{margin-bottom:1.2em;white-space:pre-wrap;word-break:normal;text-wrap:pretty;orphans:2;widows:2;scroll-margin:1.5em}
+.prose p:target{background-color:#b48a3422;box-shadow:-2px 0 var(--red)}
+.next{border-top:1px solid var(--rule);margin:42px auto 26px;padding:15px 0;max-width:700px}
+@media(max-width:680px){#toc{grid-template-columns:minmax(0,1fr);gap:25px;margin:32px 0}.top{gap:3px 14px;padding:9px 0}.top a:first-child{font-size:19px}.top a:not(:first-child){font-size:14px}.intro{display:block}.intro img{max-width:154px;margin:0 auto 29px}.intro .subtitle{font-size:18px}.intro h1{font-size:clamp(26px,8.2vw,34px)}.next{gap:2px 9px;font-size:15px}#chapter header{padding-bottom:15px;margin-bottom:22px}#chapter h1{font-size:clamp(26px,7.5vw,34px)}}
+@media(prefers-color-scheme:dark){:root{--paper:#14221f;--ink:#eee8d8;--green:#a5d2b7;--soft:#c4cabf;--rule:#42544b;--red:#ed9c81;color-scheme:dark}}
+@media print{.top,.next,footer,.skip,.begin,[data-offline-slot],.online{display:none}body{background:white;color:black}#chapter,.prose{margin-top:0;font-size:13pt}}
+</style>
+<script defer src="../offline.js"></script>
+</head>
+<body data-page="book" data-access="free">
+<a href="#main" class="skip">跳到正文</a>
+<header class="top book-header"><a href="/#home">何华清</a><a href="/#books">我的著作</a><a class="offline-nav" href="../offline.html">离线书架</a></header>
+<main id="main"><div class="intro">
+<img src="cover.jpg" width="1024" height="1536" alt="《革命的组织逻辑》封面">
+<div><div class="eyebrow">何华清　著　／　五编 · 三十四章 · 完整阅读版 · 出版前审阅中</div>
+<h1>革命的组织逻辑</h1>
+<p class="subtitle">毛泽东与中国共产党研究</p><p>毛泽东与中国共产党如何形成组织优势并取得全国政权？</p>
+<a class="begin" href="chapter-01.html?offline=1">从第一章读起 →</a><a href="#toc">全书目录</a></div></div>
+<div data-offline-slot></div>
+<nav id="toc" aria-label="全书目录"><section><h2>第一编　革命与组织</h2><ol start="1"><li value="1"><a href="chapter-01.html?offline=1" aria-label="第一章　现代组织化革命体系">现代组织化革命体系</a></li><li value="2"><a href="chapter-02.html?offline=1" aria-label="第二章　社会动员与国家建设">社会动员与国家建设</a></li><li value="3"><a href="chapter-03.html?offline=1" aria-label="第三章　组织复制与集体行动">组织复制与集体行动</a></li><li value="4"><a href="chapter-04.html?offline=1" aria-label="第四章　干部体系与组织人格">干部体系与组织人格</a></li><li value="5"><a href="chapter-05.html?offline=1" aria-label="第五章　意义与身份的动员力量">意义与身份的动员力量</a></li><li value="6"><a href="chapter-06.html?offline=1" aria-label="第六章　国共组织能力的比较">国共组织能力的比较</a></li><li value="7"><a href="chapter-07.html?offline=1" aria-label="第七章　二十世纪的历史条件">二十世纪的历史条件</a></li><li value="8"><a href="chapter-08.html?offline=1" aria-label="第八章　世界革命史中的中国">世界革命史中的中国</a></li></ol></section>
+<section><h2>第二编　国家与秩序</h2><ol start="9"><li value="9"><a href="chapter-09.html?offline=1" aria-label="第九章　大一统的历史路径">大一统的历史路径</a></li><li value="10"><a href="chapter-10.html?offline=1" aria-label="第十章　地理生态与国家形成">地理生态与国家形成</a></li><li value="11"><a href="chapter-11.html?offline=1" aria-label="第十一章　粮食 人口与国家汲取">粮食 人口与国家汲取</a></li><li value="12"><a href="chapter-12.html?offline=1" aria-label="第十二章　秩序与陌生人合作">秩序与陌生人合作</a></li><li value="13"><a href="chapter-13.html?offline=1" aria-label="第十三章　共同现实与集体承认">共同现实与集体承认</a></li><li value="14"><a href="chapter-14.html?offline=1" aria-label="第十四章　意义需求与死亡意识">意义需求与死亡意识</a></li></ol></section>
+<section><h2>第三编　权力与反馈</h2><ol start="15"><li value="15"><a href="chapter-15.html?offline=1" aria-label="第十五章　领袖与群体投射">领袖与群体投射</a></li><li value="16"><a href="chapter-16.html?offline=1" aria-label="第十六章　忠诚测试与异议惩罚">忠诚测试与异议惩罚</a></li><li value="17"><a href="chapter-17.html?offline=1" aria-label="第十七章　神圣价值与身份融合">神圣价值与身份融合</a></li><li value="18"><a href="chapter-18.html?offline=1" aria-label="第十八章　组织共识与现实接触">组织共识与现实接触</a></li><li value="19"><a href="chapter-19.html?offline=1" aria-label="第十九章　真实信息与决策者">真实信息与决策者</a></li><li value="20"><a href="chapter-20.html?offline=1" aria-label="第二十章　试错与错误淘汰">试错与错误淘汰</a></li><li value="21"><a href="chapter-21.html?offline=1" aria-label="第二十一章　成功锁定与纠错退化">成功锁定与纠错退化</a></li></ol></section>
+<section><h2>第四编　复杂性与制度</h2><ol start="22"><li value="22"><a href="chapter-22.html?offline=1" aria-label="第二十二章　变化中的自我连续性">变化中的自我连续性</a></li><li value="23"><a href="chapter-23.html?offline=1" aria-label="第二十三章　必要多样性与控制">必要多样性与控制</a></li><li value="24"><a href="chapter-24.html?offline=1" aria-label="第二十四章　内部复杂性与局部更新">内部复杂性与局部更新</a></li><li value="25"><a href="chapter-25.html?offline=1" aria-label="第二十五章　组织自保与使命漂移">组织自保与使命漂移</a></li><li value="26"><a href="chapter-26.html?offline=1" aria-label="第二十六章　错误代价与权力责任">错误代价与权力责任</a></li><li value="27"><a href="chapter-27.html?offline=1" aria-label="第二十七章　现实定义与反身性">现实定义与反身性</a></li><li value="28"><a href="chapter-28.html?offline=1" aria-label="第二十八章　自指限制与观察盲区">自指限制与观察盲区</a></li><li value="29"><a href="chapter-29.html?offline=1" aria-label="第二十九章　认知模型与反馈循环">认知模型与反馈循环</a></li></ol></section>
+<section><h2>第五编　学习与演化</h2><ol start="30"><li value="30"><a href="chapter-30.html?offline=1" aria-label="第三十章　适应能力与可进化性">适应能力与可进化性</a></li><li value="31"><a href="chapter-31.html?offline=1" aria-label="第三十一章　熵的类比与维持成本">熵的类比与维持成本</a></li><li value="32"><a href="chapter-32.html?offline=1" aria-label="第三十二章　选择环境与制度设计">选择环境与制度设计</a></li><li value="33"><a href="chapter-33.html?offline=1" aria-label="第三十三章　信息独立性与集体智能">信息独立性与集体智能</a></li><li value="34"><a href="chapter-34.html?offline=1" aria-label="第三十四章　搜索 教条与思想传承">搜索 教条与思想传承</a></li></ol></section>
+</nav></main>
+<footer><span>何华清　／　革命的组织逻辑</span><a href="/#book/geming-de-zuzhi-luoji">进入在线阅读 →</a></footer>
+</body></html>

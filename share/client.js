@@ -19,8 +19,8 @@ function update() {
   const book=Object.prototype.hasOwnProperty.call(bookCovers,id) && bookCovers[id];
   const useBook=book && document.querySelector('script[src^="/assets/index-"]') && !/^\/(account|team|zhongyi\/aform|analytics)\//.test(location.pathname);
   if(useBook) {
-    const section = route?.[1]==='read' && id!=='geming-de-zuzhi-luoji' && route[3] ? route[3]+'.html' : '';
-    const url = 'https://www.hehuaqing.com'+(physical && id!=='geming-de-zuzhi-luoji' ? location.pathname : '/books/'+id+'/'+section);
+    const section = route?.[1]==='read' && route[3] ? route[3]+'.html' : '';
+    const url = 'https://www.hehuaqing.com'+(physical ? location.pathname : '/books/'+id+'/'+section);
     data={...data, width:'1024',height:'1536',type:'book',image:'https://www.hehuaqing.com'+book[0],url,title:'《'+book[1]+'》 · 何华清'};
   }
   const riverChapters = {"prologue":"引子","chapter-01":"第一节","chapter-02":"第二节","chapter-03":"第三节","chapter-04":"第四节","chapter-05":"第五节","chapter-06":"第六节","chapter-07":"第七节","chapter-08":"第八节","chapter-09":"第九节","chapter-10":"第十节"};
