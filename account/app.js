@@ -61,11 +61,34 @@ function loadHistory(db,userId,{force=false}={}){
  })();
  const pending=work.finally(()=>{if(historyPending===pending){historyPending=null;historyController=null;}});historyPending=pending;return pending;
 }
+// Only the private reader can request an issue. This check controls the account link.
+async function mountFounderEntry(db, userId) {
+ const nav=root.querySelector('.account-destinations');
+ if(!nav || !userId)return;
+ const epoch=accountEpoch;
+ try{
+  let query=db.rpc('founder_library');
+  if(typeof query.abortSignal==='function' && typeof globalThis.AbortSignal?.timeout==='function'){
+   query=query.abortSignal(AbortSignal.timeout(8000));
+  }
+  const {data,error}=await query;
+  if(error || !(data?.owner===true || (Array.isArray(data?.issues) && data.issues.length>0)))return;
+  if(!nav.isConnected || view!=='account' || epoch!==accountEpoch || context?.user_id!==userId || sessionUserId()!==userId)return;
+  const link=document.createElement('a');
+  link.className='primary';
+  link.href='/account/founders/';
+  link.textContent='私人晨读 →';
+  nav.firstElementChild.after(link);
+ }catch{
+  // Keep the rest of the account available when the library cannot be reached.
+ }
+}
 function render(db){
  view='account';
  profileDirty=false;dirtyForms.clear();
  root.innerHTML=`<div class="my-reading"><header class="my-heading"><div><p class="eyebrow">我的账号</p><h1>${esc(context.display_name)}，你好。</h1><p>阅读、健康记录与团队工作台，沿用同一次登录。</p></div><button class="text-button" data-action="logout">退出登录</button></header><nav class="account-destinations"><a class="primary" href="../#books">继续读书 →</a><a class="secondary" href="../zhongyi/aform/#/new">为新会员建档 ＋</a><a class="secondary" href="../zhongyi/aform/#/home">上医健康管理服务表 ↗</a><a class="secondary" href="../team/">团队工作台 ↗</a><a class="secondary" href="/longhubang/online/" data-scoreboard-access="entry" hidden style="display:none">龙虎榜 ↗</a><a class="secondary" id="scoreboard-admin-link" href="/longhubang/online/?permissions=1" data-scoreboard-access="admin" hidden style="display:none">龙虎榜权限 ↗</a>${context.is_admin?'<a class="secondary" href="../zhongyi/aform/#/students">会员账号管理 ↗</a><a class="secondary" href="../analytics/#/overview">网站管理台 ↗</a>':''}</nav><div id="account-message" role="status" hidden></div>${!sessionPersistence()?'<p class="message">'+esc(temporarySessionNotice)+'</p>':''}<section id="email-status" class="email-status" aria-label="邮箱验证"></section><form id="personal-profile" data-user-id="${esc(context.user_id)}" class="personal-profile"><h2>个人资料</h2><p>与上医健康管理服务表共用，在任一入口修改都会同步。</p>${context.profile_version!==2?'<p class="profile-notice">请补全真实姓名、出生年月日、手机号，并核对学习情况。</p>':''}${profileFields(context,'account')}<button class="secondary" type="submit">保存资料</button></form><form id="reader-settings" data-user-id="${esc(context.user_id)}" class="settings reading-settings"><div><label class="check"><input type="checkbox" name="save_history" ${context.save_history?'checked':''}><span>保存阅读历史</span></label><small>记录方式与管理见<a href="../analytics/privacy.html#reading">阅读记录说明</a>。</small></div><button class="secondary" type="submit">保存设置</button></form><section id="account-history" class="history" aria-live="polite">${historyMarkup()}</section></div>`;
  const userId=context.user_id;
+ void mountFounderEntry(db,userId);
  void mountScoreboardEntries(db,root,()=>context?.user_id===userId&&sessionUserId()===userId);
 }
 function connectionError(){
@@ -88,6 +111,10 @@ async function load({forceHistory=false}={}){
   if(profileDirty||edit!==editRevision)return;
   if(context?.user_id!==userId)resetHistory();
   const db=await getClient();if(!current()||userId!==sessionUserId()||profileDirty||edit!==editRevision)return;
+  if(location.pathname==='/account/' && location.hash==='#founders' && !location.search){
+   location.replace('/account/founders/');
+   return;
+  }
   context=next;render(db);
   mountEmailPanel(db,document.querySelector('#email-status'));
   // Secondary history never holds up the account or re-renders an edited form.

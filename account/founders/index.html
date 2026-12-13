@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="theme-color" content="#f9f6ee">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://mdwbtgjyrdqfwupvadir.supabase.co https://account-api.hehuaqing.com; frame-src 'self' about:; form-action 'none'; object-src 'none'">
+<title>私人晨读 · 我的阅读｜何华清</title>
+<link rel="icon" href="/site-icon.svg">
+<link rel="stylesheet" href="./desk.css?v=1">
+</head>
+<body>
+<header>
+ <a href="/account/" class="return" aria-label="返回我的阅读"><span aria-hidden="true">‹</span> 我的阅读</a>
+ <div class="switch" hidden><select id="day" aria-label="选择阅读期次"></select></div>
+ <button id="options" hidden aria-expanded="false" aria-controls="tray">取阅 <span aria-hidden="true">⌄</span></button>
+</header>
+<main>
+ <section id="cover" aria-labelledby="brand">
+ <div class="seal" aria-hidden="true"><svg viewBox="0 0 64 54" width="50" height="44" stroke="currentColor" fill="none" stroke-width="2.1"><path d="M6 34h52M11 41h42M26 48h12M15 34a17 17 0 0 1 34 0M32 6v6M12 14l5 5M52 14l-5 5M4 25l6 2M60 25l-6 2"/></svg></div>
+ <p class="folio">何华清的创始人晨读</p>
+ <h1 id="brand">私人晨读</h1>
+ <p id="state" role="status">正在核对阅读权限…</p>
+ <div class="start"><a id="login" href="/account/#founders">登录我的账号</a><button id="retry" hidden>重新核验</button></div>
+ <a href="/founders/" class="public">阅读公开版　↗</a>
+ <noscript>请启用 JavaScript，再用网站账号登录。</noscript>
+ </section>
+ <section id="shelf" hidden>
+ <div id="paper"></div>
+ <div id="tray" hidden>
+  <p id="scope"></p>
+  <button id="pdf" hidden>下载本期 PDF</button>
+  <button id="worksheet" hidden>下载练习纸</button>
+  <button id="print">打印当前读本</button>
+  <button id="hide">暂时收起</button>
+  <small>请妥善保管下载或打印的副本。</small>
+ </div>
+ </section>
+ <p id="toast" role="status" hidden></p>
+</main>
+<script type="module" src="./desk.js?v=1"></script>
+</body></html>
