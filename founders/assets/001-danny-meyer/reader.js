@@ -1,13 +1,13 @@
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], by=id=>document.getElementById(id);
-const html=document.documentElement, ns='hhq.founders.', chapter=['story','plate','door','boxes','lesson','note','sources'], choiceButtons=$$('#choices button'), views=['today','archive','mine','share'];
+const html=document.documentElement, ns='hhq.founders.', chapter=["story", "plate", "door", "boxes", "lesson", "study", "life", "firm", "years", "account", "talk", "ask1", "ask2", "ask3", "ask4", "ask5", "ask6", "ask7", "senra", "listen1", "listen2", "listen3", "listen4", "listen5", "ideas", "field", "note", "sources"], choiceButtons=$$('#choices button'), views=['today','archive','mine','share'];
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function get(key){try{return localStorage.getItem(ns+key)}catch{return null}}
 function put(k,v){try{if(v==null)localStorage.removeItem(ns+k);else localStorage.setItem(ns+k,v);return true}catch{return false}}
 let tid;
 function say(msg){let e=by('status');clearTimeout(tid);e.textContent=msg;e.hidden=false;tid=setTimeout(()=>e.hidden=true,3100)}
-function openDlg(id){let box=by(id);if(box.open)return; box.showModal()}
+function openDlg(id){if(id==='contents')prepareIndex();let box=by(id);if(box.open)return; box.showModal()}
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)d.close()}));
 $('#prefs').onclick=()=>openDlg('settings');
 $('#more').onclick=()=>openDlg('menu');
@@ -32,7 +32,7 @@ function drawMark(){
 $$('.mark').forEach(b=>b.onclick=()=>{mark=!mark;let ok=put('bookmark.'+tag,mark?'yes':null);drawMark();if(current==='mine')library();if(b.closest('dialog'))b.closest('dialog').close();say(mark?(ok?'已加入我的手记':'仅在本页收藏，浏览器不支持保存'):(ok?'已取消收藏':'当前页已取消，浏览器未能更新'))});
 drawMark();
 function showResume(){
- $$('.resume').forEach(b=>{b.hidden=!lastSection||!chapter.includes(lastSection);b.onclick=()=>route(lastSection)});
+ $$('.resume').forEach(b=>{b.hidden=!lastSection||!chapter.includes(lastSection);b.onclick=()=>continueReading()});
 }
 showResume();
 function progress(){
@@ -62,7 +62,7 @@ function render(fragment,soft=false,stored=null){
  $$('.view').forEach(s=>s.classList.toggle('current',s.id===v));
  $$('.pages a').forEach(a=>{const on=a.dataset.nav===v;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v==='mine'){showNotes();library()}
- current=v;activeFragment=fragment;
+ current=v;activeFragment=fragment;navActive(fragment);
  document.title=({today:'谁说她想把那半份鱼带回家？',archive:'往期索引',mine:'我的手记',share:'分享本期'})[v]+'｜何华清的创始人晨读';
  if(typeof stored==='number'){scrollTo(0,stored)}
  else jump(fragment,soft&&!changed);
@@ -120,7 +120,7 @@ function library(){
   const h=document.createElement('h3');h.textContent='往期手记';shelf.replaceChildren(h,...notes);shelf.hidden=!notes.length;
 }
 
-const searchRecord='001 1 第一期 创刊号 2026-12-13 2026.12.13 2026年12月13日 谁说她想把那半份鱼带回家 丹尼迈耶 Danny Meyer 待客 取物牌 餐厅 服务与判断 课堂 管理 何时多问一句 组织 领导力 授权 新人 经理 讲师 纽约 三文鱼 客人没有开口的时候 应该先问一句还是替她把事办好 餐盒 顾客 员工';
+const searchRecord='Shake Shack USHG Danny Meyer 森拉 Founders 访谈 餐厅利润 经营实践 免小费 汉堡 家庭 企业 001 1 第一期 创刊号 2026-12-13 2026.12.13 2026年12月13日 谁说她想把那半份鱼带回家 丹尼迈耶 Danny Meyer 待客 取物牌 餐厅 服务与判断 课堂 管理 何时多问一句 组织 领导力 授权 新人 经理 讲师 纽约 三文鱼 客人没有开口的时候 应该先问一句还是替她把事办好 餐盒 顾客 员工';
 const norm=s=>s.toLowerCase().replace(/[\s.·。！？，、？,?\-/]/gu,'');
 const here=by('today').dataset.slug;
 original.dataset.terms=searchRecord;
@@ -225,12 +225,121 @@ function speak(){
 $('#voice').onclick=()=>{
  if(!speech||!window.SpeechSynthesisUtterance){say('当前设备不支持朗读，仍可阅读全文。');return}
  if(!$('.playbar').hidden){stopRead();return}
- segments=['何华清的创始人晨读，第一期。丹尼·迈耶。谁说她想把那半份鱼带回家？',...$$('#story .prose p, #story .prose h3,#story blockquote, #story .pencil, #story .number').map(e=>{const copy=e.cloneNode(true);copy.querySelectorAll('a.ref').forEach(n=>n.remove());return copy.textContent.trim()})];
+ segments=['何华清的创始人晨读，第一期。丹尼·迈耶。谁说她想把那半份鱼带回家？',...$$('#story .prose>p:not(.quiet),#story .prose h3,#story .prose>h4,#story .cue h4,#story .chapter h2,#story .studyhero h2,#story .studyhero p,#story blockquote, #story .pencil, #story .number').map(e=>{const copy=e.cloneNode(true);copy.querySelectorAll('a.ref,a[data-cite]').forEach(n=>n.remove());return copy.textContent.trim()})];
  $('#playing').textContent='准备朗读…';$('#voice span').textContent='停止';$('#voice').setAttribute('aria-label','停止朗读');$('.playbar').hidden=false;chunk=0;token++;speak()
 };
 by('pause').onclick=()=>{if(paused)speech.resume();else speech.pause();paused=!paused;by('pause').textContent=paused?'继续':'暂停'};
 by('end').onclick=stopRead;
 window.addEventListener('pagehide',()=>{if(!$('.playbar').hidden)stopRead()});
+const navActive=(cursor)=>{
+ const view=current==='today'?(chapter.indexOf(cursor)>=chapter.indexOf('field')?'field':chapter.indexOf(cursor)>=chapter.indexOf('study')?'study':'today'):current;
+ for(const a of $$('[data-nav]')){
+  let on=a.dataset.nav===view;
+  a.classList.toggle('active',on);
+  if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
+}
+function keepPlace(){
+ if(current!=='today')return;
+ let sec=chapter.filter(k=>by(k).getBoundingClientRect().top<innerHeight*.4).pop();
+ navActive(sec||'today');
+ if(!sec||by('story').getBoundingClientRect().top>145)return;
+ const item=by(sec),range=Math.max(1,(by(chapter[chapter.indexOf(sec)+1])||by('sources')).offsetTop-item.offsetTop)
+ const anchor=[...item.querySelectorAll('h4,p,summary')].filter(x=>x.offsetHeight&&x.getBoundingClientRect().top<innerHeight*.32).pop();
+ const sub=anchor?[...item.querySelectorAll('h4,p,summary')].indexOf(anchor):-1;
+ const saved={sec,sub,depth:Math.min(1,Math.max(0,(135-item.getBoundingClientRect().top)/range))};
+ put('place.'+tag,JSON.stringify(saved))
+}
+function continueReading(){
+ let b;try{b=JSON.parse(get('place.'+tag))}catch{}
+ if(!b||!chapter.includes(b.sec))return route(lastSection,false)
+ route(b.sec,false);
+ const item=by(b.sec);const child=item.querySelectorAll('h4,p,summary')[b.sub];
+ if(child&&child.offsetHeight)child.scrollIntoView({block:'start',behavior:'instant'})
+}
+let scrollTimer;
+addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(keepPlace,150)},{passive:true});
+addEventListener('pagehide',keepPlace);
+const indexNodes=$$('#dirList a');
+by('dirQ').oninput=()=>{
+ const term=by('dirQ').value.toLowerCase().trim();
+ for(const a of indexNodes)a.hidden=!a.textContent.toLowerCase().includes(term);
+ for(const g of $$('#dirList section'))g.hidden=![...g.querySelectorAll('a')].some(x=>!x.hidden);
+ by('contentEmpty').hidden=indexNodes.some(a=>!a.hidden);
+}
+function prepareIndex(){
+ by('dirQ').value='';by('dirQ').oninput();
+ for(const a of indexNodes){if(a.hash==='#'+(current==='today'&&by('story').getBoundingClientRect().top<150?lastSection:'decision'))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
+ by('contents').scrollTop=0
+}
+for(const btn of $$('.t-year button'))btn.onclick=()=>{
+ const data=JSON.parse(btn.dataset.event);
+ for(const b of $$('.t-year button'))b.setAttribute('aria-pressed',String(b===btn));
+ const ev=$('.t-event');
+ ev.querySelector('em').textContent=data.year;
+ ev.querySelector('h4').textContent=data.title;
+ ev.querySelector('p').textContent=data.detail;
+ ev.querySelector('a').href=data.source;
+ const also=ev.querySelector('.secondCite');also.hidden=!data.other;if(data.other)also.href=data.other;else also.removeAttribute('href');
+};
+const amount=by('amount');
+function updateReceipt(){
+ const sale=Number(amount.value);
+ by('bill').textContent='$'+sale.toLocaleString('en-US');
+ for(const row of $$('.receipt dd'))row.textContent='$'+(Number(row.dataset.fraction)*sale).toFixed(2);
+}
+amount.oninput=updateReceipt;by('resetMoney').onclick=()=>{amount.value='100';updateReceipt()};updateReceipt();
+const replies=[
+ ['你现在知道怎样把面包讲清楚。','但第一间教室已经有人照着同样的示范做成了。第二间缺的是哪一步？拍之前先找到有人真正停下的位置。'],
+ ['你听见了动手以前发生的事。','留意没有打开面粉袋的人。有人根本没打算在家烤一次，也有人刚准备计量就遇到了困难。两个人需要的帮助不同。'],
+ ['你先守住了当事人的选择。','如果来上课的心愿原本就是陪家人度过一个下午，“回家再做一次”就不适合当作唯一的衡量尺度。但已经想做却做不成的人，仍要继续听。']
+];
+for(const [i,b] of $$('#lab button').entries())b.onclick=()=>{
+ for(const f of $$('#lab button'))f.setAttribute('aria-pressed',String(b===f));
+ const p=by('labReply');p.hidden=false;p.querySelector('strong').textContent=replies[i][0];p.querySelector('p').textContent=replies[i][1];
+};
+
+let clips=[];
+try{const list=JSON.parse(get('clips.'+tag)); if(Array.isArray(list))clips=list.filter(c=>typeof c.text==='string'&&typeof c.sid==='string'&&chapter.includes(c.sid)).slice(0,60)}catch{}
+let chosen=null;
+function clipText(){
+ return clips.map(x=>x.title+'\n'+x.text).join('\n\n')
+}
+function drawClips(){
+ const zone=by('clipbox');zone.hidden=!clips.length;
+ const list=zone.querySelector('ol');list.replaceChildren();
+ clips.forEach((item,i)=>{
+  let li=document.createElement('li'),text=document.createElement('p'),back=document.createElement('a'),del=document.createElement('button');
+  text.textContent=item.text;
+  back.href='#'+item.sid;back.textContent='回到'+item.title+' ↗';
+  del.textContent='移除摘录';del.onclick=()=>{clips.splice(i,1);if(!put('clips.'+tag,JSON.stringify(clips)))say('此操作只在本页生效');drawClips()};
+  li.append(text,del,back);list.append(li)
+ })
+}
+by('exportClips').onclick=()=>{
+ const a=document.createElement('a');a.download='创始人晨读_001_我的摘录.txt';const u=URL.createObjectURL(new Blob(['\ufeff创始人晨读 · 丹尼·迈耶\n\n',clipText()],{type:'text/plain;charset=utf-8'}));a.href=u;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)
+};
+function capture(){
+ const s=window.getSelection();
+ if(!s||s.isCollapsed||!s.rangeCount){chosen=null;return}
+ const range=s.getRangeAt(0);
+ const n=range.commonAncestorContainer;const el=n.nodeType===1?n:n.parentElement;
+ if(!el.closest('.prose')||el.closest('input, textarea')){chosen=null;return}
+ const sec=el.closest('section.chapter')||el.closest('[id].prose');
+ if(!sec||!chapter.includes(sec.id)){chosen=null;return}
+ chosen={sid:sec.id,title:sec.querySelector('h2,h3')?.innerText?.trim()||'午餐之后',text:s.toString().trim().slice(0,450)}
+}
+document.addEventListener('selectionchange',capture);
+by('clipIt').addEventListener('pointerdown',e=>{if(chosen)e.preventDefault()});
+by('clipIt').onclick=()=>{
+ if(!chosen||!chosen.text){say('请先在正文里选中一句话，再点摘录');return}
+ if(clips.some(x=>x.text===chosen.text)){say('已经摘录过这一段');return}
+ if(clips.length>=60){say('已存 60 条，请先导出整理');return}
+ clips.unshift(chosen);
+ const ok=put('clips.'+tag,JSON.stringify(clips));drawClips();say(ok?'已摘到「我的手记」':'仅在本页保留，建议导出');
+ window.getSelection()?.removeAllRanges();chosen=null
+};drawClips();
+
 const initial=location.hash.slice(1)||html.dataset.page;
 render(initial,false);
 if(initial&&!views.includes(initial))document.fonts.ready.then(()=>{if(activeFragment===initial)jump(initial,false)});
