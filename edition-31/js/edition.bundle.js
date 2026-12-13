@@ -1080,7 +1080,7 @@ function cover(b){
  const resume=read('last.'+b.id,null)
  return `<a class="cover" href="${b.id==='lun-hui-zhi-yan-1'?'/books/lun-hui-zhi-yan-1/':'#book/'+esc(b.id)}" aria-label="查看《${esc(b.title)}》目录${b.restricted?'，需登录授权':''}"><span><img width="1024" height="1536" loading="lazy" src="${esc(thumb31(b.cover))}" alt="《${esc(b.title)}》封面"></span><h3>${esc(b.title)}</h3><p>${b.restricted?'需登录授权':resume?'上次读到 · '+esc(resume.title):esc(b.contents||b.chapters.length+' 节')}</p></a>`
 }
-const essayCard=e=>cardRow('#essay/'+e.id,e.title,e.part||e.topic,e.desc||e.paragraphs[0])
+const essayCard=e=>cardRow('#essay/'+e.id,e.title,e.part||e.topic,e.desc||e.lead31||e.paragraphs?.[0]||'')
 const filterNav=(k,list,sel='')=>`<nav class="filters" aria-label="筛选作品">${['',...new Set(list)].map(s=>`<a href="#${k}/${esc(s)}" ${sel===s?'aria-current="true"':''}>${esc(s||'全部')}</a>`).join('')}</nav>`
 const b31kind=e=>e.kind==='诗歌'?e.part:e.topic
 function order31(list,key){
@@ -1159,7 +1159,7 @@ function detail(b){
  const first=b.chapters.findIndex(c=>c.id!=='cover')
  const go=allowed?last.href:readingHref(b,Math.max(0,first))
  const excerpt=b.chapters[Math.max(0,first)]
- const sample=excerpt?`<details class="b31-sample"><summary>试读 · ${esc(excerpt.title)}</summary><p>${esc(excerpt.paragraphs.slice(0,3).join('\n').slice(0,280))}${excerpt.paragraphs.join('').length>280?'…':''}</p>${link(readingHref(b,first),'进入正文')}</details>`:''
+ const sample=excerpt?`<details class="b31-sample"><summary>试读 · ${esc(excerpt.title)}</summary><p>${esc(excerpt.sample31||'')}</p>${link(readingHref(b,first),'进入正文')}</details>`:''
  const hero=b.restricted?link(b.url,'去账号验证','external-link','btn'):link(go,allowed?'接着读':'开始阅读','arrow-narrow-right','btn')
  const count=b.chapters.length
  return `<section class="wrap page b31-book"><div class="b31-path">${link(back||'#books','回到书架','chevron-left')}${shelf31.origin?.search?searchBack31():''}</div>
@@ -1707,25 +1707,72 @@ audio.onended=()=>{if(loop){audio.currentTime=0;play(now.id)}else skipSong(1)}
 
 ;
 
-const files31=new Map()
-function loadFile31(url){
- if(files31.has(url))return files31.get(url)
- let script=document.createElement('script')
- const request=new Promise((ok,fail)=>{
- const ttl=setTimeout(()=>{script.remove();files31.delete(url);fail(Error('读取超时'))},14000)
- script.src=url;script.onload=()=>{clearTimeout(ttl);ok()}
- script.onerror=()=>{clearTimeout(ttl);files31.delete(url);fail(Error('资源未能打开'))}
- document.head.appendChild(script)
- })
- files31.set(url,request);return request
+
+let full31=false, allText31=false
+const partLoads31=new Map()
+const partPath31='/edition-31/library/leaf-2/'
+const leaf31=async (key)=>{
+ if(partLoads31.has(key))return partLoads31.get(key)
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),60000)
+ const op=fetch(partPath31+key+'.json',{credentials:'omit',signal:controller.signal,priority:key==='index'?'high':'auto'}).then(r=>{if(!r.ok)throw Error('无法打开章节');return r.json()}).finally(()=>{clearTimeout(timer);partLoads31.delete(key)})
+ partLoads31.set(key,op)
+ return op
 }
-let full31=false
 async function booksReady31(){
  if(full31)return
- await loadFile31('/edition-31/library/data.js')
- books=window.HHQBOOKS;articles=window.HHQESSAYS.filter(x=>x.kind==='文章');poems=window.HHQESSAYS.filter(x=>x.kind==='诗歌')
+ const lib=await leaf31('index')
+ if(full31)return
+ books=window.HHQBOOKS=lib.books;window.HHQESSAYS=lib.essays
+ articles=lib.essays.filter(x=>x.kind==='文章');poems=lib.essays.filter(x=>x.kind==='诗歌')
  full31=true
 }
+function leafItem31(hash){
+ if(!full31)return
+ let path
+ try{path=decodeURIComponent(hash.replace(/^#/,'')).split('/').map(k=>k.split('?')[0])}catch{return}
+ const [k,id,u]=path
+ if(k==='essay'||k==='article')return byId(HHQESSAYS,id)
+ if(k!=='read')return
+ const chapters=byId(books,id)?.chapters
+ if(chapters)return !u||/^\d+$/.test(u)?chapters[Number(u||0)]:byId(chapters,u)
+}
+async function chapterReady31(hash){
+ await booksReady31()
+ const item=leafItem31(hash)
+ if(!item||Array.isArray(item.paragraphs))return
+ const section=await leaf31(item.leaf)
+ for(const [id,ix,ps] of section){
+  const obj=id===-1?HHQESSAYS[ix]:books[id].chapters[ix]
+  if(obj.leaf!==item.leaf||!Array.isArray(ps))throw Error('篇目不匹配')
+  obj.paragraphs=ps
+ }
+ if(!Array.isArray(item.paragraphs))throw Error('正文未就绪')
+}
+let loadingAll31=null
+async function entireText31(){
+ if(allText31||loadingAll31)return loadingAll31
+ const button=document.getElementById('more-text31')
+ if(button){button.disabled=true;button.textContent='正在检索全部正文…'}
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),180000)
+ loadingAll31=(async()=>{
+  try{
+   const r=await fetch('/edition-31/library/data.js',{credentials:'omit',signal:ctrl.signal,priority:'low'})
+   if(!r.ok)throw Error()
+   const [bookText,essayText]=(await r.text()).trim().split(';\nwindow.HHQESSAYS=')
+   const complete=JSON.parse(bookText.slice('window.HHQBOOKS='.length)),pieces=JSON.parse(essayText.slice(0,-1))
+   const fill=(to,from)=>{if(to.id!==from.id||!Array.isArray(from.paragraphs))throw Error();to.paragraphs=from.paragraphs}
+   complete.forEach((book,b)=>{if(book.id!==books[b].id)throw Error();book.chapters.forEach((ch,i)=>fill(books[b].chapters[i],ch))})
+   pieces.forEach((e,i)=>fill(HHQESSAYS[i],e))
+   allText31=true;searchData=indexSite()
+   if(box.open&&$('#matches'))results()
+  }catch{
+   const current=document.getElementById('more-text31')
+   if(current){current.disabled=false;current.textContent='网络较慢，重试全文检索'}
+  }finally{clearTimeout(timer);loadingAll31=null}
+ })()
+ return loadingAll31
+}
+
 function current31(){
  const rec=unifiedRecent()[0],sound=read('sound',null),song=sound&&byId(tracks,sound.id)
  return rec||song?`<div class="back31">${rec?link(rec.href,'接着读　'+rec.title):''}${song?act('replay','续听《'+song.title+'》','player-play'):''}</div>`:''
@@ -2523,7 +2570,7 @@ function harborController(lake,sail){
   if(read('notes',[]).some(n=>n.href===x.href)){location.hash='#study/notes';return}
   try{
    el('pickClip').disabled=true
-   await booksReady31()
+   await chapterReady31(x.href)
    if(!lake.isConnected||x!==active)return
    const [k,id,u,n]=x.href.slice(1).split('/'),b=k==='read'?byId(books,id):byId(HHQESSAYS,id),c=k==='read'?byId(b.chapters,u):b,j=+(n??u)
    if(!c.paragraphs[j].includes(x.text))throw Error()
@@ -3286,7 +3333,7 @@ let searchTop31=0
  if(!full31){const turn=busy31;popup('全站搜索','<div role="status" class="getting">正在打开作品索引…</div>');booksReady31().then(()=>{if(turn===busy31&&box.open&&$('.getting',box))searchPanel()}).catch(()=>{if(turn===busy31&&$('.getting',box))popup('全站搜索',act('find','重新打开作品索引','refresh'))});return}
  window.editionDaily31.lookup();if(!searchData)searchData=indexSite()
  cap=50
- popup('全站搜索',`<input id="query" type="search" aria-label="搜索全站" placeholder="搜作品、正文、创始人、曲名…" value="${esc(qterm)}"><div id="scopes"></div><div id="matches"></div>`)
+ popup('全站搜索',`<input id="query" type="search" aria-label="搜索全站" placeholder="搜书名、篇目、创始人、曲名…" value="${esc(qterm)}"><div id="scopes"></div><div id="matches"></div>`)
  const f=$('#query');f.focus();f.select()
  let timer
  f.oninput=()=>{qterm=f.value;cap=50;clearTimeout(timer);timer=setTimeout(()=>{if($('#matches'))results()},100)}
@@ -3305,6 +3352,14 @@ function results(){
  found.push({...t,href:t.href+(Array.isArray(t.body)?'/'+i:''),snippet:ps[i].slice(Math.max(0,pos-19),pos+65)})
  }
  $('#matches').innerHTML=`<small>${q?found.length+' 条匹配':'浏览目录'}</small>`+(found.slice(0,cap).map(t=>cardRow(t.href,t.title,t.tag||t.group,t.snippet)).join('')||'<p>没有找到，可以试试「迈耶」「立春」或「梦中灯」。</p>')+(found.length>cap?act('moreResults','显示更多','plus'):'' )
+ if(q&&!allText31&&['','书籍','文章','诗歌'].includes(searchMode)){
+  const d=document.createElement('div')
+  d.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.6rem 0'
+  const btn=document.createElement('button');btn.type='button';btn.id='more-text31';btn.className='btn line'
+  btn.disabled=!!loadingAll31;btn.textContent=loadingAll31?'正在检索全部正文…':'继续搜全部正文'
+  btn.onclick=entireText31
+  d.append(btn);$('#matches').firstElementChild.after(d)
+ }
 }
 function missing(){return page('何华清','这一页暂时找不到','',link('#home','回首页'))}
 function render(){
@@ -3320,7 +3375,10 @@ function render(){
  const target=location.hash.split('/')[0]
  const requiresData=['#read','#book','#essay','#article','#courses','#vision','#health','#zhongyi','#about','#contact','#team','#search'].includes(target)||/^#(books)\/.+/.test(location.hash)
  const tasks=[]
- if(requiresData&&!full31)tasks.push(booksReady31())
+ if(requiresData){
+  const entry=leafItem31(location.hash)
+  if(!full31||(entry&&!Array.isArray(entry.paragraphs)))tasks.push(chapterReady31(location.hash))
+ }
  window.editionDaily31.prepare(target,tasks)
  if(tasks.length){
  let timer=setTimeout(()=>{if(busy31===turn){if(reading){remember();reading=null}document.body.classList.remove('still');stopVoice();waitStage31(target.slice(1))}},300)
