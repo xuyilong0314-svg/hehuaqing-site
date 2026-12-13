@@ -15,6 +15,7 @@ const themes=['跟随系统','日读','夜读']
 function style(){
  let t=Number(get('theme',0))%3,n=Number(get('size',0))%3
  document.documentElement.dataset.night=String(t===2||t===0&&media.matches)
+ document.documentElement.style.setProperty('--mobile-body',[17,19,21][n]+'px')
  document.documentElement.style.setProperty('--body',[18,20,22][n]+'px')
  if($('#theme')){$('#theme').textContent=themes[t];$('#size').textContent=['标准字','大字','特大字'][n]}
 }
@@ -64,7 +65,7 @@ function digest(j){
   const id='story-'+i
   return '<article>'+tag+'<h3><button type="button" aria-expanded="false" aria-controls="'+id+'">'+safe(x.title)+'</button></h3><div class="detail" id="'+id+'">'+one(x)+'</div></article>'
  }
- return '<section id="briefs" class="digest"><div class="introline"><span>今 日 五 件 事　·　一 分 钟 速 读</span><button id="allNews" type="button" aria-expanded="false">展开全部 ＋</button></div><div class="newsgrid">'+j.briefs.map(row).join('')+'</div></section>'
+ return '<section id="briefs" class="digest"><div class="introline"><span>今日五件事　·　一分钟速读</span><button id="allNews" type="button" aria-expanded="false">展开全部 ＋</button></div><div class="newsgrid">'+j.briefs.map(row).join('')+'</div></section>'
 }
 function digestSetup(){
  const rows=$$('.digest h3 button'),all=$('#allNews')
@@ -92,11 +93,12 @@ function render(){
  let prev=archive[oldIndex+1],next=archive[oldIndex-1]
  paper.innerHTML='<div id="front"></div><div class="top"><a href="/#home">‹　何华清书房</a><div><button id="size" title="切换字号">标准字</button><button id="theme" title="切换明暗">跟随系统</button><button id="share">分享本期</button></div></div>'+
  '<header><div class="flag"><div class="label"><b>'+date+'</b><span>'+weekday(d)+'　·　北京时间 '+safe(j.time)+' 截稿</span></div><a class="word" href="/morning/" aria-label="何华清的世界晨报">'+stamp()+'<div><small>何 华 清 的</small>世界晨报</div></a><div class="label"><b>一日，一世界。</b><span>第 '+String(j.no).padStart(3,'0')+' 期　·　'+(first?(original?'创刊初版':'创刊号'):safe(j.edition||'每日版'))+'</span></div></div></header>'+
+ '<div class="editions" role="navigation" aria-label="晨报版本"><a aria-current="page" href="/morning/?edition=public">公开晨报</a><a href="/morning/mine/"><svg width="15" height="17" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M4 8V5a4 4 0 0 1 8 0v3M8 11v3"/></svg>我的晨报</a></div>'+
  '<nav aria-label="晨报目录">'+nav.map(([k,v])=>'<a href="#'+k+'">'+v+'</a>').join('')+'<i></i></nav>'+
  '<div class="pending" role="status" id="notice" hidden></div>'+notices+
  '<main>'+(digestMode?digest(j):'<div class="hero"><div class="lead"><div class="over">'+(first?'创刊特写':safe(j.model.name))+'　/　'+(short?'观测数据简版':'AI 辅助采编')+'　·　约 '+Math.max(3,Math.round(JSON.stringify(j).replace(/[^一-龥]/g,'').length/185))+' 分钟</div><h1>'+intro+'</h1><p>'+safe(j.lead)+'</p>'+facts+'</div>'+graph(j)+'</div>')+
- '<div class="by"><span>本期文字由 AI '+(short?'辅助制作，程序按实测数据编排。':'辅助生成。')+'资料见文中链接。</span><div><button id="resume" hidden>接着读</button><button id="listen">听晨报</button><button id="stop" hidden>停止</button><button id="prefs">晨读设置</button></div></div>'+
- '<div id="preferences" hidden><label><input id="early" type="checkbox"> 早上打开本站时，直接读今天的晨报</label><p class="fine">北京时间 7 点至 12 点，当天晨报上线后第一次从网站根地址进入时生效。只在本浏览器保存，可随时取消。</p><div id="earlyMsg" role="status"></div></div>'+
+ '<div class="by"><span>本期文字由 AI '+(short?'辅助制作，程序按实测数据编排。':'辅助生成。')+'资料见文中链接。</span><div><button id="resume" hidden>接着读</button><button id="listen">听晨报</button><button id="stop" hidden>停止</button><button id="prefs" aria-expanded="false" aria-controls="preferences">晨读设置</button></div></div>'+
+ '<div id="preferences" hidden><a class="choose" href="/morning/mine/">我的晨报 · 选择默认版本 →</a><label><input id="early" type="checkbox"> 早上打开本站时，直接读今天的晨报</label><p class="fine">北京时间 7 点至 12 点，当天晨报上线后第一次从网站根地址进入时生效。只在本浏览器保存，可随时取消。</p><div id="earlyMsg" role="status"></div></div>'+
  '<article id="copy">'+(digestMode?'':section('briefs','一 分 钟 速 读','世界短札','<div class="shorts">'+B.map((x,i)=>'<article><div class="no">'+pad(i+1)+'　'+safe(x.tag)+'</div><h3>'+safe(x.title)+'</h3>'+one(x)+'</article>').join('')+'</div>',true))+
  section('read','今日深读',j.feature.title,j.feature.sections.map(item).join(''))+
  section('model','每日思维　/　'+j.model.name,j.model.title,one(j.model)+(first&&!digestMode?experiment():''))+
@@ -116,17 +118,6 @@ function render(){
 let hide
 function tell(s){let ref=$('#toast');ref.hidden=false;ref.textContent=s;clearTimeout(hide);hide=setTimeout(()=>ref.hidden=true,3600)}
 function wire(d,link){
- function localDesk(){
-  for(const a of $$('.desk-link'))a.remove()
-  if(get('localDesk')!=='1')return
-  for(const target of [$('.by>div'),$('.top')]){
-   const a=document.createElement('a')
-   a.className='desk-link';a.href=base+'private/';a.textContent='我的原报'
-   target.insertBefore(a,target===document.querySelector('.top')?target.lastElementChild:target.firstElementChild)
-  }
- }
- localDesk()
- addEventListener('pageshow',localDesk);addEventListener('storage',e=>{if(!e.key||e.key==='hhq.morning.localDesk')localDesk()})
  for(let id of ['theme','size'])$('#'+id).onclick=()=>{if(!put(id,(Number(get(id,0))+1)%3))tell('当前浏览器无法保存显示偏好');style()}
  $('#prefs').onclick=()=>{$('#preferences').hidden=!$('#preferences').hidden;$('#prefs').setAttribute('aria-expanded',String(!$('#preferences').hidden))}
  $('#early').checked=get('early')==='1';$('#early').onchange=e=>{let on=e.target.checked;if(!put('early',on?1:0)){e.target.checked=!on;tell('未能保存设置');return}$('#earlyMsg').textContent=on?'已开启早晨直达。':'已关闭，恢复原入口。'}
@@ -157,14 +148,15 @@ function wire(d,link){
  let anchors=nav.map(([id])=>$('#'+id))
  function watch(save){let progress=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)
  $('nav i').style.width=(progress*100)+'%';let index=0
- for(let [i,y] of anchors.entries())if(y?.getBoundingClientRect().top<innerHeight*.32)index=i
+ for(let [i,y] of anchors.entries())if(y?.getBoundingClientRect().top<Math.min(150,innerHeight*.32))index=i
+ if(progress>=.999)index=location.hash==='#studio'&&$('#studio').getBoundingClientRect().top>=0?anchors.length-2:anchors.length-1
  $$('nav a').forEach((el,i)=>el.classList.toggle('on',i===index))
  if(save&&!erased&&progress>.035&&!paused()){clearTimeout(to);to=setTimeout(()=>{if(!erased&&!paused())put(key,progress)},220)}}
  addEventListener('morning:delete',e=>{let target=e.detail.date;for(let a of archive)if([a.date,'all'].includes(target))put('progress.'+a.date,null)
  if([firstDate,'all'].includes(target))put('initialProgress.'+firstDate,null)
  if([d,'all'].includes(target)){erased=true;rb.hidden=true}})
  addEventListener('morning:privacy',e=>{if(e.detail.paused)rb.hidden=true})
- addEventListener('scroll',()=>watch(true),{passive:true});watch(false)
+ addEventListener('scroll',()=>watch(true),{passive:true});addEventListener('hashchange',()=>watch(false));watch(false)
  if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView())
  async function check(){if(document.hidden)return;try{let latest=(await list())[0];if(latest&&(latest.date>d||latest.date===d&&latest.rev!==archive.find(x=>x.date===d)?.rev)){await load(latest);let a=$('#notice');a.hidden=false;a.innerHTML='<a href="'+route(latest.date)+'">'+(latest.date>d?'已有更新一期':'本期有更新')+'　'+safe(latest.title)+' →</a>'}}catch{}}
  addEventListener('online',check);addEventListener('visibilitychange',check);setInterval(check,90000)
@@ -183,6 +175,15 @@ async function start(){
   issue=initial
  }
  render()
- }catch(e){paper.innerHTML='<main class="waiting"><a href="/#home">‹ 返回书房</a><h1>世界晨报</h1><p>'+(e.message==='not yet'?'这期尚未上线或已撤回。':'这次没能读到完整晨报。请检查网络，稍后再试。')+'</p><button onclick="location.reload()">重新读取</button>　<a href="/morning/">查看最近一期</a></main>';console.warn('Morning:',e.message)}
+ }catch(e){paper.innerHTML='<main class="waiting"><a href="/#home">‹ 返回书房</a><h1>世界晨报</h1><p>'+(e.message==='not yet'?'这期尚未上线或已撤回。':'这次没能读到完整晨报。请检查网络，稍后再试。')+'</p><button onclick="location.reload()">重新读取</button>　<a href="/morning/">查看最近一期</a>　<a href="/morning/mine/">我的晨报</a></main>';console.warn('Morning:',e.message)}
 }
-start()
+// Direct links and shared public issues always open as sent.
+function defaultRoute(){
+ if(isDated||location.hash||location.search||get('edition')==='public')return start()
+ // Presence is only a hint to check sign-in. It never authorizes any content.
+ let possible=false
+ try{possible='sb-mdwbtgjyrdqfwupvadir-auth-token' in localStorage}catch{}
+ if(!possible)return start()
+ location.replace(base+'mine/?auto=1')
+}
+defaultRoute()

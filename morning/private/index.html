@@ -8,36 +8,37 @@
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; worker-src 'none'">
 <meta name="color-scheme" content="light dark">
-<title>我的原报 · 何华清的世界晨报</title>
+<title>我的晨报 · 何华清的世界晨报</title>
 <link rel="icon" href="/site-icon.svg">
-<link rel="stylesheet" href="desk.css?v=1">
-<script src="desk.js?v=2" defer></script>
+<link rel="stylesheet" href="desk.css?v=3">
+<script src="desk.js?v=3" defer></script>
 </head>
 <body>
-<header><a href="/morning/">‹　公开晨报</a><span>一日，一世界。</span><button id="forget" hidden>断开连接</button><span id="badge">仅在本机</span></header>
+<header><nav aria-label="晨报版本"><a href="/morning/?edition=public">公开晨报</a><a href="/morning/mine/" aria-current="page"><svg width="15" height="17" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M4 8V5a4 4 0 0 1 8 0v3M8 11v3"/></svg>我的晨报</a></nav><button id="forget" hidden>断开连接</button><span id="badge">仅在本机</span></header>
 <main>
 <p id="status" role="status" aria-live="polite"></p>
 <section id="start">
 <div class="folio"><span>私人阅读</span><i lang="en">THE WORLD DAILY</i><time id="day"></time></div>
 <svg class="sun" aria-hidden="true" viewBox="0 0 110 74" fill="none"><circle cx="55" cy="28" r="25" fill="currentColor"/><path fill="var(--paper)" d="M0 33 Q30 27 55 40 Q80 27 110 33 V74 H0Z"/><g stroke="var(--ink)" stroke-width="1.55"><path d="M2 36 Q30 30 55 44 Q80 30 108 36 M4 40 Q30 34 55 48 Q80 34 106 40 M6 44 Q30 38 55 52 Q80 38 104 44 M8 48 Q30 42 55 56 Q80 42 102 48 M10 52 Q30 46 55 60 Q80 46 100 52 M12 56 Q30 50 55 64 Q80 50 98 56 M14 60 Q30 54 55 68 Q80 54 96 60"/></g></svg>
-<h1>我的原报</h1>
-<p class="intro" id="intro">在这里翻开电脑里的四版晨报。<br>报纸留在你的设备上，网址里没有原稿。</p>
+<h1>我的晨报</h1>
+<p class="intro" id="intro">从本机选择一份晨报，文件不会上传。<br>选 HTML 适屏阅读，选 PDF 看原版。</p>
 <div class="actions">
-<button class="solid" id="resume" hidden>读我的原报</button>
+<button class="solid" id="resume" hidden>读我的晨报</button>
 <button id="connect" hidden>连接晨报文件夹</button>
-<button id="pick">打开本机 PDF</button>
-<input type="file" id="file" accept=".pdf,application/pdf" hidden>
+<button id="pick">选择本机晨报</button>
+<input type="file" id="file" accept=".html,text/html,.pdf,application/pdf" hidden>
 </div>
-<p class="line" id="help">也可将一份晨报 PDF 拖到这里。</p>
+<p class="line" id="help">也可以拖入一份 HTML 或 PDF。</p>
 <div id="permission" hidden>
 <label><input id="remember" type="checkbox"> 在这台私人电脑上记住文件夹</label>
 <p>仅保存读取许可，不保存报纸副本。共用浏览器请勿勾选，其他使用同一浏览器资料的人也可能打开原报。</p>
 </div>
 <details>
 <summary>第一次使用</summary>
+<p>在 iPhone 上轻点「选择本机晨报」，从「文件」选取已保存的晨报。选与原版 PDF 同名的 HTML，可以调字号、切换夜读。每次只打开你选择的那份文件。</p>
 <p>在电脑 Chrome 或 Edge 上点「连接晨报文件夹」，只选择已备好的「我的私人晨报」文件夹。浏览器会询问是否允许读取。请勿选择包含其他资料的上级目录。</p>
-<p>文件夹中按日期存放晨报，例如「年-月-日.pdf」。同一文件夹里有配套的同名 HTML 时，还可切换到适屏阅读。手动点击来源链接会打开外部网站。若浏览器不支持连接文件夹，选择「打开本机 PDF」即可单次阅读。</p>
-<p>本页不会将你的文件传给网站。放在本机的原始文件仍受电脑用户权限控制。使用完可关闭原报或断开连接，原文件保留。</p>
+<p>文件夹中按日期存放晨报，例如「年-月-日.pdf」。同一文件夹里有配套的同名 HTML 时，还可切换到适屏阅读。手动点击来源链接会打开外部网站。若浏览器不支持连接文件夹，选择「选择本机晨报」即可单次阅读。</p>
+<p>本页不会将你的文件传给网站。请只打开来源可信的文件。使用完可关闭原报或断开连接，原文件保留。</p>
 </details>
 <noscript>请先启用浏览器脚本，或从本机直接打开 PDF。</noscript>
 </section>
@@ -46,6 +47,12 @@
 <select id="issues" aria-label="选择期次"></select>
 <div class="pair"><button id="pdf" aria-pressed="true">原版 PDF</button><button id="fit" aria-pressed="false" hidden>适屏阅读</button></div>
 <a id="open" rel="noopener noreferrer" target="_blank">单独打开 ↗</a>
+<details id="prefs" hidden>
+<summary aria-label="字号和夜读">字号</summary>
+<div class="settings">
+<div role="group" aria-label="正文字号"><button data-size="17" aria-pressed="true">标准</button><button data-size="19" aria-pressed="false">大字</button><button data-size="21" aria-pressed="false">特大</button></div>
+<button id="night" aria-pressed="false">夜读</button>
+</div></details>
 <button id="close">合上</button>
 </div>
 <div id="frame"></div>

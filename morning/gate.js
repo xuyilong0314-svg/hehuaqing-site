@@ -2,12 +2,17 @@ import {base,list,load,bj,hr,today,get,put,route} from './state.js'
 const entry=location.pathname==='/'&&!location.search&&!location.hash && performance.getEntriesByType('navigation')[0]?.type!=='back_forward'&&(!document.referrer||!document.referrer.startsWith(location.origin+'/'))
 let ready=null,first=entry,active=false,last='',original=location.href
 for(let name of ['pointerdown','keydown','hashchange','pagehide'])addEventListener(name,()=>{first=false},{once:true})
-const css=document.createElement('link');css.href=base+'gate.css';css.rel='stylesheet';document.head.append(css)
+const css=document.createElement('link');css.href=base+'gate.css?v=20261213c';css.rel='stylesheet';document.head.append(css)
+function destination(e){
+ if(!e)return base
+ try{if(get('edition')!=='public'&&'sb-mdwbtgjyrdqfwupvadir-auth-token' in localStorage)return base}catch{}
+ return route(e.date)
+}
 function fill(a){
  const e=ready
  if(a.dataset.today===last)return
  a.dataset.today=last
- a.href=e?route(e.date):base
+ a.href=destination(e)
  let stamp=document.createElement('span'),h=document.createElement('b'),more=document.createElement('i')
  stamp.textContent=e?e.date.slice(5).replace('-','.')+'　世界晨报':'世界晨报'
  h.textContent=e?e.title:'一日，一世界。'
@@ -32,7 +37,7 @@ async function update(){
  if(!e)return
  if(ready?.date!==e.date||ready?.rev!==e.rev){await load(e);ready=e}
  last=ready.date+'-'+ready.rev+'-'+today()+'-'+hr();mount()
- if(first&&location.href===original&&hr()>=7&&hr()<12&&get('early')==='1'&&get('entered')!==today()&&e.date===today()&&put('entered',today()))location.replace(route(e.date))
+ if(first&&location.href===original&&hr()>=7&&hr()<12&&get('early')==='1'&&get('entered')!==today()&&e.date===today()&&put('entered',today()))location.replace(destination(e))
  }catch{}finally{first=false;active=false}
 }
 last='initial'

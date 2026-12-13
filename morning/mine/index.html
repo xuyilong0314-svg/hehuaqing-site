@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://mdwbtgjyrdqfwupvadir.supabase.co https://account-api.hehuaqing.com; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="color-scheme" content="light dark">
+<title>我的晨报 · 何华清的世界晨报</title>
+<link rel="icon" href="/site-icon.svg">
+<link rel="stylesheet" href="/morning/private/desk.css?v=3">
+<link rel="stylesheet" href="room.css?v=3">
+<script type="module" src="room.js?v=3"></script>
+</head>
+<body>
+<header><nav aria-label="晨报版本"><a href="/morning/?edition=public">公开晨报</a><span aria-current="page"><svg width="15" height="17" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M4 8V5a4 4 0 0 1 8 0v3M8 11v3"/></svg>我的晨报</span></nav><button id="close" hidden>合上</button></header>
+<main>
+<section id="start">
+<div class="folio"><span>私人阅读</span><i lang="en">THE WORLD DAILY</i><span>一日，一世界</span></div>
+<svg class="sun" aria-hidden="true" viewBox="0 0 110 74" fill="none"><circle cx="55" cy="28" r="25" fill="currentColor"/><path fill="var(--paper)" d="M0 33 Q30 27 55 40 Q80 27 110 33 V74 H0Z"/><g stroke="var(--ink)" stroke-width="1.55"><path d="M2 36 Q30 30 55 44 Q80 30 108 36 M4 40 Q30 34 55 48 Q80 34 106 40 M6 44 Q30 38 55 52 Q80 38 104 44 M8 48 Q30 42 55 56 Q80 42 102 48 M10 52 Q30 46 55 60 Q80 46 100 52 M12 56 Q30 50 55 64 Q80 50 98 56 M14 60 Q30 54 55 68 Q80 54 96 60"/></g></svg>
+<h1>我的晨报</h1>
+<p id="status" role="status" aria-live="polite">正在核对登录状态…</p>
+<div class="actions">
+<a class="solid" href="/zhongyi/aform/?return=%2Fmorning%2Fmine%2F#/auth" id="login" hidden>登录网站账号</a>
+<button id="resume" class="solid" hidden>继续阅读</button>
+<button id="refresh" hidden>重新核验</button>
+</div>
+<p id="hint" hidden>登录成功后将返回这里。仅限本人账号阅读。</p>
+<p class="local"><a href="/morning/private/">打开本机文件 →</a></p>
+<p class="line">选取已保存的 HTML 或 PDF，文件留在本机。</p>
+<noscript>请启用 JavaScript 后再登录。</noscript>
+</section>
+<section id="read" hidden aria-label="私人阅读">
+<div class="tools">
+<select id="issues" aria-label="选择期次"></select>
+<button id="pdfBtn">下载 PDF</button>
+<details id="prefs"><summary>设置</summary>
+<div class="settings">
+<div role="group" aria-label="正文字号"><button data-size="17" aria-pressed="true">标准</button><button data-size="19" aria-pressed="false">大字</button><button data-size="21" aria-pressed="false">特大</button></div>
+<button id="night" aria-pressed="false">夜读</button>
+<label for="prefer"><input type="checkbox" id="prefer"> 默认打开我的晨报</label>
+<p>仅影响此浏览器。公开分享链接仍打开公开版。</p>
+<a href="/morning/private/">打开本机文件 →</a>
+</div>
+</details></div>
+<p role="status" aria-live="polite" id="feedback"></p>
+<div id="frame"></div>
+</section>
+</main>
+</body>
+</html>

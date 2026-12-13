@@ -5,3 +5,7 @@
 @media(min-width:901px) and (max-width:1230px){.site-header #site-navigation:has(.morning-nav){gap:clamp(10px,1.25vw,16px)}}
 @media(min-width:761px) and (max-width:960px){.entry-copy .morning-strip{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;padding-top:8px}.entry-copy .morning-strip b{grid-row:2;grid-column:1/-1}}
 @media(max-width:760px){.entry-copy .morning-strip,.home-hero .morning-strip{display:grid;grid-template-columns:1fr auto;gap:4px 5px;margin-top:32px;padding:10px 0;width:100%;border-bottom:1px solid #9483605a}.entry-copy .morning-strip{margin-top:clamp(22px,8vh,75px);background:linear-gradient(to right,#f7f5eed9,#f7f5eec2 69%,#f7f5ee75);padding:12px 9px}.morning-strip b{grid-column:1/-1;grid-row:2;font-size:18px}.morning-strip i{grid-column:2;grid-row:1;font-size:12px}.morning-strip span{font-size:12px}.home-hero .morning-strip{margin-top:25px}}
+
+@media screen and (max-width:1024px),screen and (hover:none) and (pointer:coarse){
+ .morning-strip b{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-synthesis:none;font-weight:500}
+}

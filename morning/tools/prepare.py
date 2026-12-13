@@ -78,7 +78,7 @@ def shell(j=None):
 <title>{title}</title><meta name="description" content="{desc}"><meta name="generator" content="AI 辅助采编 · 世界晨报"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f8f6ef"><link rel="canonical" href="{url}">
 <meta property="og:type" content="article"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://www.hehuaqing.com/assets/paper-orbit.jpg"><link rel="icon" href="/site-icon.svg">
-<link rel="stylesheet" href="/morning/paper.css?v=20261213b"><link rel="stylesheet" href="/morning/mine.css"><script defer type="module" src="/morning/reader.js?v=20261213b"></script>
+<link rel="stylesheet" href="/morning/paper.css?v=20261213c"><link rel="stylesheet" href="/morning/mine.css?v=20261213c"><script defer type="module" src="/morning/reader.js?v=20261213c"></script>
 </head><body><div id="paper"><main class="waiting"><a href="/#home">何华清书房</a><h1>世界晨报</h1>{fallback}<p>AI 辅助采编</p><noscript>请启用 JavaScript 阅读交互版。</noscript></main></div></body></html>
 """
 def emit(path,s):

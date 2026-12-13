@@ -10,6 +10,7 @@ export function safeHealthRoute(value=''){
  return path+(clean.size?'?'+clean:'');
 }
 export function safeReturn(value=''){
+ if(value==='/morning/mine/')return value;
  if(typeof value!=='string'||value.length>900||!value.startsWith('/')||value.startsWith('//')||/[\\\s<>]/.test(value))return '';
  let url;try{url=new URL(value,'https://return.invalid');}catch{return '';}
  if(url.origin!=='https://return.invalid'||url.search||url.username||url.password)return '';

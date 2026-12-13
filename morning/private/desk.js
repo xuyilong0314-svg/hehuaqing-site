@@ -10,12 +10,29 @@ const panel=$('frame'),host=document.createElement('div')
 host.className='sheets'
 host.hidden=true
 const shadow=host.attachShadow({mode:'closed'})
-const css=document.createElement('link');css.rel='stylesheet';css.href='leaf.css?v=2'
+const css=document.createElement('link');css.rel='stylesheet';css.href='leaf.css?v=3'
 const body=document.createElement('div');body.className='leaf'
 shadow.append(css,body);panel.append(host)
+const prefs=$('prefs'),night=$('night'),dark=matchMedia('(prefers-color-scheme:dark)')
+let manualTheme=false
+function theme(on){
+ host.dataset.theme=document.documentElement.dataset.theme=on?'night':'day'
+ night.setAttribute('aria-pressed',String(on))
+ night.textContent=on?'夜读已开 · 切换日间':'开启夜读'
+}
+theme(dark.matches)
+dark.addEventListener('change',()=>{if(!manualTheme)theme(dark.matches)})
+night.onclick=()=>{manualTheme=true;theme(host.dataset.theme!=='night')}
+const sizes=prefs.querySelectorAll('button[data-size]')
+for(const item of sizes)item.onclick=()=>{
+ host.dataset.size=item.dataset.size
+ for(const btn of sizes)btn.setAttribute('aria-pressed',String(btn===item))
+}
+document.addEventListener('click',e=>{if(prefs.open&&!prefs.contains(e.target))prefs.open=false})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&prefs.open){prefs.open=false;prefs.querySelector('summary').focus()}})
 let expiryTimer
 function emptyReader(){
- clearTimeout(expiryTimer)
+ prefs.open=false;clearTimeout(expiryTimer)
  panel.querySelector('iframe')?.remove()
  host.onscroll=null
  body.replaceChildren()
@@ -34,7 +51,7 @@ function toggle(){
  let active=false;try{active=localStorage.getItem(mark)==='1'}catch{}
  $('forget').hidden=!(root||saved||active)
  $('badge').hidden=!$('forget').hidden
- $('help').textContent=saved?'点击「读我的原报」才会读取文件。':capable?'请选择「我的私人晨报」专用文件夹，也可拖入单份 PDF。':'选择设备里的原报 PDF，文件只在这里打开。'
+ $('help').textContent=saved?'点击「读我的晨报」才会读取文件。':capable?'请选择「我的私人晨报」专用文件夹，也可拖入 HTML 或 PDF。':'在「文件」中选择晨报。适屏版可调字号和夜读。'
  $('connect').textContent=saved?'更换文件夹':'连接晨报文件夹'
 }
 async function permission(action,handle){
@@ -60,7 +77,10 @@ function reset(){
  $('file').value='';say();toggle()
 }
 function draw(mode){
- const useFit=!!markup&&mode==='fit'
+ const useFit=!!markup&&(!objectURL||mode==='fit')
+ $('open').hidden=!objectURL||useFit
+ $('pdf').hidden=!objectURL
+ prefs.hidden=!useFit
  $('fit').hidden=!markup
  $('fit').setAttribute('aria-pressed',String(useFit))
  $('pdf').setAttribute('aria-pressed',String(!useFit))
@@ -178,6 +198,7 @@ function clean(text){
  const modern=!!pages[0]?.querySelector('.rank')
  if(pages.length<4||pages.length>6||(!modern&&pages.length!==4))return null
  const extras=pages.slice(4)
+ if(!pages[0].querySelector('h1')?.textContent.includes('世界晨报')||!pages[0].querySelector(modern?'.rank article':'.news'))return null
  if(extras.some(page=>!page.classList.contains('desk')||!['review','month'].includes(page.id)))return null
  if(extras.length===2&&(extras[0].id!=='review'||extras[1].id!=='month'))return null
  const tags=new Set('section header footer div p article aside h1 h2 h3 h4 b strong small span i em br table thead tbody tr th td blockquote a details summary'.split(' '))
@@ -216,8 +237,12 @@ function clean(text){
 }
 async function openFile(pdf,dir=null){
  const op=++operation
- if(!pdf||pdf.size>48*1024*1024||!pdf.name.toLowerCase().endsWith('.pdf')||await pdf.slice(0,5).text()!=='%PDF-')throw Error('pdf')
+ const html=!dir&&pdf&&/\.html$/i.test(pdf.name)
  let normal=null
+ if(html){
+  if(pdf.size<320000)normal=clean(await pdf.text())
+  if(!normal)throw Error('html')
+ }else if(!pdf||pdf.size>48*1024*1024||!pdf.name.toLowerCase().endsWith('.pdf')||await pdf.slice(0,5).text()!=='%PDF-')throw Error('pdf')
  if(dir){
   try{
    const alt=await (await dir.getFileHandle(pdf.name.slice(0,-4)+'.html')).getFile()
@@ -225,11 +250,12 @@ async function openFile(pdf,dir=null){
   }catch{}
  }
  if(op!==operation)return
- const url=URL.createObjectURL(pdf.slice(0,pdf.size,'application/pdf'))
+ const url=html?'':URL.createObjectURL(pdf.slice(0,pdf.size,'application/pdf'))
  if(objectURL)URL.revokeObjectURL(objectURL)
  objectURL=url;markup=normal;current=pdf.name
- $('open').href=url
- if(!dir)$('issues').replaceChildren(new Option(pdfName.test(pdf.name)?pdf.name.slice(0,10):'本机单期',pdf.name))
+ if(url)$('open').href=url
+ else $('open').removeAttribute('href')
+ if(!dir)$('issues').replaceChildren(new Option(/^20\d\d-\d\d-\d\d\.(pdf|html)$/i.test(pdf.name)?pdf.name.slice(0,10):'本机单期',pdf.name))
  $('issues').value=pdf.name;$('issues').disabled=!dir
  $('start').hidden=true;$('read').hidden=false;document.body.classList.add('reading');say()
  draw(mobile||navigator.pdfViewerEnabled===false?'fit':'pdf')
@@ -256,7 +282,7 @@ async function use(dir,keep){
 }
 function fail(e){
  if(e.name==='AbortError')return
- say(({folder:'只选择名为「我的私人晨报」的专用文件夹，请勿选择上级目录。',empty:'这个文件夹没有按日期命名的晨报 PDF。',pdf:'请选择有效的晨报 PDF，最大 48 MB。'})[e.message]||'未能读取本机文件。请重新选择，或直接打开本机 PDF。')
+ say(({folder:'只选择名为「我的私人晨报」的专用文件夹，请勿选择上级目录。',empty:'这个文件夹没有按日期命名的晨报 PDF。',html:'无法识别这份晨报。请选择配套的 HTML 文件，或打开原版 PDF。',pdf:'请选择晨报 HTML 或有效的 PDF，PDF 最大 48 MB。'})[e.message]||'未能读取本机文件。请重新选择，或选择另一份晨报。')
 }
 $('day').textContent=new Date(Date.now()+28800000).toISOString().slice(0,10).replaceAll('-','.')
 $('connect').onclick=async()=>{
@@ -271,11 +297,11 @@ $('issues').onchange=async()=>{
 $('pick').onclick=()=>$('file').click()
 async function single(file){
  if(!file)return
- try{await openFile(file);stamp(true);toggle()}catch(e){fail(e)}
+ try{await openFile(file);toggle()}catch(e){fail(e)}finally{$('file').value=''}
 }
 $('file').onchange=()=>single($('file').files[0])
-$('fit').onclick=()=>draw('fit')
-$('pdf').onclick=()=>draw('pdf')
+$('fit').onclick=()=>{if(host.hidden&&markup)draw('fit')}
+$('pdf').onclick=()=>{if(!host.hidden&&objectURL)draw('pdf')}
 $('close').onclick=()=>{root=null;reset();$('resume').hidden?$('pick').focus():$('resume').focus()}
 $('forget').onclick=async()=>{
  root=null;saved=null;reset();$('remember').checked=false;stamp(false);toggle()
