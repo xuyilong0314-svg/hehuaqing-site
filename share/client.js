@@ -23,9 +23,18 @@ function update() {
     const url = 'https://www.hehuaqing.com'+(physical && id!=='geming-de-zuzhi-luoji' ? location.pathname : '/books/'+id+'/'+section);
     data={...data, width:'1024',height:'1536',type:'book',image:'https://www.hehuaqing.com'+book[0],url,title:'《'+book[1]+'》 · 何华清'};
   }
+  const riverChapters = {"prologue":"引子","chapter-01":"第一节","chapter-02":"第二节","chapter-03":"第三节","chapter-04":"第四节","chapter-05":"第五节","chapter-06":"第六节","chapter-07":"第七节","chapter-08":"第八节","chapter-09":"第九节","chapter-10":"第十节"};
+  const riverPath = !route && location.pathname.match(/^\/books\/lun-hui-zhi-yan-1\/(?:([\w-]+)\.html)?$/);
+  const isRiver = (id==='lun-hui-zhi-yan-1' || (riverPath && !/^#(?:books|read|music|articles?|home|entrance|search|about|courses|vision|contact|zhongyi)(?:[/?]|$)/.test(location.hash))) && document.querySelector('script[src^="/assets/index-"]');
+  if(isRiver && !/^\/(?:account|team|zhongyi\/aform|analytics)\//.test(location.pathname)){
+    const key=route ? (route[1]==='read' ? route[3] : '') : riverPath?.[1];
+    const chapter=Object.prototype.hasOwnProperty.call(riverChapters,key) ? riverChapters[key] : '';
+    const root='https://www.hehuaqing.com/books/lun-hui-zhi-yan-1/';
+    data={title:(chapter?chapter+'｜':'')+'轮回之眼I · 远古篇｜何华清',description:"那个穿白裙子的女人想往前梦一点。每回她到的时候，他都已经死了。她想看一回他快活的样子。",url:root+(chapter?key+'.html':''),image:root+'assets/share.jpg',type:'book',width:'1200',height:'630'};
+  }
   for (const [key,value] of Object.entries({title:data.title,description:data.description,url:data.url,image:data.image,type:data.type||'website',site_name:'何华清',locale:'zh_CN','image:width':data.width||'600','image:height':data.height||'600','image:type':'image/jpeg','image:alt':data.title,'image:secure_url':data.image})) meta('property', 'og:'+key, value);
   meta('name', 'description', data.description);
-  meta('name', 'twitter:card', 'summary');
+  meta('name', 'twitter:card', isRiver ? 'summary_large_image' : 'summary');
   for (const [key,value] of Object.entries({title:data.title,description:data.description,image:data.image})) meta('name','twitter:'+key,value);
   link('image_src', data.image);
   link('apple-touch-icon', data.image);
