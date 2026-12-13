@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/morning.yml']
+    paths: ['.github/workflows/morning.yml', 'morning/archive.json', 'morning/reader.js']
   schedule:
     # Beijing 06:48, 07:13. The reader switches at 07:00 Asia/Shanghai.
     - cron: '48 22 * * *'
@@ -39,7 +39,7 @@ jobs:
             exit 0
           fi
           python3 - <<'PY'
-          import hashlib, json, os
+          import datetime as dt, hashlib, json, os
           from pathlib import Path
           day=os.environ['DAY']
           root=Path('morning')
@@ -48,6 +48,17 @@ jobs:
           entries=[e for e in json.loads((root/'archive.json').read_bytes()) if e['date']==day]
           if len(entries)!=1 or info['date']!=day or info['title']!=entries[0]['title'] or entries[0]['rev']!=hashlib.sha256(data).hexdigest()[:16] or not info['briefs'] or not info['feature']['sections']:
               raise ValueError('No complete edition for today. Keep previous issue visible.')
+          cutoff=dt.date.fromisoformat(day)
+          briefs=info['briefs']
+          if (info.get('layout')!='digest-v2' or len(briefs)!=5 or len({item['title'] for item in briefs})!=5
+              or info['title']!=briefs[0]['title'] or info['lead']!=briefs[0]['text']
+              or not all(item['refs'] and item['text'].strip() for item in briefs)
+              or len(info['signals'])!=3 or entries[0]['question']!=info['quiz']['question']
+              or not info['quiz']['refs'] or info['quiz']['due']<=day
+              or entries[0]['no']!=info['no'] or entries[0]['time']!=info['time']
+              or (cutoff.weekday()==6 and not info['week'])
+              or ((cutoff+dt.timedelta(days=1)).day==1 and not info['month'])):
+              raise ValueError('Missing current front page, evidence, or review')
           PY
           echo "day=$DAY" >> "$GITHUB_OUTPUT"
       - name: Verify delivery and request one rebuild if necessary
@@ -59,7 +70,7 @@ jobs:
           set -euo pipefail
           check_page() {
             local page path
-            for page in 'archive.json' "$DAY/issue.json" "$DAY/" '' 'reader.js' 'gate.js'; do
+            for page in 'archive.json' "$DAY/issue.json" "$DAY/" '' 'reader.js' 'paper.css' 'gate.js' 'private/' 'private/desk.js' 'private/leaf.css'; do
               path=$page
               if [[ -z "$path" || "$path" == */ ]]; then path="${page}index.html"; fi
               curl -q -fsS --max-time 12 -o "$RUNNER_TEMP/page" "https://www.hehuaqing.com/morning/$page?verify=$GITHUB_RUN_ID-$1" || return 1
