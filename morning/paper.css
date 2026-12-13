@@ -32,3 +32,57 @@ nav{border-bottom:1px solid var(--line);padding:0 clamp(30px,10vw,165px);positio
 
 .desk-link{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--rust);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}.top .desk-link{margin:0 auto 0 32px}
 @media(max-width:600px){.top:has(.desk-link){flex-wrap:wrap}.top .desk-link{font-size:14px;margin:0 0 0 auto}.top:has(.desk-link)>div{width:100%;justify-content:space-between;border-top:1px solid var(--line)}.by:has(.desk-link)>div{gap:0 14px}}
+
+/* Front page. Keep older editions on their original grid. */
+.founding{font-size:.86em;margin:-6px 0 18px}.founding a{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--line)}
+.daily .introline,.daily .tagline,.daily .digest h3 button{display:flex;align-items:center}
+.daily .introline{font-size:14px;color:var(--rust);font-weight:650;justify-content:space-between;padding:4px 0}
+.daily .introline button{font-size:14px;font-weight:500;color:var(--green)}
+.newsgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(30px,5vw,78px);position:relative;border-top:2px solid var(--green);border-bottom:1px solid var(--line)}
+.newsgrid article{padding:17px 0 18px;border-top:1px solid var(--line);min-width:0}
+.newsgrid .leaditem{grid-area:1/1/5/2;position:relative;padding:26px 0 32px}
+.newsgrid:after{content:"";position:absolute;left:50%;width:1px;inset-block:24px;background:var(--line)}
+.newsgrid .leaditem,.newsgrid article:nth-child(2){border-top:0}
+.newsgrid .tagline{color:var(--rust);font:600 14px/1.4 "PingFang SC",sans-serif;letter-spacing:.1em;gap:14px}
+.newsgrid .tagline i{font:italic 1.5em/1 Georgia,serif;letter-spacing:0}
+.newsgrid h1{font-size:clamp(32px,3.05vw,48px);letter-spacing:.025em;color:var(--green);line-height:1.42;margin:18px 0;word-break:normal}
+.newsgrid .leaditem p{font:600 1.15em/1.88 var(--serif);text-wrap:pretty}
+.newsgrid .sources{margin-top:15px}.newsgrid .sources a{color:var(--green)}
+.newsgrid h3{font-size:1.22em;line-height:1.45;margin:0}
+.digest h3 button{width:100%;text-align:left;font:inherit;line-height:1.45;gap:.75em;justify-content:space-between;padding-top:7px;text-wrap:pretty}
+.digest h3 button:after{content:"＋";font:400 17px/1 sans-serif;color:var(--rust);flex:none}
+.digest .show h3 button:after{content:"−"}
+.newsgrid .detail{display:none;margin-top:.55em;font-size:.96em}
+.newsgrid .show .detail{display:block}
+.daily .by{border-bottom:1px solid var(--line)}
+.daily #read{border:0}
+@media(max-width:840px){
+ .newsgrid{display:block}.newsgrid:after{display:none}.newsgrid .leaditem{padding:18px 0}
+ .newsgrid h1{font-size:clamp(25px,5vw,37px);margin:7px 0 10px;line-height:1.42}
+ .newsgrid .leaditem p{font-size:1.02em;line-height:1.7;font-weight:500}
+ .newsgrid article:nth-child(2){border-top:1px solid var(--line)}
+ .newsgrid article:not(.leaditem){display:grid;grid-template-columns:51px auto;padding:6px 0;column-gap:6px}
+ .newsgrid .detail{grid-column:2;margin:0 0 10px}
+ .newsgrid h3{font-size:1.06em}
+ .newsgrid .tagline{font-size:12px;letter-spacing:.045em;gap:8px}
+ .newsgrid article:not(.leaditem) .tagline{align-self:start;justify-content:space-between;padding-top:12px;gap:0}
+ .newsgrid .tagline i{font-size:16px}
+ .digest h3 button{padding:6px 0;gap:6px}
+ .daily .introline{font-size:13px;padding:0}.daily .introline button{font-size:13px}
+ .newsgrid .sources{margin-top:8px;font-size:13px}
+ .daily .by{padding-block:5px 10px}
+}
+@media(max-width:530px){
+ .daily .top{min-height:44px}.daily header{padding:10px 0 8px}.daily .flag{gap:9px}
+ .daily .word{font-size:clamp(30px,9vw,46px)}.daily nav a{min-height:42px}
+ .newsgrid .leaditem{padding:10px 0}
+ .newsgrid .leaditem p{font-size:max(16px,.95em)}
+ .newsgrid h1{font-size:clamp(23px,6.1vw,29px);letter-spacing:0}
+ .newsgrid h3{font-size:1.01em}.digest h3 button{line-height:1.4}
+ .newsgrid article:not(.leaditem){padding:3px 0;grid-template-columns:48px auto;column-gap:9px}
+ .newsgrid .detail{grid-column:1/-1;font-size:.93em;padding-top:4px}
+}
+@media print{
+ .newsgrid{display:block}.newsgrid:after,#allNews,.digest h3 button:after{display:none}
+ .newsgrid .detail{display:block!important}.newsgrid article{break-inside:avoid}
+}

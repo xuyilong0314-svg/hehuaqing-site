@@ -20,3 +20,60 @@ table{border-collapse:collapse;width:100%;font:16px/1.4 "PingFang SC",sans-serif
 @media screen and (max-width:370px){.info{font-size:11px}.bar>span{width:47px}.bar b{width:58px}.bar em,.bar i{font-size:11px}table{letter-spacing:-.4px}}
 
 :host{display:block;height:100%;overflow:auto;background:var(--bg);overscroll-behavior:contain} .webonly,.printonly{display:none!important}  .leaf{min-height:100%;overflow-wrap:anywhere;display:flow-root}.sources a{white-space:normal}.sources a:hover{text-decoration-color:currentColor} .page{scroll-margin-top:0} .leaf section.page+section{margin-top:20px}
+
+/* Responsive reader for the four printed pages and supplemental notebook. */
+:host([hidden]),.leaf [hidden]{display:none!important}
+.leaf nav{padding:0 10px;gap:clamp(5px,4vw,46px)}
+.leaf nav button{padding:0 6px;color:var(--paper);border:0;border-bottom:3px solid transparent;background:transparent;font-size:15px;min-height:46px}
+.leaf nav button[aria-current]{border-color:currentColor}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+button,summary,a{touch-action:manipulation}
+.edition .page{scroll-margin-top:48px}
+.edition header span{font:12px Georgia;letter-spacing:.1em}
+.edition footer{gap:15px}
+.edition footer>span:last-child{text-align:right}
+.dateline,.quickbar,.edge,.hed,.edition h3{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dateline,.quickbar,.edge{font-size:14px;color:var(--sub)}
+.dateline{padding:6px 0;border-block:1px solid var(--line)}
+.summary,.ballot,.brief.feature,.note{background:var(--soft);padding:14px 20px;margin:20px 0}
+.summary>div+div{margin-top:8px}
+.summary b,.ballot>b,.hed small,.cal b{color:var(--red);margin-right:10px}
+.hed{display:block;margin:25px 0 18px}
+.hed small,.edition h3 small{font-size:14px}
+.edition h4{margin:0;font:800 21px/1.5 var(--serif);color:var(--headline)}
+.edition h4 em{font:600 14px/1.6 "PingFang SC",sans-serif;color:var(--red);margin-right:10px}
+.quickbar button,.rank h4 button{border:none;background:none;padding:6px 0}
+.rank h4 button{display:flex;width:100%;min-height:44px;font:inherit;text-align:left;justify-content:space-between;gap:10px;align-items:center}
+.rank h4 button:after{content:'＋';font:18px sans-serif;color:var(--red)}
+.rank h4 button[aria-expanded=true]:after{content:'−'}
+.rank article{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.rankno{padding-top:7px;color:var(--red);font:italic 24px/1.3 Georgia}
+.by{font-size:14px;color:var(--sub)}
+.by i{font-style:normal}
+.edge,.edition h3{padding-top:12px;border-top:2px solid var(--headline)}
+.cols>article{border-top:1px solid var(--line);padding:18px 0 9px}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.quotes>div{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
+.quotes span{color:var(--sub);min-width:63px;text-align:right}
+.note,.cal{font-size:15px;color:var(--sub)}
+.cal>div{margin-bottom:10px}
+.ballot h4{margin-top:6px}
+.ballot .options{flex-wrap:wrap;margin-top:12px;gap:8px}
+.ballot button{min-height:44px;padding:8px 15px}
+.ballot button:disabled{cursor:default;opacity:.58;background:var(--paper);color:var(--sub)}
+.ballot>button{margin-top:10px}
+.edition details{margin:14px 0;padding:10px 0;border-block:1px solid var(--line)}
+.edition summary{cursor:pointer;line-height:1.6;padding:8px 0;color:var(--headline);font-weight:650}
+@media(max-width:720px){
+ .edition header span,.edition footer .tail{display:none}
+ .dateline,.edge{font-size:12px}
+ .edition h4{font-size:19px}
+ .rank article{grid-template-columns:25px minmax(0,1fr)}
+ .rankno{font-size:18px;padding-top:10px}
+ .edition h3,.edge{display:block}
+ .edge span{display:block}
+ .summary,.ballot,.brief.feature,.note{padding:13px}
+ .quotes{grid-template-columns:minmax(0,1fr)}
+ .ballot button{font-size:14px;padding:7px 10px}
+}
+@media(max-width:370px){.leaf nav{gap:3px}.leaf nav button{font-size:14px}.ballot button{padding-inline:8px}.dateline{font-size:11px}}
