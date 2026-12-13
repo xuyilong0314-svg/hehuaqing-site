@@ -1,5 +1,38 @@
 [
   {
+    "number": 2,
+    "slug": "002-jeff-bezos",
+    "date": "2026-12-14",
+    "title": "差一美元，还要凑单吗？",
+    "person": "杰夫·贝索斯",
+    "topic": "定价与承诺",
+    "question": "顾客只要这一本书，离免邮还差一美元。你肯把下一笔运费接过来吗？",
+    "description": "从一张差一美元的订单，回到亚马逊推出 Prime 的那一年。对读两次贝索斯访谈和大卫·森拉的读书笔记，亲手算算那笔没有消失的运费。",
+    "image": "assets/002-jeff-bezos/cover.jpg",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1018724/000119312505017451/dex991.htm",
+      "https://www.vox.com/recode/2019/5/3/18511544/amazon-prime-oral-history-jeff-bezos-one-day-shipping",
+      "https://www.sec.gov/Archives/edgar/data/1018724/000119312506034166/d10k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1018724/000119312505148972/dex991.htm",
+      "https://www.economicclub.org/sites/default/files/transcripts/Jeff_Bezos_Edited_Transcript.pdf",
+      "https://lexfridman.com/jeff-bezos-transcript/",
+      "https://achievement.org/achiever/jeffrey-p-bezos/",
+      "https://www.princeton.edu/news/2010/05/30/2010-baccalaureate-remarks",
+      "https://www.aboutamazon.com/news/company-news/amazons-original-1997-letter-to-shareholders",
+      "https://www.sec.gov/Archives/edgar/data/1018724/000119312506084815/dex991.htm",
+      "https://www.sec.gov/Archives/edgar/data/1018724/000119312515144741/d895323dex991.htm",
+      "https://www.sec.gov/Archives/edgar/data/1018724/000101872414000055/amzn-20140930x10q.htm",
+      "https://press.aboutamazon.com/2021/2/amazon-com-announces-financial-results-and-ceo-transition",
+      "https://www.founderspodcast.com/episodes/388-jeff-bezoss-shareholder-letters-all-of-them",
+      "https://podscripts.co/podcasts/founders/388-jeff-bezoss-shareholder-letters-all-of-them",
+      "https://lexfridman.com/jeff-bezos/",
+      "https://www.aboutamazon.com/news/company-news/2018-letter-to-shareholders",
+      "https://www.sec.gov/Archives/edgar/data/1018724/000103221001500087/d10k405.txt",
+      "https://www.sec.gov/Archives/edgar/data/1018724/000103221002000059/d10k405.htm"
+    ],
+    "public": true
+  },
+  {
     "number": 1,
     "slug": "001-danny-meyer",
     "date": "2026-12-13",
