@@ -13,4 +13,4 @@ export {App} from "./SiteApp-river-28d7d08e1901.js";
 import("/morning/gate.js").catch(()=>{});
 
 // Optional endpaper music. The recording only loads on a reader's tap.
-import('/assets/river-song-1698a32034e5.js').catch(()=>{});
+import('/assets/river-song-d0838b101bf1.js').catch(()=>{});
