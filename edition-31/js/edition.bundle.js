@@ -983,7 +983,7 @@ function home(version){
  if(d==='night')hero=`<div class="nocturne"><div class="wrap"><img src="${albums[0].cover}" alt="《时序》专辑封面"><div>${kicker('声音里的二十四节气')}<h1>时序</h1><p>${albums[0].tracks[0].desc}</p>${listen}${actions}</div></div></div>`
  const cont=read('recent',[])[0]
  return `${d==='boat'?boatHero31():hero}${three31()}<div class="wrap">${current31()}<section class="firstread"><div>${titleRow('创始人晨读','/founders/','读最新一期')}<div class="story"><a href="#morning" class="portrait"><img src="${thumb31('/edition-31/art/meyer.webp')}" alt="丹尼·迈耶插画"></a><div>${kicker('第 001 期　／　丹尼·迈耶')}<a href="#morning"><h2>${owner?'两串钥匙':'半份鱼的故事'}</h2></a><p>${owner?'她想把那半份鱼带回家吗？':'她没说一句话。谁替她做了决定？'}</p><div class="actions">${owner?link(mine(),'读私人版'):''}${link('#morning','进入晨读')}</div></div></div></div><div>${titleRow('世界晨报','/morning/','读最新一期')}<div class="topnews">${kicker(news.date.replaceAll('-',' . ')+'　／　'+news.sections[0].group)}<a href="${W31.href(news,0)}"><h3>${esc(news.title)}</h3></a>${link(W31.href(news,1),news.sections[1].title)}</div></div></section>${dailyPromo31()}
- <section class="block">${titleRow('案头的书','#books','浏览全部著作')}<div class="shelf">${[9,5,2,1,4].map(i=>cover(books[i])).join('')}</div></section>
+ <section class="block">${titleRow('案头的书','#books','浏览全部著作')}<div class="shelf">${[villageV5,books[9],books[5],books[2],books[1]].map(cover).join('')}</div></section>
  <section class="block two"><div>${titleRow('写给日常','#essays','文章')} ${[0,14,35].map(i=>essayCard(articles[i])).join('')}</div><div>${titleRow('留一段声音','#music','全部专辑')}${albums.map(a=>albumCard(a)).join('')}</div></section>
  <div class="crosslinks">${[['poems','读一首诗'],['courses','走进课堂'],['health','健康服务'],['about','认识何华清']].map(([k,t])=>link('#'+k,t)).join('')}</div></div>`
 }
@@ -1081,11 +1081,11 @@ function onBooksReady(){
 }
 Object.assign(window,{onBooksLeave,onBooksReady})
 addEventListener('pagehide',rememberShelf31)
-const villageV5={"id":"yuan-shang-ji-mo-de-cun-zhuang-v5","title":"原上寂寞的村庄","contents":"2012—2016 年日记选","cover":"/books/yuan-shang-ji-mo-de-cun-zhuang-v5/cover.jpg","kind":"著作","chapters":{"length":284},"restricted":false,"url":"/books/yuan-shang-ji-mo-de-cun-zhuang-v5/"}
+const villageV5={"id":"yuan-shang-ji-mo-de-cun-zhuang-v5","title":"原上寂寞的村庄","contents":"2012—2016 年日记选","cover":"/assets/covers/edition-20261213/yuan-shang-ji-mo-de-cun-zhuang-320.webp","kind":"著作","chapters":{"length":284},"restricted":false,"url":"/books/yuan-shang-ji-mo-de-cun-zhuang-v5/"}
 function cover(b){
  if(!b)return ''
  const resume=read('last.'+b.id,null)
- return `<a class="cover" href="${b===villageV5?villageV5.url:b.id==='chuan-yue-shi-kong-de-ai'?'/books/chuan-yue-shi-kong-de-ai/':b.id==='lun-hui-zhi-yan-1'?'/books/lun-hui-zhi-yan-1/':'#book/'+esc(b.id)}" aria-label="查看《${esc(b.title)}》目录${b.restricted?'，需登录授权':''}"><span><img width="1024" height="1536" loading="lazy" src="${esc(thumb31(b.cover))}"${b.cover?.startsWith('/assets/covers/edition-20261213/')?' srcset="'+esc(thumb31(b.cover))+' 1x, '+esc(b.cover)+' 2x"':''} alt="《${esc(b.title)}》封面"></span><h3>${esc(b.title)}</h3><p>${b.restricted?'需登录授权':resume?'上次读到 · '+esc(resume.title):esc(b.contents||b.chapters.length+' 节')}</p></a>`
+ return `<a class="cover" href="${b===villageV5?villageV5.url:b.id==='chuan-yue-shi-kong-de-ai'?'/books/chuan-yue-shi-kong-de-ai/':b.id==='lun-hui-zhi-yan-1'?'/books/lun-hui-zhi-yan-1/':'#book/'+esc(b.id)}" aria-label="查看《${esc(b.title)}》目录${b.restricted?'，需登录授权':''}"><span><img width="1024" height="1536" loading="lazy" src="${esc(thumb31(b.cover))}"${b===villageV5?' fetchpriority="high"':b.cover?.startsWith('/assets/covers/edition-20261213/')?' srcset="'+esc(thumb31(b.cover))+' 1x, '+esc(b.cover)+' 2x"':''} alt="《${esc(b.title)}》封面"></span><h3>${esc(b.title)}</h3><p>${b.restricted?'需登录授权':resume?'上次读到 · '+esc(resume.title):esc(b.contents||b.chapters.length+' 节')}</p></a>`
 }
 const essayCard=e=>cardRow('#essay/'+e.id,e.title,e.part||e.topic,e.desc||e.lead31||e.paragraphs?.[0]||'')
 const filterNav=(k,list,sel='')=>`<nav class="filters" aria-label="筛选作品">${['',...new Set(list)].map(s=>`<a href="#${k}/${esc(s)}" ${sel===s?'aria-current="true"':''}>${esc(s||'全部')}</a>`).join('')}</nav>`
@@ -1119,7 +1119,7 @@ function collection(k,sel=''){
  const key=k+'/'+sel+'/'+order
  shelf31.page={k,key,sel,order};shelf31.origin=null
  if(last.sel!==sel||last.order!==order)save('list31.'+k,{sel,order})
- const rows=bookshelf?order31([books[9],books[5],books[2],books[1],villageV5,books[8],books[4],books[6],books[0],books[7],books[3]].filter(Boolean).filter(b=>!sel||(sel==='诗集'?b.kind==='诗集':sel==='可直接阅读'?!b.restricted:sel==='需授权'?b.restricted:Boolean(read('last.'+b.id,null)))),order):essaySet31(k,sel,order)
+ const rows=bookshelf?order31([villageV5,books[9],books[5],books[2],books[1],books[8],books[4],books[6],books[0],books[7],books[3]].filter(Boolean).filter(b=>!sel||(sel==='诗集'?b.kind==='诗集':sel==='可直接阅读'?!b.restricted:sel==='需授权'?b.restricted:Boolean(read('last.'+b.id,null)))),order):essaySet31(k,sel,order)
  shelf31.page.ids=rows.map(x=>x.id)
  const panel=`<div class="b31-controls">${filterNav(k,groups,sel)}${orderBox31(order,bookshelf)}</div>
  <div class="b31-results"><small role="status">${esc(sel||'全部')}　·　${rows.length} ${bookshelf?'本':poem?'首':'篇'}</small>${poem?selectRandom31(rows,'',sel?'在本卷抽一首':'随机读一首'):''}</div>`
