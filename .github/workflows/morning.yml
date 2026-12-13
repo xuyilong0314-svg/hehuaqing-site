@@ -1,0 +1,79 @@
+name: Morning edition delivery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/morning.yml']
+  schedule:
+    # Beijing 06:48, 07:13. The reader switches at 07:00 Asia/Shanghai.
+    - cron: '48 22 * * *'
+    - cron: '13 23 * * *'
+concurrency:
+  group: morning-edition-delivery
+  cancel-in-progress: false
+permissions:
+  contents: read
+  pages: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            morning
+          persist-credentials: false
+      - name: Validate the dated edition in the publication branch
+        id: ready
+        run: |
+          set -euo pipefail
+          if test -e morning/PAUSED; then echo 'Publication paused'; exit 0; fi
+          export DAY=$(date +%F)
+          if ! test -f "morning/$DAY/issue.json" && [[ "$(date +%H)" < 07 ]]; then
+            echo "::notice::No new issue yet. Check again after 07:00."
+            exit 0
+          fi
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          day=os.environ['DAY']
+          root=Path('morning')
+          data=(root/day/'issue.json').read_bytes()
+          info=json.loads(data)
+          entries=[e for e in json.loads((root/'archive.json').read_bytes()) if e['date']==day]
+          if len(entries)!=1 or info['date']!=day or info['title']!=entries[0]['title'] or entries[0]['rev']!=hashlib.sha256(data).hexdigest()[:16] or not info['briefs'] or not info['feature']['sections']:
+              raise ValueError('No complete edition for today. Keep previous issue visible.')
+          PY
+          echo "day=$DAY" >> "$GITHUB_OUTPUT"
+      - name: Verify delivery and request one rebuild if necessary
+        if: steps.ready.outputs.day != ''
+        env:
+          DAY: ${{ steps.ready.outputs.day }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          check_page() {
+            local page path
+            for page in 'archive.json' "$DAY/issue.json" "$DAY/" '' 'reader.js' 'gate.js'; do
+              path=$page
+              if [[ -z "$path" || "$path" == */ ]]; then path="${page}index.html"; fi
+              curl -q -fsS --max-time 12 -o "$RUNNER_TEMP/page" "https://www.hehuaqing.com/morning/$page?verify=$GITHUB_RUN_ID-$1" || return 1
+              cmp -s "morning/$path" "$RUNNER_TEMP/page" || return 1
+            done
+          }
+          for i in 0 1 2 3 4 5; do
+            if check_page "$i"; then echo "Published files verified for $DAY."; exit 0; fi
+            if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$(git rev-parse HEAD)" ]]; then
+              echo "::warning::Newer release detected, no rebuild requested."
+              exit 0
+            fi
+            if test "$i" -eq 1; then gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "::warning::Build request unavailable"; fi
+            sleep 28
+          done
+          echo '::error::Morning page did not match the validated release.'
+          exit 1
