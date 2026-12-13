@@ -89,6 +89,17 @@ function render(){
 let hide
 function tell(s){let ref=$('#toast');ref.hidden=false;ref.textContent=s;clearTimeout(hide);hide=setTimeout(()=>ref.hidden=true,3600)}
 function wire(d,link){
+ function localDesk(){
+  for(const a of $$('.desk-link'))a.remove()
+  if(get('localDesk')!=='1')return
+  for(const target of [$('.by>div'),$('.top')]){
+   const a=document.createElement('a')
+   a.className='desk-link';a.href=base+'private/';a.textContent='我的原报'
+   target.insertBefore(a,target===document.querySelector('.top')?target.lastElementChild:target.firstElementChild)
+  }
+ }
+ localDesk()
+ addEventListener('pageshow',localDesk);addEventListener('storage',e=>{if(!e.key||e.key==='hhq.morning.localDesk')localDesk()})
  for(let id of ['theme','size'])$('#'+id).onclick=()=>{if(!put(id,(Number(get(id,0))+1)%3))tell('当前浏览器无法保存显示偏好');style()}
  $('#prefs').onclick=()=>{$('#preferences').hidden=!$('#preferences').hidden;$('#prefs').setAttribute('aria-expanded',String(!$('#preferences').hidden))}
  $('#early').checked=get('early')==='1';$('#early').onchange=e=>{let on=e.target.checked;if(!put('early',on?1:0)){e.target.checked=!on;tell('未能保存设置');return}$('#earlyMsg').textContent=on?'已开启早晨直达。':'已关闭，恢复原入口。'}
