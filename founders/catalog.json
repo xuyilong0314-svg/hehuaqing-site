@@ -1,0 +1,22 @@
+[
+  {
+    "number": 1,
+    "slug": "001-danny-meyer",
+    "date": "2026-12-13",
+    "title": "谁说她想把那半份鱼带回家？",
+    "person": "丹尼·迈耶",
+    "topic": "服务与判断",
+    "question": "客人没有开口的时候，应该先问一句，还是替她把事办好？",
+    "description": "一张取物牌，三千个空餐盒。走进纽约餐厅里的两次误判，再把这个选择带回自己的工作。",
+    "image": "assets/001-danny-meyer/cover.jpg",
+    "sources": [
+      "https://www.founderspodcast.com/episodes/20-danny-meyer-the-transforming-power-of-hospitality-in-business",
+      "https://podscripts.co/podcasts/founders/20-danny-meyer-the-transforming-power-of-hospitality-in-business",
+      "https://www.auris.io/resources/entrepreneurs-studio/podcast/s02-e02-danny-meyer-part-2/",
+      "https://www.auris.io/resources/entrepreneurs-studio/podcast/s02-e01-danny-meyer-part-1/",
+      "https://hbr.org/podcast/2026/09/a-leading-restaurateur-on-what-it-takes-to-scale-a-winning-culture",
+      "https://books.google.com/books?id=IFR9JZ8cyHsC"
+    ],
+    "public": true
+  }
+]

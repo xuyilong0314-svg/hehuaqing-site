@@ -8,3 +8,4 @@ Disallow: /books/offline.html
 Allow: /
 
 Sitemap: https://www.hehuaqing.com/sitemap.xml
+Sitemap: https://www.hehuaqing.com/founders/sitemap.xml

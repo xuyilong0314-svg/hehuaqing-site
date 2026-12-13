@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>何华清的创始人晨读</title>
+    <link>https://www.hehuaqing.com/founders/</link>
+    <language>zh-CN</language>
+    <description>走进一位创始人的人生现场，想一想自己会怎么选。</description>
+    <atom:link href="https://www.hehuaqing.com/founders/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>谁说她想把那半份鱼带回家？</title>
+      <link>https://www.hehuaqing.com/founders/001-danny-meyer.html</link>
+      <guid>https://www.hehuaqing.com/founders/001-danny-meyer.html</guid>
+      <description>一张取物牌，三千个空餐盒。走进纽约餐厅里的两次误判，再把这个选择带回自己的工作。</description>
+      <category>服务与判断</category>
+      <dc:date>2026-12-13</dc:date>
+    </item>
+  </channel>
+</rss>
