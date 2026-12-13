@@ -1,0 +1,68 @@
+/* Scoped to the owner's modal, including the night palette inherited from desk.css. */
+dialog.m-access{
+ box-sizing:border-box;
+ width:min(560px,calc(100% - 24px));
+ max-width:none;
+ max-height:calc(100vh - 40px);
+ max-height:calc(100dvh - max(40px, env(safe-area-inset-top)) - max(12px, env(safe-area-inset-bottom)));
+ overflow-y:auto;
+ overscroll-behavior:contain;
+ margin:auto;
+ padding:0;
+ border:1px solid var(--line);
+ border-radius:10px;
+ background:var(--paper);
+ color:var(--ink);
+ font:400 16px/1.65 "PingFang SC",system-ui,sans-serif;
+ font-synthesis:none;
+ text-align:left;
+ word-break:normal;
+ overflow-wrap:anywhere;
+ box-shadow:0 14px 64px #001a1433;
+}
+.m-access::backdrop{background:rgb(5 24 20 / 55%)}
+.m-access .ma-head,.m-access .ma-row,.m-access .ma-line,.m-access .ma-buttons{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.m-access .ma-head{
+ position:sticky;top:0;z-index:1;
+ padding:5px 18px;
+ border-bottom:1px solid var(--line);
+ background:var(--paper);
+}
+.m-access h2,.m-access h3,.m-access p,.m-access ul{margin:0;padding:0}
+.m-access h2{font-size:21px;font-weight:500;letter-spacing:.03em}
+.m-access h3{font-size:18px;font-weight:500}
+.m-access button,.m-access select,.m-access input{font:inherit;color:inherit;min-height:44px;touch-action:manipulation}
+.m-access button{padding:3px 8px;border:0;background:none;min-width:48px;font-weight:500;flex:none}
+.m-access button:disabled,.m-access select:disabled,.m-access input:disabled{cursor:default;opacity:.58}
+.m-access :is(button,select,input):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.m-access .ma-head button{margin-right:-6px}
+.m-access .ma-main{padding:14px 18px 20px}
+.m-access .ma-label{display:block;margin:12px 0}
+.m-access .ma-input{
+ display:block;width:100%;margin:4px 0 0;
+ padding:8px 10px;background:var(--paper);
+ border:1px solid var(--line);border-radius:4px;
+}
+.m-access .ma-input::placeholder{color:var(--dim);opacity:.9}
+.m-access .ma-muted,.m-access .ma-hint{font-size:14px;color:var(--dim);line-height:1.65}
+.m-access .ma-hint{padding:9px 12px;background:var(--edge);border-radius:4px}
+.m-access .ma-buttons{margin-top:14px}
+.m-access .ma-buttons button{flex:1;border:1px solid var(--ink);border-radius:4px;min-height:46px}
+.m-access button.ma-primary{background:var(--ink);color:var(--paper)}
+.m-access button.ma-primary:enabled:hover{background:var(--rust);border-color:var(--rust)}
+.m-access .ma-list{margin-top:20px;padding-top:7px;border-top:2px solid var(--ink)}
+.m-access .ma-line button{font-size:15px}
+.m-access .ma-row{padding:12px 0;border-top:1px solid var(--line);list-style:none}
+.m-access .ma-row:last-child{padding-bottom:0}
+.m-access .ma-row button{font-size:15px;min-width:60px;border:1px solid var(--line);border-radius:4px}
+.m-access .ma-name{font-size:17px;font-weight:500;unicode-bidi:isolate}
+.m-access .ma-detail{min-width:0;flex:1}
+.m-access .ma-check{padding:14px 0}
+.m-access .ma-check .ma-detail{margin:16px 0;padding:10px 0;border-block:1px solid var(--line)}
+.m-access .ma-check .ma-name{margin-bottom:4px}
+.m-access .ma-status:not(:empty){padding:9px 0 12px;font-size:15px;line-height:1.7;scroll-margin-top:62px}
+@media(max-width:360px){
+ .m-access .ma-main,.m-access .ma-head{padding-inline:13px}
+ .m-access .ma-row{gap:8px}
+}
+@media print{dialog.m-access,.m-access::backdrop{display:none!important}}

@@ -1,4 +1,9 @@
 const checked = new WeakMap();
+// An opaque in-memory reference, valid only for the current identity in this tab.
+// This never authorizes a read. It only associates UI state with a checked session.
+const readers = new WeakMap();
+export function readerToken(client) { return readers.get(client)?.token; }
+
 
 async function currentUser(client) {
   const {data, error} = await client.auth.getSession();
@@ -19,11 +24,17 @@ export async function checkOwner() {
     checked.set(client, state);
     state.id = await currentUser(client);
     if (checked.get(client) !== state) throw Error();
-    if (!state.id) return {status:'guest', client};
+    if (!state.id) { readers.delete(client); return {status:'guest', client}; }
+    if (readers.get(client)?.id !== state.id) readers.set(client, {id:state.id, token:{}});
     const {data, error} = await client.rpc('number_character_context');
     if (error || typeof data?.is_owner !== 'boolean') throw Error();
     if (await currentUser(client) !== state.id || checked.get(client) !== state) throw Error();
-    return {status:data.is_owner ? 'owner' : 'other', client};
+    if (data.is_owner) return {status:'owner',client};
+    const result=await client.rpc('morning_reader_status');
+    if (result.error?.code==='PGRST202'||result.status===404) return {status:'pending',client};
+    if (result.error || typeof result.data!=='boolean') throw Error();
+    if (await currentUser(client)!==state.id || checked.get(client)!==state)throw Error();
+    return {status:result.data?'reader':'other',client};
   } catch {
     return {status:'error', client};
   }
@@ -39,7 +50,11 @@ export function watch(client, callback) {
   };
   const key = checked.get(client)?.storageKey;
   const {data:{subscription}} = client.auth.onAuthStateChange((event, session) => {
-    if (event === 'INITIAL_SESSION' && (session?.user?.id ?? null) === checked.get(client)?.id) return;
+    const current = session?.user?.id ?? null;
+    const baseline = checked.get(client)?.id;
+    // A failed initial session lookup has no baseline. Let the user retry once.
+    if (event === 'INITIAL_SESSION' && (baseline === undefined || current === baseline)) return;
+    if (event === 'SIGNED_OUT' || current !== readers.get(client)?.id) readers.delete(client);
     invalidate(event);
   });
   const storage = event => {

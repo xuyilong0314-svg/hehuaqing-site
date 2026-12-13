@@ -29,7 +29,25 @@ export function mount(panel){
  function night(on){
   host.dataset.theme=on?'night':'day'
  }
- function show(htmlText){
+ // Only booleans, control indices and the scroll offset leave this component.
+ function snapshot(){
+  return {
+   cards:[...body.querySelectorAll('.rank h4 button')].map(b=>b.getAttribute('aria-expanded')==='true'),
+   details:[...body.querySelectorAll('details')].map(d=>d.open),
+   pick:[...body.querySelectorAll('.options button')].findIndex(b=>b.getAttribute('aria-pressed')==='true'),
+   reveal:body.querySelector('.ballot button[aria-expanded]')?.getAttribute('aria-expanded')==='true',
+   top:host.scrollTop
+  }
+ }
+ function restore(state){
+  if(!state)return
+  body.querySelectorAll('.rank h4 button').forEach((b,i)=>{if(state.cards[i])b.click()})
+  body.querySelectorAll('details').forEach((d,i)=>{d.open=!!state.details[i]})
+  if(state.pick>=0)body.querySelectorAll('.options button')[state.pick]?.click()
+  if(state.reveal)body.querySelector('.ballot button[aria-expanded]')?.click()
+  host.scrollTop=state.top
+ }
+ function show(htmlText,state){
   reset()
   try{
    if(typeof htmlText!=='string'||htmlText.length>=320000||
@@ -40,6 +58,7 @@ export function mount(panel){
    host.hidden=false
    for(const bar of body.querySelectorAll('.bar [data-measure]'))bar.style.width=bar.dataset.measure
    if(edition.classList.contains('edition'))prepareEdition()
+   restore(state)
   }catch(error){
    reset()
    throw error
@@ -102,7 +121,7 @@ export function mount(panel){
    const group=document.createElement('div')
    group.className='options';group.setAttribute('role','group');group.setAttribute('aria-label','先选你的判断')
    const status=document.createElement('small')
-   status.setAttribute('aria-live','polite');status.textContent='只在本页练习，合上或切换版式后清空。'
+   status.setAttribute('aria-live','polite');status.textContent='只在本页练习，合上、换期或退出后清空。'
    const stamp=ballot.dataset.deadline
    const deadline=stamp?Date.parse(stamp):Infinity
    function locked(){
@@ -133,7 +152,7 @@ export function mount(panel){
  }
  size(17)
  night(matchMedia('(prefers-color-scheme:dark)').matches)
- return {show,reset,size,night}
+ return {show,reset,size,night,snapshot}
 }
 
 // Parse a typeset edition in inert template content. Rebuild text

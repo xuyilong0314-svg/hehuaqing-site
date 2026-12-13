@@ -22,3 +22,29 @@ header{border-bottom:1px solid var(--line)}
 .tools #issues{max-width:45vw}
 @media(max-width:360px){.tools{font-size:14px;gap:6px}#prefs{margin:0}.tools #issues{font-size:15px}}
 @media print{body>*{display:none!important}}
+
+.ownerActions{display:flex;align-items:center;gap:14px;flex:none}
+#manage{font:500 15px/1.5 "PingFang SC",system-ui,sans-serif;border-bottom:2px solid var(--ink)}
+#todayBtn{flex:none;display:block;width:100%;min-height:44px;background:var(--ink);color:var(--paper);font-size:15px;font-weight:500;letter-spacing:.06em}
+#request{max-width:460px;margin:18px auto 0;padding:16px 4px 0;border-top:1px solid var(--line);font-size:16px;text-align:left;line-height:1.8}
+#request .line{margin-top:8px}
+#generated{text-align:center;padding-bottom:4px}#generated .line{margin-top:0}
+#readerCode{display:block;font:500 clamp(21px,5.9vw,26px)/1.85 ui-monospace,monospace;letter-spacing:.06em;user-select:all;-webkit-user-select:all}
+#account,#copyCode{font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#account{display:inline-flex;align-items:center;min-height:44px;margin-top:9px}
+#codeMsg:not(:empty){font-size:14px;color:var(--dim);text-align:center;margin-bottom:8px}
+#start:has(#request:not([hidden])) .sun{margin-top:18px;width:60px}
+#start:has(#request:not([hidden])) h1{font-size:30px;margin-bottom:8px}
+#start:has(#request:not([hidden])) .actions{margin-top:14px;gap:10px}
+#start:has(#request:not([hidden])) .local{margin-top:16px}
+@media(max-width:400px){
+ .ownerActions{gap:10px}
+ #manage,#close{font-size:14px;min-width:0}
+ header nav>*{font-size:14px;padding:0 7px;gap:4px}
+ header nav a:first-child{margin-left:-6px}
+}
+@media(max-width:340px){
+ header nav>*{padding:0 5px}
+ header nav a:first-child{margin-left:-4px}
+ .ownerActions{gap:8px}
+}

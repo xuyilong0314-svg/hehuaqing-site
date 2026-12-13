@@ -10,9 +10,10 @@ function destination(e){
 }
 function fill(a){
  const e=ready
+ const href=destination(e)
+ if(a.getAttribute('href')!==href)a.href=href
  if(a.dataset.today===last)return
  a.dataset.today=last
- a.href=destination(e)
  let stamp=document.createElement('span'),h=document.createElement('b'),more=document.createElement('i')
  stamp.textContent=e?e.date.slice(5).replace('-','.')+'　世界晨报':'世界晨报'
  h.textContent=e?e.title:'一日，一世界。'
@@ -47,3 +48,5 @@ mount();update()
 function tick(){if(document.querySelector('.morning-strip'))update()}
 setInterval(tick,60000)
 addEventListener('visibilitychange',tick);addEventListener('online',tick);addEventListener('pageshow',e=>{if(e.persisted)tick()})
+
+addEventListener('storage',()=>mount());addEventListener('focus',()=>mount())

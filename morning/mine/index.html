@@ -11,11 +11,12 @@
 <title>我的晨报 · 何华清的世界晨报</title>
 <link rel="icon" href="/site-icon.svg">
 <link rel="stylesheet" href="/morning/private/desk.css?v=3">
-<link rel="stylesheet" href="room.css?v=3">
-<script type="module" src="room.js?v=3"></script>
+<link rel="stylesheet" href="room.css?v=4">
+<link rel="stylesheet" href="manage.css?v=4">
+<script type="module" src="room.js?v=4"></script>
 </head>
 <body>
-<header><nav aria-label="晨报版本"><a href="/morning/?edition=public">公开晨报</a><span aria-current="page"><svg width="15" height="17" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M4 8V5a4 4 0 0 1 8 0v3M8 11v3"/></svg>我的晨报</span></nav><button id="close" hidden>合上</button></header>
+<header><nav aria-label="晨报版本"><a href="/morning/?edition=public">公开晨报</a><span aria-current="page"><svg width="15" height="17" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M4 8V5a4 4 0 0 1 8 0v3M8 11v3"/></svg>我的晨报</span></nav><div class="ownerActions"><button id="manage" aria-haspopup="dialog" hidden>阅读授权</button><button id="close" hidden>合上</button></div></header>
 <main>
 <section id="start">
 <div class="folio"><span>私人阅读</span><i lang="en">THE WORLD DAILY</i><span>一日，一世界</span></div>
@@ -25,9 +26,21 @@
 <div class="actions">
 <a class="solid" href="/zhongyi/aform/?return=%2Fmorning%2Fmine%2F#/auth" id="login" hidden>登录网站账号</a>
 <button id="resume" class="solid" hidden>继续阅读</button>
+<button id="makeCode" class="solid" hidden>生成读者码</button>
 <button id="refresh" hidden>重新核验</button>
 </div>
-<p id="hint" hidden>登录成功后将返回这里。仅限本人账号阅读。</p>
+<p id="hint" hidden>登录成功后将返回这里。仅限本人及已获授权的账号阅读。</p>
+<section id="request" hidden aria-label="开通阅读权限">
+<div id="generated" hidden>
+<p class="line">读者码 · 30 分钟内有效</p>
+<output id="readerCode" aria-label="我的读者码"></output>
+<button id="copyCode">复制读者码</button>
+</div>
+<p id="codeMsg" role="status"></p>
+<p>用你的账号生成读者码，私下发给何华清。等他确认后，点「重新核验」即可阅读。</p>
+<p class="line">读者码只用于识别你的账号。每次生成新码，旧码立即失效。请勿发送密码或登录验证码。</p>
+</section>
+<a id="account" hidden href="/account/">切换网站账号 →</a>
 <p class="local"><a href="/morning/private/">打开本机文件 →</a></p>
 <p class="line">选取已保存的 HTML 或 PDF，文件留在本机。</p>
 <noscript>请启用 JavaScript 后再登录。</noscript>
@@ -45,9 +58,11 @@
 <a href="/morning/private/">打开本机文件 →</a>
 </div>
 </details></div>
+<button id="todayBtn" hidden>今日已更新 · 阅读今天 →</button>
 <p role="status" aria-live="polite" id="feedback"></p>
 <div id="frame"></div>
 </section>
 </main>
+<div id="manager"></div>
 </body>
 </html>
