@@ -10,7 +10,7 @@ function link(rel, href) {
   if (!element) { element = document.createElement('link'); element.rel = rel; document.head.append(element); }
   element.href = href;
 }
-const bookCovers = {"guangyao-xinkangmei":["/assets/covers/edition-20261212/guangyao-xinkangmei.jpg","广药新康美"],"yuan-shang-ji-mo-de-cun-zhuang":["/assets/covers/edition-20261212/yuan-shang-ji-mo-de-cun-zhuang.jpg","原上寂寞的村庄"],"shenti-shiheng":["/assets/covers/edition-20261212/shenti-shiheng.jpg","身体为什么总在同一个地方失衡"],"renjian-huayan":["/assets/covers/edition-20261212/renjian-huayan.jpg","在人间读华严"],"geming-de-zuzhi-luoji":["/assets/covers/edition-20261212/geming-de-zuzhi-luoji.jpg","革命的组织逻辑"],"jing-mi-de-kuang-chao":["/assets/covers/edition-20261212/jing-mi-de-kuang-chao.jpg","静谧的狂潮"]};
+const bookCovers = {"guangyao-xinkangmei":["/assets/covers/edition-20261213/guangyao-xinkangmei.jpg","广药新康美"],"yuan-shang-ji-mo-de-cun-zhuang":["/assets/covers/edition-20261213/yuan-shang-ji-mo-de-cun-zhuang.jpg","原上寂寞的村庄"],"shenti-shiheng":["/assets/covers/edition-20261213/shenti-shiheng.jpg","身体为什么总在同一个地方失衡"],"renjian-huayan":["/assets/covers/edition-20261213/renjian-huayan.jpg","在人间读华严"],"geming-de-zuzhi-luoji":["/assets/covers/edition-20261213/geming-de-zuzhi-luoji.jpg","革命的组织逻辑"],"jing-mi-de-kuang-chao":["/assets/covers/edition-20261213/jing-mi-de-kuang-chao.jpg","静谧的狂潮"]};
 function update() {
   let data = shareData(location.pathname, location.hash);
   const route=location.hash.match(/^#(books|read)\/([\w-]+)(?:\/([\w-]+))?(?:\?|$)/);
