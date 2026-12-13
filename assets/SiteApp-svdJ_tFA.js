@@ -7,7 +7,7 @@ const riverSheet=document.createElement('link');
 riverSheet.rel='stylesheet';
 riverSheet.href='/assets/river-50014be45d9c.css';
 if (!Array.from(document.styleSheets).some(item=>item.href===riverSheet.href)) document.head.append(riverSheet);
-export {App} from "./SiteApp-river-28d7d08e1901.js";
+export {App} from "./SiteApp-river-28d7d08e1901.js?v=letters-20261213";
 
 // Independent optional newspaper entrance for other reader routes.
 import("/morning/gate.js").catch(()=>{});
@@ -44,3 +44,8 @@ import('/assets/river-song-13e5d75da6a7.js').catch(()=>{});
  }
 })()
 
+
+;(()=>{function lettersRoute(){
+ const r=location.hash.match(/^#(?:books?|read)\/(chuan-yue-shi-kong-de-ai|yuan-shang-ji-mo-de-cun-zhuang)(?:\/(letter-(?:[01]\d|2[0-8])))?(?:$|[/?])/)
+ if(r)location.replace('/books/'+r[1]+'/'+(r[2]&&r[1].startsWith('chuan-')?r[2]+'.html':''))
+} lettersRoute();addEventListener('hashchange',lettersRoute)})();
