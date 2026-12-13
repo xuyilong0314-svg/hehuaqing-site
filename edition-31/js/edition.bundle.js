@@ -1081,10 +1081,11 @@ function onBooksReady(){
 }
 Object.assign(window,{onBooksLeave,onBooksReady})
 addEventListener('pagehide',rememberShelf31)
+const villageV5={"id":"yuan-shang-ji-mo-de-cun-zhuang-v5","title":"原上寂寞的村庄","contents":"2012—2016 年日记选","cover":"/books/yuan-shang-ji-mo-de-cun-zhuang-v5/cover.jpg","kind":"著作","chapters":{"length":284},"restricted":false,"url":"/books/yuan-shang-ji-mo-de-cun-zhuang-v5/"}
 function cover(b){
  if(!b)return ''
  const resume=read('last.'+b.id,null)
- return `<a class="cover" href="${b.id==='chuan-yue-shi-kong-de-ai'?'/books/chuan-yue-shi-kong-de-ai/':b.id==='lun-hui-zhi-yan-1'?'/books/lun-hui-zhi-yan-1/':'#book/'+esc(b.id)}" aria-label="查看《${esc(b.title)}》目录${b.restricted?'，需登录授权':''}"><span><img width="1024" height="1536" loading="lazy" src="${esc(thumb31(b.cover))}"${b.cover?.startsWith('/assets/covers/edition-20261213/')?' srcset="'+esc(thumb31(b.cover))+' 1x, '+esc(b.cover)+' 2x"':''} alt="《${esc(b.title)}》封面"></span><h3>${esc(b.title)}</h3><p>${b.restricted?'需登录授权':resume?'上次读到 · '+esc(resume.title):esc(b.contents||b.chapters.length+' 节')}</p></a>`
+ return `<a class="cover" href="${b===villageV5?villageV5.url:b.id==='chuan-yue-shi-kong-de-ai'?'/books/chuan-yue-shi-kong-de-ai/':b.id==='lun-hui-zhi-yan-1'?'/books/lun-hui-zhi-yan-1/':'#book/'+esc(b.id)}" aria-label="查看《${esc(b.title)}》目录${b.restricted?'，需登录授权':''}"><span><img width="1024" height="1536" loading="lazy" src="${esc(thumb31(b.cover))}"${b.cover?.startsWith('/assets/covers/edition-20261213/')?' srcset="'+esc(thumb31(b.cover))+' 1x, '+esc(b.cover)+' 2x"':''} alt="《${esc(b.title)}》封面"></span><h3>${esc(b.title)}</h3><p>${b.restricted?'需登录授权':resume?'上次读到 · '+esc(resume.title):esc(b.contents||b.chapters.length+' 节')}</p></a>`
 }
 const essayCard=e=>cardRow('#essay/'+e.id,e.title,e.part||e.topic,e.desc||e.lead31||e.paragraphs?.[0]||'')
 const filterNav=(k,list,sel='')=>`<nav class="filters" aria-label="筛选作品">${['',...new Set(list)].map(s=>`<a href="#${k}/${esc(s)}" ${sel===s?'aria-current="true"':''}>${esc(s||'全部')}</a>`).join('')}</nav>`
@@ -1118,7 +1119,7 @@ function collection(k,sel=''){
  const key=k+'/'+sel+'/'+order
  shelf31.page={k,key,sel,order};shelf31.origin=null
  if(last.sel!==sel||last.order!==order)save('list31.'+k,{sel,order})
- const rows=bookshelf?order31([9,5,2,1,8,4,6,0,7,3].map(i=>books[i]).filter(Boolean).filter(b=>!sel||(sel==='诗集'?b.kind==='诗集':sel==='可直接阅读'?!b.restricted:sel==='需授权'?b.restricted:Boolean(read('last.'+b.id,null)))),order):essaySet31(k,sel,order)
+ const rows=bookshelf?order31([books[9],books[5],books[2],books[1],villageV5,books[8],books[4],books[6],books[0],books[7],books[3]].filter(Boolean).filter(b=>!sel||(sel==='诗集'?b.kind==='诗集':sel==='可直接阅读'?!b.restricted:sel==='需授权'?b.restricted:Boolean(read('last.'+b.id,null)))),order):essaySet31(k,sel,order)
  shelf31.page.ids=rows.map(x=>x.id)
  const panel=`<div class="b31-controls">${filterNav(k,groups,sel)}${orderBox31(order,bookshelf)}</div>
  <div class="b31-results"><small role="status">${esc(sel||'全部')}　·　${rows.length} ${bookshelf?'本':poem?'首':'篇'}</small>${poem?selectRandom31(rows,'',sel?'在本卷抽一首':'随机读一首'):''}</div>`
@@ -3318,7 +3319,7 @@ function validRecord(k,v){
 }
 function indexSite(){
  const out=[],push=(group,href,title,tag='',body='')=>out.push({group,href,title,tag,body,search:(title+' '+tag).toLowerCase()})
- push('著作','/books/lun-hui-zhi-yan-1/','轮回之眼I · 远古篇','过河歌　引子与十节正文');push('站内',W31.mine,'我的晨报','私人晨报 官网验证');push('站内','#study/week','本周复盘','周复盘');push('站内','#study/month','月沉淀');push('站内','#study/notes','我的摘录','批注');push('站内','#study/action','实践记录');for(const [k,t] of Object.entries(sectionNames))push('站内','#'+k,t)
+ push('书籍',villageV5.url,villageV5.title,'著作 何华清 2012—2016 年日记选');push('著作','/books/lun-hui-zhi-yan-1/','轮回之眼I · 远古篇','过河歌　引子与十节正文');push('站内',W31.mine,'我的晨报','私人晨报 官网验证');push('站内','#study/week','本周复盘','周复盘');push('站内','#study/month','月沉淀');push('站内','#study/notes','我的摘录','批注');push('站内','#study/action','实践记录');for(const [k,t] of Object.entries(sectionNames))push('站内','#'+k,t)
  for(const [t,h] of [['上医健康管理服务表 · 古中医','#health'],['数字性格',site+'/zhongyi/aform/numbers/'],['学员列表',site+'/zhongyi/aform/#/students'],['我的客户',site+'/zhongyi/aform/#/clients'],['我的账号','#account'],['团队工作台','#team']])push('站内',h,t,'服务与账号')
  for(const b of books){
  push('书籍',b.id==='chuan-yue-shi-kong-de-ai'?'/books/chuan-yue-shi-kong-de-ai/':'#book/'+b.id,b.title,b.kind,b.desc)
@@ -3370,6 +3371,7 @@ function results(){
 function missing(){return page('何华清','这一页暂时找不到','',link('#home','回首页'))}
 function render(){
  const legacy=location.hash.match(/^#(?:books?|read)\/([a-z0-9-]+)(?:\/([^/?]+))?/)
+ if(legacy&&legacy[1]===villageV5.id){location.replace(villageV5.url);return}
  if(legacy&&legacy[1]==='yuan-shang-ji-mo-de-cun-zhuang'){
   location.replace('/books/yuan-shang-ji-mo-de-cun-zhuang/');return
  }
