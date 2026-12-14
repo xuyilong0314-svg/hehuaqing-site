@@ -2536,7 +2536,12 @@ function boatHero31(){
 // 首页不渲染额外版块。只在纸船出发或查看历史时取本站已公开清单。
 const calendarBoat31 = (() => {
   const bookPath = /^#read\/([a-z0-9-]+)\/[a-z0-9-]+\/\d+$/
-  const independent = /^\/books\/lun-hui-zhi-yan-1\/(?:prologue|chapter-(?:0[1-9]|10))\.html$/
+  // 独立阅读器各自有既定锚点。村庄 V5 的书架项独立于 books，按日页只提供日编号。
+  const dedicated = new Map([
+    ['lun-hui-zhi-yan-1', /^(?:prologue|chapter-(?:0[1-9]|10))\.html#source-b-(?!000)\d{3}$/],
+    ['chuan-yue-shi-kong-de-ai', /^letter-(?:[01]\d|2[0-8])\.html#b-(?!000)\d{3}$/],
+    ['yuan-shang-ji-mo-de-cun-zhuang-v5', /^days\.html#D(?!0000)\d{4}$/]
+  ])
   const slipKey = d => 'calendar-' + d
   let sentHere = ''
   const delivered = d => sentHere === d || read('calendarDelivered', '') === d
@@ -2545,15 +2550,18 @@ const calendarBoat31 = (() => {
     if (!entry || !/^\d{4}-\d\d-\d\d$/.test(entry.date) || entry.date > today ||
        (entry.date === today && !eligible(today)) ||
        !['book','bookId','chapter','quote','link'].every(k=>typeof entry[k]==='string' && entry[k].trim())) return
-    const book = books.find(b=>b.id===entry.bookId)
-    if (!book || book.restricted || book.title!==entry.book) return
+    const book = entry.bookId===villageV5.id ? villageV5 : books.find(b=>b.id===entry.bookId)
+    if (!book || book.restricted!==false || book.title!==entry.book) return
     let u
     try { u = new URL(entry.link) } catch { return }
     if (u.origin!==site || u.username || u.password || u.search) return
-    const local = u.pathname==='/' && u.hash.match(bookPath)?.[1]===entry.bookId
-    if (!local && !(entry.bookId==='lun-hui-zhi-yan-1' && independent.test(u.pathname) && /^#source-b-\d+$/.test(u.hash))) return
+    const pattern=dedicated.get(book.id), folder='/books/'+book.id+'/'
+    if (pattern) {
+      if (!u.pathname.startsWith(folder) || !pattern.test(u.pathname.slice(folder.length)+u.hash)) return
+    } else if (u.pathname!=='/' || u.hash.match(bookPath)?.[1]!==book.id) return
     return {kind:'著作',id:slipKey(entry.date),title:entry.chapter,from:entry.book,
-      href:local?u.hash:u.href,text:entry.quote,calendarDate:entry.date,independent:!local}
+      href:pattern?u.href:u.hash,text:entry.quote,calendarDate:entry.date,independent:!!pattern,
+      bookURL:pattern?site+folder:'#book/'+book.id}
   }
   function attach(lake) {
     let manifest = new Map(), request, controller, serial=0
@@ -2636,6 +2644,15 @@ const calendarBoat31 = (() => {
       if(request) request.then(()=>{if(lake.isConnected && serial===token)update()})
       lake.querySelector('#pickClip').hidden=!!x.independent
       const article=lake.querySelector('#article')
+      // 复用现有署名，不增加湖面按钮或变更书摘目标。
+      const credit=lake.querySelector('#credit span:first-child')
+      if(x.calendarDate && x.bookURL && credit){
+        const title=document.createElement('a')
+        title.textContent=credit.textContent
+        title.href=x.bookURL
+        if(x.independent){title.target='_blank';title.rel='noopener noreferrer'}
+        credit.replaceChildren(title)
+      }
       if(x.independent){article.target='_blank';article.rel='noopener noreferrer'}
       else {article.removeAttribute('target');article.removeAttribute('rel')}
     }

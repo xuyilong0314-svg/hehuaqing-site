@@ -5,6 +5,9 @@
   const archive='#calendar/archive';
   const dayLabel=d=>d.replaceAll('-',' · ');
   const bookList='https://www.hehuaqing.com/#books';
+  // 和正式书架保持相同的目录地址。具体原文仍逐字沿用该期已核实的段落或日记地址。
+  const dedicated=new Set(['lun-hui-zhi-yan-1','chuan-yue-shi-kong-de-ai','yuan-shang-ji-mo-de-cun-zhuang-v5']);
+  const bookIndex=id=>dedicated.has(id)?'https://www.hehuaqing.com/books/'+id+'/':'https://www.hehuaqing.com/#book/'+encodeURIComponent(id);
   const standalone=window.HHQPageLocal;
   let controller;
   const rootURL=standalone?bookList:'#books';
@@ -41,7 +44,7 @@
     document.title=title+' · '+x.date+' · 何华清每日一页';
     const words=x.quote.includes('\n')?x.quote:x.quote.replace(/([。！？]”?)((?![”’])[^\n])/gu,'$1\n$2');
     const stamp=slot?'日期页':x.date===data.today?'今日':'最近一期';
-    const bookURL=x.bookId==='lun-hui-zhi-yan-1'?'https://www.hehuaqing.com/books/lun-hui-zhi-yan-1/':'https://www.hehuaqing.com/#book/'+encodeURIComponent(x.bookId);
+    const bookURL=bookIndex(x.bookId);
     root.innerHTML=`<article class="cal-box">
       <div class="cal-head"><h1>每日一页</h1><a href="${archive}">往期台历　↗</a></div>
       <div class="cal-spread">
@@ -50,7 +53,7 @@
           <div class="cal-date"><em>${stamp}</em><a href="${dayLink(x.date)}"><time datetime="${x.date}">${dayLabel(x.date)}</time></a><span>${x.weekday}　农历${x.lunar}</span></div>
           <h2>${escape(title)}</h2>
           <blockquote>${escape(words)}</blockquote>
-          <p class="cal-by">何华清《${escape(x.book)}》　${escape(x.chapter)}</p>
+          <p class="cal-by">何华清<a href="${bookURL}" target="_blank" rel="noopener noreferrer" style="display:inline">《${escape(x.book)}》</a>　${escape(x.chapter)}</p>
           <div class="cal-read"><a href="${escape(x.link)}" target="_blank" rel="noopener noreferrer">读原文　↗</a><a target="_blank" rel="noopener noreferrer" href="${bookURL}">打开这本书</a></div>
           <div class="cal-caption"><small>朋友圈配文</small><p>${escape(x.caption)}</p></div>
           <div class="cal-actions"><a data-save download="${escape(name)}.jpg" href="${x.share}">保存朋友圈图</a><button type="button" data-copy>复制配文</button></div>
