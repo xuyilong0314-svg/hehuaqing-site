@@ -1262,3 +1262,32 @@ html.dark .w31 .w-market i{background:var(--solid);box-shadow:inset 0 0 0 1px va
 }
 
 #main .whole-font,#main .whole-font *{font-family:var(--print-safe)!important}
+
+/* 首页保持原结构。书架标题的右侧增加一个文字入口，按钮只随书摘出现。 */
+#main .hhq-bookhead{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px}
+#main .hhq-bookhead h2{white-space:nowrap}
+#main .hhq-booklinks{display:inline-flex;align-items:center;column-gap:clamp(12px,2.8vw,29px);white-space:nowrap}
+#main .hhq-cal-shelf{display:inline-flex;align-items:center;position:relative;color:var(--jade);text-decoration:none}
+#main .hhq-cal-shelf::after{content:'';position:absolute;inset:-8px -4px}
+#main .hhq-cal-shelf:is(:hover,:focus-visible){color:var(--red);text-decoration:underline;text-underline-offset:.35em}
+#lake #actions .hhq-cal-slip[hidden]{display:none!important}
+#lake #actions .hhq-cal-slip:not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-height:44px;white-space:nowrap;padding:6px 8px;color:var(--jade);background:transparent;font:15px/1.5 var(--sans);text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 50%,transparent);text-underline-offset:.35em}
+#lake #actions .hhq-cal-slip:hover{color:var(--red)}
+.dark #lake #actions .hhq-cal-slip:not([hidden]){color:#f5ebd4}
+@media(max-width:710px){
+ #main .hhq-cal-shelf{font-size:14px}
+ #lake.unfolded #actions:has(.hhq-cal-slip:not([hidden])){gap:6px;flex-wrap:nowrap;max-width:99%}
+ #lake.unfolded #actions:has(.hhq-cal-slip:not([hidden])) :is(button,a){font-size:14px;padding-inline:8px;white-space:nowrap}
+ #lake.unfolded #actions:has(.hhq-cal-slip:not([hidden])) svg{display:none}
+}
+@media(max-width:380px){
+ #main .hhq-bookhead h2{font-size:21px}
+ #main .hhq-bookhead .more,#main .hhq-cal-shelf{font-size:13px}
+ #main .hhq-booklinks{column-gap:11px}
+ #main .hhq-bookhead .more svg{display:none}
+ #lake.unfolded #actions:has(.hhq-cal-slip:not([hidden])){gap:4px}
+ #lake.unfolded #actions:has(.hhq-cal-slip:not([hidden])) :is(button,a){padding-inline:5px;font-size:13px}
+}
+@media(max-width:315px){#main .hhq-bookhead,#lake.unfolded #actions:has(.hhq-cal-slip:not([hidden])){flex-wrap:wrap}}
+
+#lake #quote .hhq-cal-sentence{display:block;text-wrap:balance}

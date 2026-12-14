@@ -944,7 +944,7 @@ const icon=(k,size=20)=>`<svg aria-hidden="true" viewBox="0 0 24 24" width="${si
 let owner=false, books=HHQBOOKS,articles=HHQESSAYS.filter(x=>x.kind==='文章'),poems=HHQESSAYS.filter(x=>x.kind==='诗歌'), news=HHQNEWS[0], albums=HHQALBUMS, tracks=albums.flatMap(a=>a.tracks.map(t=>({...t,a})))
 const pad=i=>String(i).padStart(2,'0'), dateOf=(date=new Date())=>date.toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'}),today=dateOf()
 const pub='/founders/001-danny-meyer.html', mine=()=>'/account/founders/', site='https://www.hehuaqing.com'
-const sectionNames={home:'首页',books:'著作',essays:'文章',poems:'诗歌',music:'音乐',morning:'创始人晨读',world:'世界晨报',research:'经营研究',courses:'课程',health:'健康服务',vision:'愿景',about:'关于我',contact:'联系',account:'账号',team:'团队',study:'我的书房',private:'私人晨读',design:'首页风格'}
+const sectionNames={home:'首页',calendar:'每日一页',books:'著作',essays:'文章',poems:'诗歌',music:'音乐',morning:'创始人晨读',world:'世界晨报',research:'经营研究',courses:'课程',health:'健康服务',vision:'愿景',about:'关于我',contact:'联系',account:'账号',team:'团队',study:'我的书房',private:'私人晨读',design:'首页风格'}
 const main=$('#main'),box=$('#box'),audio=$('#audio'),head=$('#mast'),end=$('#end')
 const keyPrefix=owner?'hq31ed.owner.':'hq31ed.guest.'
 const read=(k,init,raw=false)=>{try{return JSON.parse(localStorage.getItem((raw?'':keyPrefix)+k))??init}catch{return init}}
@@ -972,7 +972,7 @@ function popup(title,html,cls=''){
  box.scrollTop=0
 }
 function menu(){
- popup('全站目录',`<div class="actions">${link('#world','世界晨报','world','btn')}${link('#morning','创始人晨读','sunrise','btn line')}</div>${[['我的书房','study','private','account'],['阅读与聆听','home','books','essays','poems','music'],['每个清晨','morning','world','research'],['课程与服务','courses','health','team','vision'],['认识何华清','about','contact','design']].map(([t,...a])=>`<h4>${t}</h4><nav class="menulinks">${nav(a,'')}</nav>`).join('')}<hr>${act('theme',document.documentElement.classList.contains('dark')?'日间阅读':'夜间阅读','contrast')}`,'drawer')
+ popup('全站目录',`<div class="actions">${link('#world','世界晨报','world','btn')}${link('#morning','创始人晨读','sunrise','btn line')}</div>${[['我的书房','study','private','account'],['阅读与聆听','home','books','essays','poems','music'],['每个清晨','calendar','morning','world','research'],['课程与服务','courses','health','team','vision'],['认识何华清','about','contact','design']].map(([t,...a])=>`<h4>${t}</h4><nav class="menulinks">${nav(a,'')}</nav>`).join('')}<hr>${act('theme',document.documentElement.classList.contains('dark')?'日间阅读':'夜间阅读','contrast')}`,'drawer')
 }
 function home(version){
  let d=version||read('view31','boat'), date=new Date().toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'long',day:'numeric',weekday:'long'}).replace('星期','　星期')
@@ -983,7 +983,7 @@ function home(version){
  if(d==='night')hero=`<div class="nocturne"><div class="wrap"><img src="${albums[0].cover}" alt="《时序》专辑封面"><div>${kicker('声音里的二十四节气')}<h1>时序</h1><p>${albums[0].tracks[0].desc}</p>${listen}${actions}</div></div></div>`
  const cont=read('recent',[])[0]
  return `${d==='boat'?boatHero31():hero}${three31()}<div class="wrap">${current31()}<section class="firstread"><div>${titleRow('创始人晨读','/founders/','读最新一期')}<div class="story"><a href="#morning" class="portrait"><img src="${thumb31('/edition-31/art/meyer.webp')}" alt="丹尼·迈耶插画"></a><div>${kicker('第 001 期　／　丹尼·迈耶')}<a href="#morning"><h2>${owner?'两串钥匙':'半份鱼的故事'}</h2></a><p>${owner?'她想把那半份鱼带回家吗？':'她没说一句话。谁替她做了决定？'}</p><div class="actions">${owner?link(mine(),'读私人版'):''}${link('#morning','进入晨读')}</div></div></div></div><div>${titleRow('世界晨报','/morning/','读最新一期')}<div class="topnews">${kicker(news.date.replaceAll('-',' . ')+'　／　'+news.sections[0].group)}<a href="${W31.href(news,0)}"><h3>${esc(news.title)}</h3></a>${link(W31.href(news,1),news.sections[1].title)}</div></div></section>${dailyPromo31()}
- <section class="block">${titleRow('案头的书','#books','浏览全部著作')}<div class="shelf">${[villageV5,books[9],books[5],books[2],books[1]].map(cover).join('')}</div></section>
+ <section class="block">${calendar31.shelf()}<div class="shelf">${[villageV5,books[9],books[5],books[2],books[1]].map(cover).join('')}</div></section>
  <section class="block two"><div>${titleRow('写给日常','#essays','文章')} ${[0,14,35].map(i=>essayCard(articles[i])).join('')}</div><div>${titleRow('留一段声音','#music','全部专辑')}${albums.map(a=>albumCard(a)).join('')}</div></section>
  <div class="crosslinks">${[['poems','读一首诗'],['courses','走进课堂'],['health','健康服务'],['about','认识何华清']].map(([k,t])=>link('#'+k,t)).join('')}</div></div>`
 }
@@ -1122,7 +1122,7 @@ function collection(k,sel=''){
  const rows=bookshelf?order31([villageV5,books[9],books[5],books[2],books[1],books[8],books[4],books[6],books[0],books[7],books[3]].filter(Boolean).filter(b=>!sel||(sel==='诗集'?b.kind==='诗集':sel==='可直接阅读'?!b.restricted:sel==='需授权'?b.restricted:Boolean(read('last.'+b.id,null)))),order):essaySet31(k,sel,order)
  shelf31.page.ids=rows.map(x=>x.id)
  const panel=`<div class="b31-controls">${filterNav(k,groups,sel)}${orderBox31(order,bookshelf)}</div>
- <div class="b31-results"><small role="status">${esc(sel||'全部')}　·　${rows.length} ${bookshelf?'本':poem?'首':'篇'}</small>${poem?selectRandom31(rows,'',sel?'在本卷抽一首':'随机读一首'):''}</div>`
+ <div class="b31-results"><small role="status">${esc(sel||'全部')}　·　${rows.length} ${bookshelf?'本':poem?'首':'篇'}</small>${bookshelf?link('#calendar','每日一页','calendar'):''}${poem?selectRandom31(rows,'',sel?'在本卷抽一首':'随机读一首'):''}</div>`
  const body=rows.length?`<div class="${bookshelf?'shelf':'columns'}">${rows.map(bookshelf?cover:essayCard).join('')}</div>`:`<div class="b31-empty"><p>这里等你翻开第一本书。</p>${link('#books/','浏览全部著作')}</div>`
  return page(bookshelf?'何华清的作品':poem?'六卷　／　八十二首':'四十篇文章与导读',bookshelf?'著作':poem?'诗歌':'文章','',panel+body)
 }
@@ -1946,6 +1946,7 @@ if(off){
 let active=true
 const arrive=harborController(lake,sail)
 function sail(x,y){
+ arrive.start()
  const tx=Math.max(.16,Math.min(.84,x)),ty=Math.max(.715,Math.min(.89,1-62/Math.max(1,H),y))
  ripple(x,y);anim={x:boatX,y:boatY,tx,ty,start:performance.now(),dur:420+350*Math.abs(tx-boatX)}
  $('msg').textContent='小船正渡过来…'
@@ -1961,7 +1962,7 @@ observer.observe(lake)
 const resize=()=>{if(lake.isConnected)paint()}
 window.addEventListener('resize',resize);document.addEventListener('visibilitychange',motion)
 paint();motion()
-window.harborRepaint=paint;window.leaveHarbor=()=>{window.harborRepaint=null;active=false;observer.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',motion);cancelAnimationFrame(frame)}
+window.harborRepaint=paint;window.leaveHarbor=()=>{arrive.destroy();window.harborRepaint=null;active=false;observer.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',motion);cancelAnimationFrame(frame)}
 }
 window.paintPaper31=c=>makeBoat31(null,c)
 
@@ -2532,7 +2533,146 @@ function boatHero31(){
  <div class="boat-settings"><button id="chooseSlip" aria-label="选择纸船内容"></button><button id="motion">减少动态</button></div>
  <button class="hear" data-play="shixu-01"><i>${icon('player-play',16)}</i><span>听一曲《立春》</span></button></section>`
 }
+// 首页不渲染额外版块。只在纸船出发或查看历史时取本站已公开清单。
+const calendarBoat31 = (() => {
+  const bookPath = /^#read\/([a-z0-9-]+)\/[a-z0-9-]+\/\d+$/
+  const independent = /^\/books\/lun-hui-zhi-yan-1\/(?:prologue|chapter-(?:0[1-9]|10))\.html$/
+  const slipKey = d => 'calendar-' + d
+  let sentHere = ''
+  const delivered = d => sentHere === d || read('calendarDelivered', '') === d
+  const eligible = d => d === dateOf() && Date.now() >= Date.parse(d+'T06:00:00+08:00')
+  function slip(entry, today) {
+    if (!entry || !/^\d{4}-\d\d-\d\d$/.test(entry.date) || entry.date > today ||
+       (entry.date === today && !eligible(today)) ||
+       !['book','bookId','chapter','quote','link'].every(k=>typeof entry[k]==='string' && entry[k].trim())) return
+    const book = books.find(b=>b.id===entry.bookId)
+    if (!book || book.restricted || book.title!==entry.book) return
+    let u
+    try { u = new URL(entry.link) } catch { return }
+    if (u.origin!==site || u.username || u.password || u.search) return
+    const local = u.pathname==='/' && u.hash.match(bookPath)?.[1]===entry.bookId
+    if (!local && !(entry.bookId==='lun-hui-zhi-yan-1' && independent.test(u.pathname) && /^#source-b-\d+$/.test(u.hash))) return
+    return {kind:'著作',id:slipKey(entry.date),title:entry.chapter,from:entry.book,
+      href:local?u.hash:u.href,text:entry.quote,calendarDate:entry.date,independent:!local}
+  }
+  function attach(lake) {
+    let manifest = new Map(), request, controller, serial=0
+    const link = document.createElement('a')
+    link.className='hhq-cal-slip'
+    link.hidden=true
+    link.href='#calendar'
+    lake.querySelector('#article').after(link)
+    // 文本来自和读者栏目相同的公开清单。不把整段原文另存进浏览器或加入随缘抽取池。
+    function prepare() {
+      if(request) return request
+      const ac=new AbortController()
+      controller=ac
+      const timer=setTimeout(()=>ac.abort(),1250)
+      request=fetch('/calendar/public.json',{credentials:'omit',mode:'same-origin',cache:'no-store',
+        signal:ac.signal,redirect:'error'}).then(r=>r.ok?r.json():null).then(data=>{
+          const now=dateOf()
+          const items=new Map()
+          if(typeof data?.today==='string' && Array.isArray(data.entries)) for(const entry of data.entries) {
+            if(entry?.date>data.today) continue
+            const s=slip(entry,now)
+            if(s)items.set(s.id,s)
+          }
+          manifest=items
+        }).catch(()=>{manifest=new Map()}).finally(()=>{clearTimeout(timer);request=null})
+      return request
+    }
+    function start(){
+      ++serial
+      // 从划水到靠岸，利用这段动画时间读取目录。已读当日后沿用原来的即时随机逻辑。
+      if(!manifest.has(slipKey(dateOf())) || !delivered(dateOf())) prepare()
+    }
+    function resolve(id){ return manifest.get(id) || driftLibrary.find(s=>s.id===id) }
+    async function draw(type, random, present){
+      const run=serial, date=dateOf()
+      if(type==='随缘' && !delivered(date) && eligible(date)){
+        if(request)await request
+        if(run!==serial || !lake.isConnected) return
+        const x=manifest.get(slipKey(date))
+        if(x && eligible(date) && !delivered(date)){
+          const history=read('driftHistory',[])
+          const twins=driftLibrary.filter(other=>other.href===x.href || other.text===x.text)
+          if(twins.length)save('driftSeen',[...new Set([...read('driftSeen',[]),...twins.map(item=>item.id)])])
+          save('driftHistory',[x.id,...history.filter(id=>id!==x.id)].slice(0,24))
+          sentHere=date
+          try{localStorage.setItem(keyPrefix+'calendarDelivered',JSON.stringify(date))}catch{}
+          present(x)
+          return
+        }
+      }
+      if(run===serial && lake.isConnected)random()
+    }
+    function presented(x) {
+      ++serial
+      // 短句在句号、问号或叹号后换行，避免拆开「七十八」。诗歌保留原始分行。
+      const quote=lake.querySelector('#quote')
+      if(x.calendarDate && !x.text.includes('\n')){
+        const parts=x.text.match(/[^。！？]+[。！？]+[”’」』]?|[^。！？]+$/gu)
+        if(parts && parts.join('')===x.text && parts.length>=2 && parts.length<=3 &&
+           parts.every(t=>Array.from(t).length<=17)){
+          quote.replaceChildren(...parts.map(t=>{
+            const node=document.createElement('span')
+            node.className='hhq-cal-sentence'
+            node.textContent=t
+            edPhrase(node)
+            return node
+          }))
+        }
+      }
+      // 没有当日成品时不把往期作品称作「今日」。
+      const update=()=>{
+        const current=eligible(dateOf())&&manifest.has(slipKey(dateOf()))
+        const day=x.calendarDate || (current?dateOf():'')
+        link.href=day?'#calendar/'+day:'#calendar'
+        link.textContent=day && day===dateOf()?'看今日台历':day?'看这期台历':'每日一页'
+        link.hidden=false
+      }
+      update()
+      const token=serial
+      if(request) request.then(()=>{if(lake.isConnected && serial===token)update()})
+      lake.querySelector('#pickClip').hidden=!!x.independent
+      const article=lake.querySelector('#article')
+      if(x.independent){article.target='_blank';article.rel='noopener noreferrer'}
+      else {article.removeAttribute('target');article.removeAttribute('rel')}
+    }
+    async function restore(id,present) {
+      const run=serial
+      if(id.startsWith('calendar-'))await prepare()
+      if(run===serial && lake.isConnected)present(resolve(id))
+    }
+    async function history(open) {
+      const run=++serial
+      if(read('driftHistory',[]).some(id=>String(id).startsWith('calendar-')))await prepare()
+      if(lake.isConnected && run===serial)open()
+    }
+    const refreshLabel=()=>{
+      if(link.hidden)return
+      if(link.textContent==='看今日台历' && link.hash!=='#calendar/'+dateOf())link.textContent='看这期台历'
+    }
+    document.addEventListener('visibilitychange',refreshLabel)
+    let timer
+    const midnight=()=>{
+      refreshLabel()
+      timer=setTimeout(midnight,86400000-(Date.now()+28800000)%86400000+100)
+    }
+    midnight()
+    function destroy(){
+      ++serial
+      clearTimeout(timer)
+      controller?.abort()
+      document.removeEventListener('visibilitychange',refreshLabel)
+    }
+    return {start,draw,presented,resolve,history,restore,destroy}
+  }
+  return {attach}
+})()
+
 function harborController(lake,sail){
+ const paper=calendarBoat31.attach(lake)
  const el=id=>lake.querySelector('#'+id)
  const types=['随缘','著作','文章','诗歌']
  let type=types.includes(read('driftType',''))?read('driftType',''):'随缘',active=null
@@ -2547,7 +2687,7 @@ function harborController(lake,sail){
   const book=x.kind==='著作'
   el('credit').innerHTML=book?`<span>《${esc(x.from)}》</span><span> ${esc(x.title)}</span>`:esc(x.kind+'　'+(/^《/.test(x.title)?x.title:'《'+x.title+'》'))
   el('article').href=x.href;el('article').hidden=false
-  el('pickClip').hidden=false
+  paper.presented(x)
   el('another').textContent='再渡一页';el('another').className='sub'
   el('msg').textContent='可从「'+type+'」找回纸船送过的文字'
   lake.classList.add('unfolded')
@@ -2565,12 +2705,12 @@ function harborController(lake,sail){
   const item=pool[Math.floor(Math.random()*pool.length)]||valid[0]
   save('driftSeen',seen.concat(item.id));save('driftHistory',[item.id,...history.filter(v=>v!==item.id)].slice(0,24));present(item)
  }
- el('chooseSlip').onclick=()=>{
-  const history=read('driftHistory',[]).map(id=>driftLibrary.find(x=>x.id===id)).filter(Boolean)
+ el('chooseSlip').onclick=()=>paper.history(()=>{
+  const history=read('driftHistory',[]).map(paper.resolve).filter(Boolean)
   popup('想读点什么？',`<div class="driftMenu">${types.map(t=>`<button data-drift="${t}" aria-pressed="${t===type}">${t}</button>`).join('')}</div><p class="caption">选好后，纸船就会出发。</p><h3>最近送来的书页</h3>${history.map(x=>`<button class="driftItem" data-slip="${x.id}"><small>${esc(x.from)}　·　${esc(x.title)}</small>${esc(x.text)}</button>`).join('')||'<p>轻点湖面，第一张书页会留在这里。</p>'}`)
   $$('[data-drift]',box).forEach(b=>b.onclick=()=>{type=b.dataset.drift;save('driftType',type);label();box.close();sail(.62,.81)})
-  $$('[data-slip]',box).forEach(b=>b.onclick=()=>{box.close();present(driftLibrary.find(x=>x.id===b.dataset.slip))})
- }
+  $$('[data-slip]',box).forEach(b=>b.onclick=()=>{box.close();present(paper.resolve(b.dataset.slip))})
+ })
  el('pickClip').onclick=async()=>{
   if(!active)return
   const x=active
@@ -2590,8 +2730,8 @@ function harborController(lake,sail){
   }catch{if(lake.isConnected)toast('暂时无法核对原文，请稍后重试。')}finally{el('pickClip').disabled=false}
  }
  const latest=read('viewingSlip','')||read('driftHistory',[])[0]
- if(location.hash==='#home/last'&&latest)present(driftLibrary.find(x=>x.id===latest))
- return draw
+ if(location.hash==='#home/last'&&latest)paper.restore(latest,present)
+ return Object.assign(()=>paper.draw(type,draw,present),{start:paper.start,destroy:paper.destroy})
 }
 function dailyPromo31(){
  return `<section class="dailyPromo walk"><img loading="lazy" src="/edition-31/art/winter31.jpg" alt="雪山寒江，船头亮着一盏灯"><div>${kicker('读过之后　／　我的书房')}<h2>这一周，哪句话留了下来？</h2><p>翻一翻读过的书页，把改变你想法的那一句，和后来发生的事写在一起。</p><div class="actions">${link('#study/week','打开周复盘','arrow-narrow-right','btn')}${link('#study/month','看月沉淀')}</div></div></section>`
@@ -3369,7 +3509,64 @@ function results(){
  }
 }
 function missing(){return page('何华清','这一页暂时找不到','',link('#home','回首页'))}
+// 读者组件仅在访问栏目时加载。首页沿用原有「案头的书」标题行。
+const calendar31 = (() => {
+  let generation=0, mounted=false, stylesheet, script
+  function shelf() {
+    return `<div class="sectionhead hhq-bookhead"><h2>案头的书</h2><div class="hhq-booklinks"><a class="hhq-cal-shelf" href="#calendar">每日一页</a>${link('#books','浏览全部著作')}</div></div>`
+  }
+  function page(id,paragraph) {
+    const legacy = id && /^[a-z0-9-]+$/.test(id) && /^\d{1,6}$/.test(paragraph || '')
+    if (legacy) {
+      // 早期读者可能保存了指向公开文章段落的预留地址。勿将段序解读成日期。
+      const article = window.HHQESSAYS?.find(x=>x.id===id && x.kind==='文章' && !x.restricted)
+      const book = window.HHQBOOKS?.find(x=>x.id===id && !x.restricted)
+      const target = article ? '#essay/'+id+'/'+paragraph : book ? '#book/'+id : ''
+      return `<section class="wrap page"><h1>每日一页</h1>
+        <p>${target?'这条旧书签指向《'+esc((article||book).title)+'》。':'这条旧书签暂时找不到对应的原文。'}</p>
+        <div class="actions">${target?link(target,article?'回到原文':'打开著作','book','btn'):''}
+        ${link('#calendar','看每日一页')}${link('#books','翻阅著作')}</div></section>`
+    }
+    return '<div id="hhq-calendar"><p class="wrap preparing" role="status">正在翻开每日一页…</p></div>'
+  }
+  function load(tag,properties) {
+    return new Promise((resolve,reject)=>{
+      const node = Object.assign(document.createElement(tag), properties)
+      node.onload = () => resolve(node)
+      node.onerror = () => { node.remove(); reject(new Error(tag)) }
+      document.head.append(node)
+    })
+  }
+  async function enter(k) {
+    const token = generation
+    if (k !== 'calendar') return
+    const el = main.querySelector('#hhq-calendar')
+    if (!el) return
+    try {
+      stylesheet ||= load('link',{rel:'stylesheet',href:'/calendar/reader.css'}).catch(e=>{stylesheet=null;throw e})
+      script ||= load('script',{src:'/calendar/reader.js'}).catch(e=>{script=null;throw e})
+      await Promise.all([stylesheet,script])
+      if (token !== generation || !el.isConnected) return
+      mounted = true
+      await window.HHQCalendar.mount(el)
+    } catch {
+      if (token !== generation || !el.isConnected) return
+      el.innerHTML = '<div class="wrap preparing"><p role="alert">暂时没能打开每日一页。</p><div class="actions"><button class="btn" type="button">重新打开</button><a href="#books">先去书架</a></div></div>'
+      el.querySelector('button').onclick = () => location.reload()
+    }
+  }
+  function leave() {
+    ++generation
+    if (mounted) {
+      mounted = false
+      window.HHQCalendar?.unmount?.()
+    }
+  }
+  return {shelf,page,leave,enter}
+})()
+
 function render(){
+ calendar31.leave()
  const legacy=location.hash.match(/^#(?:books?|read)\/([a-z0-9-]+)(?:\/([^/?]+))?/)
  if(legacy&&legacy[1]===villageV5.id){location.replace(villageV5.url);return}
  if(legacy&&legacy[1]==='yuan-shang-ji-mo-de-cun-zhuang'){
@@ -3422,7 +3619,7 @@ function render(){
  prevPage=current;current=navKey
  mast(navKey)
  const routes={
- calendar:()=>page('一叶，一页','先读一页','著作日历正在整理。',link('#home/boat','回到湖面')+link('#books','翻阅著作')),home:()=>home(read('view31','boat')),design:directions,books:()=>collection(k),poems:()=>collection(k,a),essays:()=>collection(k,a),book:()=>detail(byId(books,a)),read:()=>article(byId(books,a),Number(b||0),c),essay:()=>article(byId(HHQESSAYS,a),0,b),news:()=>W31.resolve(a,b,c),music:()=>music(a),study:()=>personal(a),morning,world:()=>W31.page(a,b),research:()=>research(a),private:()=>page('私人书房','账号与阅读权限','',gate())}
+ calendar:()=>calendar31.page(a,b),home:()=>home(read('view31','boat')),design:directions,books:()=>collection(k),poems:()=>collection(k,a),essays:()=>collection(k,a),book:()=>detail(byId(books,a)),read:()=>article(byId(books,a),Number(b||0),c),essay:()=>article(byId(HHQESSAYS,a),0,b),news:()=>W31.resolve(a,b,c),music:()=>music(a),study:()=>personal(a),morning,world:()=>W31.page(a,b),research:()=>research(a),private:()=>page('私人书房','账号与阅读权限','',gate())}
  let html=Object.hasOwn(routes,k)?routes[k]():['vision','courses','about','health','team','contact','account'].includes(k)?window.extraPage(k):missing()
  editionBegin(k);main.innerHTML=html;main.focus({preventScroll:true});document.title=(reading?.c.title||context?.title||sectionNames[k]||'来坐一会儿')+' · 何华清'
  scrollTo(0,0);window.onBooksReady?.();editionMount(k);if(reading)afterRead()
@@ -3430,6 +3627,7 @@ function render(){
 
  if(k==='world'||k==='news')window.W31?.mount?.()
  window.mountStudio31?.(k,a,b);plusMount(k,a);window.editionDaily31.mount(k)
+ calendar31.enter(k)
  if(k==='study'&&a)$('#deskbar').scrollIntoView({block:'start'})
  if(k==='research'&&ASSETS.some(x=>x.id===a)&&innerWidth<750)$('.research>div').scrollIntoView({block:'start'})
  syncMusic();if(wasSearch){qterm=a||'';searchPanel()}
