@@ -714,7 +714,7 @@ window.HHQNEWS = [
 ];
 
 ;
-window.ASSETS=[{"id": "001-person", "label": "人物", "anchor": "#life", "name": "丹尼·迈耶", "en": "Danny Meyer", "role": "USHG 创办人、Shake Shack 共同创办人", "threads": [{"anchor": "#life", "title": "童年座位与家庭饭桌", "brief": "布谷鸟钟下的老位置、旅行笔记与在争论中做饭的经验。", "refs": ["S01", "S03", "S04"]}, {"anchor": "#life", "title": "法学院考试后的下午", "brief": "照常考试，转而找餐厅管理课程和第一份餐厅工作。", "refs": ["S01", "S06"]}, {"anchor": "#life", "title": "两串钥匙", "brief": "从父亲的两次破产，到两家餐厅的体验落差。家庭经历是迈耶自己的解释。", "refs": ["S07", "S08", "S09"]}, {"anchor": "#life", "title": "家人与交棒", "brief": "他和家人一起走到户外。2022 年，奇普·韦德接任集团首席执行官。", "refs": ["S07", "S28"]}]}, {"id": "001-firm", "label": "企业与交易", "anchor": "#firm", "sections": ["第一笔买卖，买下十四年", "一辆热狗车从哪里推出来", "一家卖给掌柜，一家走向上市", "汉堡卖了一百美元，留下多少", "多开一家，会不会分走隔壁的客人"], "entities": [{"name": "联合广场餐饮集团 USHG", "scope": "联合广场咖啡馆、格拉梅西酒馆等餐厅各有品牌。奇普·韦德于 2022 年接任集团首席执行官。", "refs": ["S02", "S09", "S18", "S28"]}, {"name": "麦迪逊公园十一号 EMP", "scope": "2001 年热狗车从这里出发。2011 年主厨和总经理向迈耶买下这家餐厅。", "refs": ["S19", "S22", "S23"]}, {"name": "Shake Shack Inc.", "scope": "2015 年上市的汉堡连锁。2024 年罗布·林奇接任首席执行官。财报数据仅指该公司。", "refs": ["S20", "S24", "S25", "S29"]}], "timeline": {"anchor": "#years", "events": [{"year": 1985, "title": "联合广场咖啡馆开业", "detail": "餐饮集团 USHG 从纽约的一家餐厅起步。", "refs": ["S18"]}, {"year": 1994, "title": "格拉梅西酒馆开业", "detail": "相隔九年，迈耶开出第二家餐厅。", "refs": ["S18"]}, {"year": 1998, "title": "麦迪逊公园十一号开业", "detail": "Eleven Madison Park 随后与开在同一栋楼的 Tabla 一起迎客。", "refs": ["S18"]}, {"year": 2001, "title": "公园里的热狗车", "detail": "从麦迪逊公园十一号的厨房出发，连续三个夏天摆摊。", "refs": ["S19"]}, {"year": 2004, "title": "第一家 Shake Shack", "detail": "纽约麦迪逊广场公园内的固定餐亭开张。", "refs": ["S20"]}, {"year": 2008, "title": "第二家 Shake Shack", "detail": "秋天，在曼哈顿上西区开出第二店。", "refs": ["S21"]}, {"year": 2011, "title": "麦迪逊公园十一号易主", "detail": "主厨丹尼尔·胡姆与总经理威尔·圭达拉买下这家餐厅。", "refs": ["S23"]}, {"year": 2015, "title": "Shake Shack 上市", "detail": "上市业务为汉堡连锁及其授权业务。USHG 的其他餐厅另行经营。", "refs": ["S24"]}, {"year": 2015, "title": "USHG 开始试行免小费", "detail": "试图缩小前厅和后厨的薪酬差距。", "refs": ["S33"]}, {"year": 2020, "title": "USHG 恢复小费", "detail": "疫情改变了员工的处境与餐厅的经营条件。", "refs": ["S34"]}, {"year": 2022, "title": "USHG 交棒", "detail": "奇普·韦德出任集团首席执行官。", "refs": ["S28"]}, {"year": 2024, "title": "Shake Shack 更换首席执行官", "detail": "5 月 20 日，罗布·林奇接替兰迪·加鲁蒂。", "refs": ["S29"]}, {"year": 2025, "title": "659 家店", "detail": "截至 12 月 31 日，直营 373 家，许可经营 286 家。", "refs": ["S26"]}, {"year": 2026, "title": "738 家店", "detail": "截至 9 月 30 日，直营 427 家，许可经营 311 家。这里是第三季末快照。", "refs": ["S27"]}]}}, {"id": "001-account", "label": "经营数据", "anchor": "#account", "entity": "Shake Shack Inc.", "unit": "千美元，除非另注", "fy2025": {"date": "2025-12-31", "weeks": 53, "unit": "千美元", "shackSales": 1391166, "licenseRevenue": 54140, "revenue": 1445306, "systemwideSalesMillionsUSD": 2228.8, "restaurantProfit": 314450, "restaurantMarginPct": 22.6, "operatingIncome": 62508, "operatingMarginPct": 4.32, "netIncome": 49706, "nonControllingInterest": 3981, "netIncomeAttributable": 45725, "companyAuvMillionsUSD": 4.0, "per100": [{"key": "foodAndPaper", "label": "食材与纸品", "amount": 396714, "per100": 28.5}, {"key": "labor", "label": "人工及相关费用", "amount": 360693, "per100": 25.9}, {"key": "other", "label": "其他运营开支", "amount": 212677, "per100": 15.3}, {"key": "occupancy", "label": "场地及相关开支", "amount": 106632, "per100": 7.7}, {"key": "restaurantProfit", "label": "餐厅层面利润", "amount": 314450, "per100": 22.6}], "bridge": [{"key": "restaurantProfit", "label": "餐厅层面利润", "amount": 314450}, {"key": "licenseRevenue", "label": "许可收入", "amount": 54140}, {"key": "administration", "label": "一般及行政开支", "amount": -176233}, {"key": "depreciation", "label": "折旧及摊销", "amount": -106600}, {"key": "preOpening", "label": "开业前费用", "amount": -18001}, {"key": "impairmentsDisposalClosures", "label": "减值、资产处置及关店", "amount": -5248}], "comparableStores": 278, "sameStoreGrowthPct": 2.3, "priceMixPct": 3.1, "trafficPct": -0.8, "newGeneralManagersPromotedInternallyPct": 61, "newAreaDirectorsPromotedInternallyPct": 63, "promotedEmployees": 3720, "refs": ["S26"]}, "comparison": [{"period": "2025 财年", "weeks": 52, "stores": 278, "salesPct": 2.3, "priceMixPct": 3.1, "trafficPct": -0.8, "refs": ["S26"]}, {"period": "2026 财年前 39 周", "weeks": 39, "stores": 304, "salesPct": 3.5, "priceMixPct": 2.1, "trafficPct": 1.4, "refs": ["S27"]}], "note": "per100 以 2025 年全部直营店销售额为分母，保留一位小数。餐厅层面利润为公司定义的非 GAAP 指标。bridge 为带正负号的千美元，合计为营业利润，营业利润率分母是公司总收入。systemwideSalesMillionsUSD 和 companyAuvMillionsUSD 按年报披露精度，单位百万美元。对比数据均为各自同期同比，2025 年同店口径排除第 53 周，至少开满 24 个完整财月的直营店进入可比组。", "stores": [{"date": "2013-12-25", "company": 21, "licensed": 19, "total": 40, "refs": ["S25"]}, {"date": "2014-12-31", "company": 31, "licensed": 32, "total": 63, "refs": ["S25"]}, {"date": "2015-12-30", "company": 44, "licensed": 40, "total": 84, "refs": ["S25"]}, {"date": "2020-12-30", "company": 183, "licensed": 128, "total": 311, "refs": ["S30"]}, {"date": "2022-12-28", "company": 254, "licensed": 182, "total": 436, "refs": ["S37"]}, {"date": "2023-12-27", "company": 295, "licensed": 223, "total": 518, "refs": ["S37"]}, {"date": "2024-12-25", "company": 329, "licensed": 250, "total": 579, "refs": ["S38"]}, {"date": "2025-12-31", "company": 373, "licensed": 286, "total": 659, "refs": ["S26"]}, {"date": "2026-09-30", "company": 427, "licensed": 311, "total": 738, "refs": ["S27"]}], "storesNote": "全球门店，直营与许可经营之和。只选披露时点，间隔不等。2020 年末含 19 家暂时停业门店。2026 年为第三季末快照。不可当作 USHG 集团门店数。"}, {"id": "001-cases", "label": "经营案例", "anchor": "#study", "items": [{"anchor": "#study", "title": "半份三文鱼和一张取物牌", "brief": "经理把吃了一半理解为还能接受。客人忙于照顾同桌。2018 年和 2023 年讲述的收餐细节不同，取物牌依较晚的口述。", "refs": ["S07", "S08"]}, {"anchor": "#listen3", "title": "三千个空餐盒", "brief": "楼上有补贴餐厅。回忆中的午市增长同时伴随多项改动，无法分摊给单一措施。", "refs": ["S05"]}, {"anchor": "#ask4", "title": "热狗车的三个夏天", "brief": "顾客主动盼着再来帮助判断需求，但不能替代人手和成本测算。", "refs": ["S07", "S15", "S16", "S20"]}, {"anchor": "#ideas", "title": "波纹薯条回归", "brief": "把刚出锅的味道与外带到达时的体验分开看。聚会订单来自加鲁蒂回忆，球场试吃为栏目提议。", "refs": ["S35", "S36"]}, {"anchor": "#ideas", "title": "免小费试验", "brief": "资深前厅离开比例来自当事人估计，样本与时段受限，不能推断全员年度流失。", "refs": ["S33", "S34"]}]}, {"id": "001-talk", "label": "访谈七问", "anchor": "#talk", "method": "据五次访谈原意转述，旁读归本栏。保留问题出处，避免将转述写成逐字引语。", "items": [{"anchor": "#ask1", "title": "你答应过自己只开一家店，后来为什么改了主意？", "brief": "霍夫曼追问扩张。父亲的经历与下一家店的风险，分开找证据。", "refs": ["S08"]}, {"anchor": "#ask2", "title": "有的人做了二十年，年年重复同一个错误。你所说的学会这门生意，究竟学些什么？", "brief": "费里斯问经验。每晚看翌日订位和当天的服务记录，给准备留时间。", "refs": ["S04"]}, {"anchor": "#ask3", "title": "收到不方便答应的邀请，你回绝的方式这些年变了吗？", "brief": "费里斯问婉拒。把几个月后的邀请放到今晚，重估真正愿付的时间。", "refs": ["S04"]}, {"anchor": "#ask4", "title": "你们怎么会做起 Shake Shack？一路做大，学到了什么？", "brief": "艾伦问热狗车。记得客人的口味和把班排得起，两件事都要做。", "refs": ["S07", "S10"]}, {"anchor": "#ask5", "title": "还没有名气的时候，你怎么向员工解释自己想建一家怎样的餐厅？", "brief": "格兰特问文化。把随口请人帮忙的事，像写食谱一样讲清楚。", "refs": ["S11"]}, {"anchor": "#ask6", "title": "还有什么事情你自己也不知道，希望现场的研究者去弄明白？", "brief": "格兰特问未知。面试聊得投缘，可能因为面试官太会照顾人。", "refs": ["S11"]}, {"anchor": "#ask7", "title": "巡店时看见问题，你会怎么纠正？", "brief": "比尔德问纠错。危险或可能当场失去顾客时直接介入。判断何时出手，也要区分门店的汇报关系。", "refs": ["S12"]}]}, {"id": "001-senra", "label": "森拉读书", "anchor": "#senra", "program": "Founders", "host": "大卫·森拉（David Senra）", "episode": 20, "date": "2018-02-06", "book": "Setting the Table", "method": "按官方提要、书目、原著节选和第三方文字记录定位。时段为约数，节目为选读与评论，访谈另有来源。", "refs": ["S13", "S05", "S14", "S03"], "items": [{"anchor": "#listen1", "title": "第 7 至 17 分钟　为什么刚讲到择业，就往回翻书", "brief": "把父亲发现好店的兴致与外祖父挑人的眼光并看。", "refs": ["S05", "S03"]}, {"anchor": "#listen2", "title": "第 17 至 22 分钟　查一查，十年后他还这么说吗", "brief": "找后来谈话检验原书，再读请主厨和争取租约转让权。", "refs": ["S05"]}, {"anchor": "#listen3", "title": "第 23 至 31 分钟　为什么一次很快收手，一次却连做三个夏天", "brief": "午餐盒与连续三个夏天的热狗车。比较谁提出再来一次是本栏延伸。", "refs": ["S05", "S07", "S15", "S16"]}, {"anchor": "#listen4", "title": "第 33 至 38 分钟　吃遍汉堡店以后，还得回自己的厨房", "brief": "到别处尝过之后，回自己的厨房反复试做。", "refs": ["S05"]}, {"anchor": "#listen5", "title": "第 38 分钟至结尾　把一杯酒放下的人", "brief": "马库斯劝迈耶正视错误。森拉循名字找到了下一本书。", "refs": ["S05"]}]}, {"id": "001-ideas", "label": "经营思想", "anchor": "#ideas", "status": "以下均为本栏候选判断，尚待检验。", "items": [{"title": "给客人一个下次来的由头", "action": "拿掉促销和购买入口，看还剩什么具体的再访理由。", "reconsider": "没人为活动腾出时间，先问是否选错了场合。", "refs": ["S32"]}, {"title": "把好脾气和好手艺分开考", "action": "把独立完成与协作交接分开观察。", "reconsider": "换情境就无法完成，说明一次看起来顺利的试工还不够。", "refs": ["S04", "S12", "S26"]}, {"title": "改工资以前，先摊开两张工资单", "action": "同一排班下，分别算前厅与后厨改制后的收入。", "reconsider": "总额改善却有人在最忙时少拿，重看分配和补偿。", "refs": ["S18", "S33", "S34"]}, {"title": "把薯条带到球场，再尝一次", "action": "按顾客拿到手时的条件复验产品。", "reconsider": "出锅好吃、到手走样，重看产品与交付。", "refs": ["S35", "S36"]}], "introduction": {"title": "员工排在第一，谁来值最后一班？", "brief": "迈耶把员工、客人、所在社区、供应商、投资人依次排开。迟到的订位单为栏目虚构练习。", "refs": ["S07", "S11"]}}, {"id": "001-field", "label": "实践与复盘", "anchor": "#field", "mode": "栏目虚构的面包课。两班各十人，分别有六人和一人发回复烤照片。发照片的人数不等于复烤人数。尚无真实试验结果。", "steps": [{"when": "今天 15 分钟", "action": "两人轮换，在决定前停住，说出还缺的信息。"}, {"when": "未来 7 天", "action": "匿名记下改变判断的事实，无例留空，不考核次数。"}, {"when": "第 30 天", "action": "换题检查能否允许改口、接受拒绝。原办法足够就撤掉新增表格。"}], "limits": "健康教育不据课堂表现判断健康，不为练习发起联络。", "reflection": {"anchor": "#note", "title": "没有你在场的那一桌", "brief": "遇到根据新情况改变讲义的新讲师，准备先跟他说什么？手记内容不入索引。", "refs": []}}, {"id": "001-sources", "label": "出处与证据", "anchor": "#sources", "count": 38, "items": [{"id": "S01", "name": "Auris · 迈耶访谈上篇", "url": "https://www.auris.io/resources/entrepreneurs-studio/podcast/s02-e01-danny-meyer-part-1/", "evidence": ["迈耶谈童年", "克里斯·艾伦访谈上篇", "儿时的旅行日记", "迈耶谈早年职业", "晚餐与考试", "从选课到第一份餐厅工作", "楼梯上的相遇", "迈耶口述", "开店回忆"]}, {"id": "S02", "name": "USHG · 创办人简介", "url": "https://www.ushg.com/danny-meyer", "evidence": ["联合广场餐饮集团人物志", "开业年份与年龄"]}, {"id": "S03", "name": "《Setting the Table》开篇节选", "url": "https://cincinnatistate.ecampus.com/setting-table-meyer-danny/bk/9780060742751", "evidence": ["《Setting the Table》开篇节选", "迈耶原著开篇"]}, {"id": "S04", "name": "Tim Ferriss · 第 665 期访谈文字稿", "url": "https://tim.blog/2023/04/10/danny-meyer-transcript/", "evidence": ["蒂姆·费里斯访谈开场", "The Tim Ferriss Show 第 665 期", "费里斯与迈耶谈拒绝，2023 年 4 月", "迈耶长谈"]}, {"id": "S05", "name": "Podscripts · Founders 第 20 期第三方转录", "url": "https://podscripts.co/podcasts/founders/20-danny-meyer-the-transforming-power-of-hospitality-in-business", "evidence": ["森拉选读，约第 4 至 6 分钟", "第三方英文转录", "第 20 期前段", "节目约第 17 分钟", "选读原书，约第 18 至 22 分钟", "节目约第 23 至 27 分钟", "森拉的重读感受，约第 34 分钟", "试做段落，约第 34 至 35 分钟", "迈耶书中回忆，节目约第 39 至 42 分钟", "森拉寻找下一本书，约第 39 分钟", "节目文字记录约第 24 至 27 分钟"]}, {"id": "S06", "name": "Common Reads · 比尔·格利著作节选", "url": "https://commonreads.com/book/?isbn=9780593799673", "evidence": ["比尔·格利著作节选"]}, {"id": "S07", "name": "Auris · 迈耶访谈下篇", "url": "https://www.auris.io/resources/entrepreneurs-studio/podcast/s02-e02-danny-meyer-part-2/", "evidence": ["迈耶谈父亲的缺席", "第二家店的由来", "迈耶回顾三项约定", "带取物牌细节的讲述", "访谈文字", "迈耶回忆邻居们的请求", "本人回忆"]}, {"id": "S08", "name": "Masters of Scale · 迈耶访谈", "url": "https://mastersofscale.com/danny-meyer-when-and-how-to-ignore-conventional-wisdom/", "evidence": ["里德·霍夫曼访谈", "两串钥匙的故事", "较早的讲述", "Masters of Scale 访谈"]}, {"id": "S09", "name": "格拉梅西酒馆 · 店史", "url": "https://www.gramercytavern.com/about/", "evidence": ["格拉梅西酒馆店史"]}, {"id": "S10", "name": "Apple Podcasts · 访谈下篇节目日期", "url": "https://podcasts.apple.com/ie/podcast/s2-e02-danny-meyer-p2-enlightened-hospitality/id1618798874?i=1000608372047", "evidence": ["节目日期"]}, {"id": "S11", "name": "TED · ReThinking 访谈文字稿", "url": "https://www.ted.com/podcasts/how-to-build-a-great-culture-transcript", "evidence": ["TED《ReThinking》文字稿", "格兰特与迈耶，2024 年 8 月"]}, {"id": "S12", "name": "HBR · IdeaCast 访谈", "url": "https://hbr.org/podcast/2026/09/a-leading-restaurateur-on-what-it-takes-to-scale-a-winning-culture", "evidence": ["《哈佛商业评论》IdeaCast 访谈", "《哈佛商业评论》访谈"]}, {"id": "S13", "name": "Founders · 第 20 期官方提要", "url": "https://www.founderspodcast.com/episodes/20-danny-meyer-the-transforming-power-of-hospitality-in-business", "evidence": ["节目官方提要"]}, {"id": "S14", "name": "Google Books · 原著书目", "url": "https://books.google.com/books?id=IFR9JZ8cyHsC", "evidence": ["原著书目"]}, {"id": "S15", "name": "纽约公共艺术基金 · 2001 年展览档案", "url": "https://www.publicartfund.org/exhibitions/view/target-art-in-the-park-2001/", "evidence": ["公共艺术基金展览档案"]}, {"id": "S16", "name": "麦迪逊广场公园 · 餐亭沿革", "url": "https://madisonsquarepark.org/park/park-guide/location/shake-shack/", "evidence": ["公园管理方店史"]}, {"id": "S17", "name": "strategy+business · 联合广场咖啡馆迁址", "url": "https://www.strategy-business.com/article/Danny-Meyers-Recipe-for-Success", "evidence": ["迁址始末"]}, {"id": "S18", "name": "USHG · 集团沿革与待客理念", "url": "https://www.ushg.com/about", "evidence": ["集团沿革", "集团经营理念"]}, {"id": "S19", "name": "SEC · 加鲁蒂交接公告所附迈耶回忆", "url": "https://www.sec.gov/Archives/edgar/data/1620533/000110465923125000/tm2332607d1_ex99-1.htm", "evidence": ["迈耶回忆", "迈耶谈加鲁蒂"]}, {"id": "S20", "name": "SEC · Shake Shack 招股书", "url": "https://www.sec.gov/Archives/edgar/data/1620533/000104746914010114/a2222577zs-1.htm", "evidence": ["招股书", "早期菜单"]}, {"id": "S21", "name": "Shake Shack · 品牌年表", "url": "https://shakeshack.com/sites/default/files/2023-06/ShakeShack_SFSG-Report-2023_Optimized_R2_0.pdf#page=5", "evidence": ["品牌年表"]}, {"id": "S22", "name": "Eater NY · EMP 交易报道", "url": "https://ny.eater.com/2011/10/4/6646419/danny-meyer-confirms-eleven-madison-park-sale", "evidence": ["交易确认"]}, {"id": "S23", "name": "Gastronomica · 主厨胡姆访谈", "url": "https://gastronomica.org/2012/05/06/interview-daniel-humm-eleven-madison-park/amp/", "evidence": ["胡姆访谈"]}, {"id": "S24", "name": "USHG · 迈耶在集团的职务", "url": "https://www.ushg.com/team/danny-meyer", "evidence": ["上市沿革", "迈耶职务"]}, {"id": "S25", "name": "SEC · 2015 财年年报", "url": "https://www.sec.gov/Archives/edgar/data/1620533/000162053316000187/shak-20151230_10k.htm", "evidence": ["2015 年报"]}, {"id": "S26", "name": "SEC · 2025 财年年报", "url": "https://www.sec.gov/Archives/edgar/data/1620533/000162053326000018/shak-20251231.htm", "evidence": ["2025 年报", "年报收入确认", "门店成本表", "单店与建设数据", "利润调节表与合并报表", "全年同店数据", "人才培养披露"]}, {"id": "S27", "name": "SEC · 2026 财年第三季报", "url": "https://www.sec.gov/Archives/edgar/data/1620533/000162053326000041/shak-20260930.htm", "evidence": ["2026 年三季报", "前三季同店数据"]}, {"id": "S28", "name": "USHG · 奇普·韦德履历", "url": "https://www.ushg.com/team/chip-wade", "evidence": ["韦德履历"]}, {"id": "S29", "name": "Shake Shack · 罗布·林奇接任公告", "url": "https://investor.shakeshack.com/press-releases/press-release-details/2024/Shake-Shack-Names-Rob-Lynch-as-Chief-Executive-Officer/default.aspx", "evidence": ["换帅公告"]}, {"id": "S30", "name": "SEC · 2020 财年年报", "url": "https://www.sec.gov/Archives/edgar/data/1620533/000162053321000027/shak-20201230.htm", "evidence": ["2020 年报"]}, {"id": "S31", "name": "SEC · 2024 财年年报", "url": "https://www.sec.gov/Archives/edgar/data/1620533/000162053325000016/shak-20241225.htm", "evidence": ["关店说明"]}, {"id": "S32", "name": "Eater NY · 联合广场咖啡馆四十周年", "url": "https://ny.eater.com/dining-out-in-ny/406012/union-square-cafe-40th-anniversary-manhattan-danny-meyer", "evidence": ["四十周年回访"]}, {"id": "S33", "name": "Eater NY · 免小费后的用工变动", "url": "https://ny.eater.com/2018/2/6/16978464/danny-meyer-tipping-staff-turnover", "evidence": ["当时的采访与口径说明"]}, {"id": "S34", "name": "Eater NY · 恢复小费", "url": "https://ny.eater.com/2020/7/20/21331797/danny-meyer-ushg-no-tipping-nyc-restaurants-outdoor-dining", "evidence": ["政策调整"]}, {"id": "S35", "name": "Fast Company · 加鲁蒂谈薯条试错", "url": "https://www.fastcompany.com/3047019/shake-shacks-french-fry-debacle-and-how-it-recovered-from-its-biggest-mistake", "evidence": ["薯条改版始末", "加鲁蒂回忆", "配方调整"]}, {"id": "S36", "name": "Eater NY · 波纹薯条回归", "url": "https://ny.eater.com/2014/8/8/6173399/shake-shack-ditches-fresh-cut-fries-that-no-one-liked", "evidence": ["恢复供应"]}, {"id": "S37", "name": "SEC · 2023 财年股东信", "url": "https://www.sec.gov/Archives/edgar/data/1620533/000162053324000009/a4q23shareholderletter.htm", "evidence": ["2023 财年股东信"]}, {"id": "S38", "name": "SEC · 2024 财年门店明细", "url": "https://www.sec.gov/Archives/edgar/data/1620533/000162053325000016/R10.htm", "evidence": ["2024 财年门店明细"]}]}];
+window.ASSETS=[{"id":"001-person","label":"人物","anchor":"#s2","method":"1901 — 1966　沃尔特·迪士尼","items":[{"title":"贴在别处的拍卖告示","brief":"离开小镇的那个孩子，后来成了坐在长椅上的父亲。","anchor":"#s2"},{"title":"从一卷样片到一座城","brief":"从画师、制片人到乐园的建造者，他亲手做的工作怎样变了？","anchor":"#s5"}]},{"id":"001-firm","label":"企业与交易","anchor":"#s6","method":"从下一部短片的归属，看到一座乐园的合作者。","items":[{"title":"留下来拍下一集的人","brief":"合同将要到期，角色归谁，画师还在吗？","anchor":"#s6"},{"title":"门还没开，节目先播了","brief":"电视台要每周的节目，乐园要在开门前见到观众。","anchor":"#s9"}]},{"id":"001-account","label":"经营数据","anchor":"#s10","method":"股本、垫款与银行贷款的风险不同，不能加总为投资收益。","items":[{"title":"五十万美元以外","brief":"ABC 在什么情况下要买下未偿票据？","anchor":"#s10"},{"title":"七百五十万美元怎样收回","brief":"股权售价和初始股本相除，漏掉了哪些现金流？","anchor":"#s10"}]},{"id":"001-cases","label":"经营案例","anchor":"#s1","method":"先选一个人去见，再看历史上发生了什么。","items":[{"title":"周一，你想先见谁？","brief":"工程师、电视网，还是制片人？","anchor":"#vote"},{"title":"多坐上去一个大人","brief":"改变同乘比例、座次和轮次，观察等待时间。教学模拟。","anchor":"#park"},{"title":"纽约的星期六，少了五分之一","brief":"另一座乐园遇到了意料之外的周末。","anchor":"#s13"}]},{"id":"001-talk","label":"访谈对读","anchor":"#s7","method":"根据公开访谈材料中文转述，可回到原始材料核对。","items":[{"title":"星期六的长椅","brief":"1963 年，迪士尼回忆陪两个女儿去游乐场的情景。","anchor":"#s7"},{"title":"电影交片以后，树还在长","brief":"约 1956 年，他谈到电影和乐园的不同。","anchor":"#s7"}]},{"id":"001-senra","label":"森拉读书","anchor":"#s8","method":"对读节目说明及部分第三方转写，未完整核听。","items":[{"title":"Founders 第 2 期","brief":"怎样理解失去角色权利的那次教训？","anchor":"#s8"},{"title":"Founders 第 158 期","brief":"乐园开张之前，谁在摸索怎样把人留下来？","anchor":"#s8"},{"title":"Founders 第 346 期","brief":"重读同一本传记，森拉把问题往前追到了车库。","anchor":"#s8"}]},{"id":"001-ideas","label":"经营思想","anchor":"#s15","method":"将创始人的愿望与具体的人、产品和劳动条件放在一起读。","items":[{"title":"把一秒钟交给另一个人","brief":"如何让画师看见重量？","anchor":"#s11"},{"title":"银幕背后的十二个小时","brief":"署名、工时和报酬，谁在承担好作品的代价？","anchor":"#s12"},{"title":"那张长椅，留不留？","brief":"先问问父亲，他想怎样过这个下午。","anchor":"#s15"}]},{"id":"001-field","label":"实践与复盘","anchor":"#s15","method":"用十五分钟观察一次。只记录现象，避免写入他人的身份信息。","steps":[{"when":"前五分钟","action":"看一次完整的服务。谁在参与，谁在旁边等？"},{"when":"再五分钟","action":"问等候的人，他想加入，还是想留一点自己的时间？"},{"when":"最后五分钟","action":"写下一个能试的小改动，以及什么结果会让你收回它。"}]},{"id":"001-sources","label":"出处与证据","anchor":"#s25","method":"资料编号沿用公开读本，点击各条可查阅原始出处。","items":[{"id":"01","name":"ABC 母公司 · 1955 年报","url":"https://westmb.org/L_Networks/ABC%20Annual%20Report%201955.pdf#page=22","brief":"印刷页 15、21，节目、投资及垫款。PDF 第 22 页"},{"id":"02","name":"ABC 母公司 · 1956 年报","url":"https://www.worldradiohistory.com/Archive-Station-Albums/Networks/ABC/ABC-American-Broadcasting-1956-Annual-Report.pdf#page=29","brief":"报表附注 A，贷款余额、质押范围及违约购入义务"},{"id":"03","name":"ABC 母公司 · 1960 年报","url":"https://www.worldradiohistory.com/Archive-Station-Albums/Networks/ABC/ABC-American-Broadcasting-1960-Annual-Report.pdf#page=29","brief":"经营回顾及附注，股权售价、现金与票据结清日"},{"id":"04","name":"迪士尼投资者资料 · 2004 年史表","url":"https://adisney.go.com/adownload/investorrelations/disney_fb04.pdf#page=69","brief":"1960 年 7 月 6 日回购记录，余股 34.5%"},{"id":"05","name":"迪士尼档案 · 票本的五个故事","url":"https://d23.com/e-ticket-memories-five-favorite-facts-about-ticket-books/","brief":"第 1 节，入场票、八项游乐券与开售日期"},{"id":"07","name":"《时代》 · 自由乐园告急","url":"https://time.com/archive/6832638/entertainment-trouble-in-freedomland/","brief":"1960 年同期报道，建设超支、周末客流和相邻旅馆"},{"id":"08","name":"纽约州交通厅 · 区域历史","url":"https://www.dot.ny.gov/portal/page/portal/content/delivery/region11/projects/X73127-Home/X73127-Repository/Bruckner-Hutch%20Project%20DDR-EA-D4f%20Appendix%20B.11%20-%20Contaminated%20Materials%20and%20Hazardous%20Substances.pdf#page=22","brief":"第 4 节，布朗克斯用地沿革及 1964 年关园记录"},{"id":"09","name":"好时社区档案 · 乐园的起源","url":"https://hersheyarchives.org/encyclopedia/hersheypark/","brief":"家庭野餐、小镇乐队与五美分电车"},{"id":"10","name":"迪士尼档案馆 · 沃尔特小传","url":"https://d23.com/about-walt-disney/","brief":"家庭与红十字会经历，长片首映日期及制作成本。"},{"id":"11","name":"家族博物馆 · 我一直爱火车","url":"https://www.waltdisney.org/blog/i-have-always-loved-trains","brief":"1965 年《铁路杂志》署名文开篇。注意馆方的代笔说明。"},{"id":"12","name":"PBS 美国经历 · 沃尔特·迪士尼","url":"https://www.pbs.org/wgbh/americanexperience/films/walt-disney/","brief":"文字稿检索 auction、Oswald、Ruthie Tompson、Sorrell、Bob Gurr。"},{"id":"13","name":"企鹅兰登 · 传记作者加布勒访谈","url":"https://www.penguinrandomhouse.com/books/57290/walt-disney-by-neal-gabler/9780679757474/","brief":"作者问答中的马塞林、童年与罗伊的财务角色。"},{"id":"14","name":"迪士尼档案 · 四页合同","url":"https://thewaltdisneycompany.com/news/disney100-anniversary-disney-contract/","brief":"1923 年 10 月 16 日爱丽丝系列签约记录及首尾页。"},{"id":"15","name":"迪士尼幻想工程 · 建园编年","url":"https://sites.disney.com/waltdisneyimagineering/our-story/","brief":"1953 年选址与赖曼画稿，1954 年电视首播，1955 年开园。"},{"id":"17","name":"家族博物馆 · 艺术的礼物","url":"https://www.waltdisney.org/blog/walt-disney-and-gift-art","brief":"格雷厄姆的动作分析课与工作室教学。"},{"id":"18","name":"家族博物馆 · 制片厂的转型期","url":"https://www.waltdisney.org/blog/ye-olden-days-no-more-walt-disney-studios-transition","brief":"1932 年厂内设课与短片技术实验。"},{"id":"19","name":"家族博物馆 · 比尔·贾斯蒂斯口述","url":"https://www.waltdisney.org/blog/thanks-and-appreciation-swell-job-remembering-bill-justice","brief":"1937 年入班、录用、学习补画与参加长片制作。"},{"id":"20","name":"美国动画工会 · 1941 年的罢工","url":"https://animationguild.org/about-the-guild/disney-strike-1941/","brief":"汤姆·西托编写，涉及巴比特、利润分享和罢工五周的说法。"},{"id":"21","name":"美国国家公园管理局 · 美国劳工史","url":"https://www.nps.gov/articles/000/upload/Labor_History_in_US-Theme_Study-Final-revised.pdf#page=294","brief":"第 294 页，薪级、署名、巨龙道具与九周纠察。"},{"id":"22","name":"家族博物馆 · 发行商与选择权","url":"https://www.waltdisney.org/blog/mickeys-follies-walts-distribution-deals-defeats-and-decisions","brief":"六部短片款项、戴维斯一家、幸运兔、电视权及博伟发行。"},{"id":"24","name":"家族博物馆 · 沃尔特生平年表","url":"https://www.waltdisney.org/sites/default/files/Walt_Disney_Timeline.pdf_2014.pdf","brief":"1901 至 1966 年，早年美术工作、转型、二战、世博会与晚年。"},{"id":"25","name":"迪士尼百科 · 沃尔特·伊莱亚斯·迪士尼","url":"https://d23.com/a-to-z/disney-walter-elias/","brief":"逝世前的未来社区计划及家庭资料。"},{"id":"26","name":"加州迪士尼乐园 · 美国小镇大街","url":"https://disneyland.disney.go.com/destinations/disneyland/parks/main-street-usa/","brief":"对照入口街道的铁路与百货商店。"},{"id":"27","name":"好时社区档案 · 五美分的旅程","url":"https://hersheyarchives.org/encyclopedia/the-nickel-ride-hersheys-trolley-system/","brief":"牛奶、通勤、观光与车费补贴"},{"id":"30","name":"CBC《望远镜》访谈影像索引","url":"https://www.dix-project.net/document/misc-broadcast_1963-09-25_walt-s-world","brief":"1963 年 9 月 25 日，弗莱彻·马克尔访迪士尼。DIX 索引附影像入口"},{"id":"31","name":"迪士尼谈父女出游和入园比例","url":"https://disneyandmore.blogspot.com/2019/07/its-disneyland-64th-anniversary.html","brief":"吉姆·科基斯提供的 CBC 访谈节录，前两问。本文据文字转述"},{"id":"32","name":"迪士尼谈一件永远做不完的作品","url":"https://www.waltdisney.org/blog/walts-own-words-plussing-disneyland","brief":"迪士尼家族博物馆，约 1956 年皮特·马丁访谈，交片和树木两段"},{"id":"35","name":"Founders 第 2 期 · 沃尔特·迪士尼","url":"https://www.founderspodcast.com/episodes/2-walt-disney","brief":"2016 年 10 月 10 日，官网节目和尼尔·加布勒传记书目"},{"id":"36","name":"第 2 期 · 第三方转写","url":"https://podscripts.co/podcasts/founders/2-walt-disney","brief":"Podscripts 约 01:10、17:23 至 18:58、50:00，留意口述中的犹疑"},{"id":"38","name":"Founders 第 158 期 · 迪士尼乐园","url":"https://www.founderspodcast.com/episodes/158-walt-disney-disneyland","brief":"2020 年 12 月 14 日，官方提要 38:48、47:32，流程与组织"},{"id":"40","name":"Founders 第 346 期 · 迪士尼如何成就自己","url":"https://www.founderspodcast.com/episodes/346-how-walt-disney-built-himself","brief":"2024 年 4 月 22 日，官网说明重读加布勒的迪士尼传"},{"id":"41","name":"第 346 期 · 第三方转写","url":"https://podscripts.co/podcasts/founders/346-how-walt-disney-built-himself","brief":"Podscripts 约 01:26 至 02:46、25:19 至 26:34，重读与车库里的动画"},{"id":"42","name":"Founders 第 347 期 · 怎样建成乐园","url":"https://www.founderspodcast.com/episodes/347-how-walt-disney-built-his-greatest-creation-disneyland","brief":"2024 年 4 月 29 日，官方提要 13:00、54:00，斯诺的乐园史"},{"id":"43","name":"第 347 期 · 第三方转写","url":"https://podscripts.co/podcasts/founders/347-how-walt-disney-built-his-greatest-creation-disneyland","brief":"Podscripts 约 06:38、13:21 至 14:46、52:04 至 55:40，重读、电视与培训"}]}];
 ;
 /* Local public pages. Source: ColumnPages.jsx, VisionPage.jsx, SiteShell.jsx and public service-entries.js. */
 ;(() => {
@@ -926,7 +926,7 @@ window.extraPage=key=>Object.hasOwn(pages,key)?css+'<div class="extra wrap x-'+k
   "/edition-31/media/images/shenti.jpg": "/edition-31/art/thumb/album-shenti.webp",
   "/edition-31/media/images/shixu.jpg": "/edition-31/art/thumb/album-shixu.webp",
   "/edition-31/media/images/xiangsheng.jpg": "/edition-31/art/thumb/album-xiangsheng.webp",
-  "/edition-31/art/meyer.webp": "/edition-31/art/thumb/portrait-meyer.webp"
+  "/founders/assets/001-walt-disney/cover.jpg": "/founders/assets/001-walt-disney/cover.jpg"
 }
  window.thumb31=function thumb31(src){
   if(typeof src!=="string")return src
@@ -943,7 +943,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const icon=(k,size=20)=>`<svg aria-hidden="true" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">${ICONS[k]||''}</svg>`
 let owner=false, books=HHQBOOKS,articles=HHQESSAYS.filter(x=>x.kind==='文章'),poems=HHQESSAYS.filter(x=>x.kind==='诗歌'), news=HHQNEWS[0], albums=HHQALBUMS, tracks=albums.flatMap(a=>a.tracks.map(t=>({...t,a})))
 const pad=i=>String(i).padStart(2,'0'), dateOf=(date=new Date())=>date.toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'}),today=dateOf()
-const pub='/founders/001-danny-meyer.html', mine=()=>'/account/founders/', site='https://www.hehuaqing.com'
+const pub='/founders/001-walt-disney.html', mine=()=>'/account/founders/', site='https://www.hehuaqing.com'
 const sectionNames={home:'首页',calendar:'每日一页',books:'著作',essays:'文章',poems:'诗歌',music:'音乐',morning:'创始人晨读',world:'世界晨报',research:'经营研究',courses:'课程',health:'健康服务',vision:'愿景',about:'关于我',contact:'联系',account:'账号',team:'团队',study:'我的书房',private:'私人晨读',design:'首页风格'}
 const main=$('#main'),box=$('#box'),audio=$('#audio'),head=$('#mast'),end=$('#end')
 const keyPrefix=owner?'hq31ed.owner.':'hq31ed.guest.'
@@ -979,16 +979,16 @@ function home(version){
  let actions=`<div class="actions">${link('#world','世界晨报','world','btn')}${link('#morning','创始人晨读','sunrise','btn line')}</div>`
  let listen=`<button class="hear" data-play="shixu-01"><i>${icon('player-play',16)}</i><span>听一曲《立春》</span></button>`
  let hero=`<div class="land"><div class="wrap"><div class="greet"><div class="timemark">${icon('sunrise',21)}${date}</div><h1>来坐一会儿<span>。</span></h1><p>读一篇文字，听一段音乐。<br>把这一刻，留给自己。</p>${actions}</div>${listen}</div></div>`
- if(d==='journal')hero=`<div class="wrap journal"><div>${kicker('何华清的创始人晨读　／　第一期')}<h1>谁说她想把<br>那半份鱼带回家？</h1><p>丹尼·迈耶　·　服务与判断</p>${actions}${link('/founders/','读最新一期')}</div><img src="/edition-31/art/meyer.webp" alt="丹尼·迈耶插画"></div>`
+ if(d==='journal')hero=`<div class="wrap journal"><div>${kicker('何华清的创始人晨读　／　第一期')}<h1>长椅上的父亲</h1><p>沃尔特·迪士尼　·　家庭体验与经营选择</p>${actions}${link('/founders/','读最新一期')}</div><img src="/founders/assets/001-walt-disney/cover.jpg" alt="长椅上的父亲 · 情境插画"></div>`
  if(d==='night')hero=`<div class="nocturne"><div class="wrap"><img src="${albums[0].cover}" alt="《时序》专辑封面"><div>${kicker('声音里的二十四节气')}<h1>时序</h1><p>${albums[0].tracks[0].desc}</p>${listen}${actions}</div></div></div>`
  const cont=read('recent',[])[0]
- return `${d==='boat'?boatHero31():hero}${three31()}<div class="wrap">${current31()}<section class="firstread"><div>${titleRow('创始人晨读','/founders/','读最新一期')}<div class="story"><a href="#morning" class="portrait"><img src="${thumb31('/edition-31/art/meyer.webp')}" alt="丹尼·迈耶插画"></a><div>${kicker('第 001 期　／　丹尼·迈耶')}<a href="#morning"><h2>${owner?'两串钥匙':'半份鱼的故事'}</h2></a><p>${owner?'她想把那半份鱼带回家吗？':'她没说一句话。谁替她做了决定？'}</p><div class="actions">${owner?link(mine(),'读私人版'):''}${link('#morning','进入晨读')}</div></div></div></div><div>${titleRow('世界晨报','/morning/','读最新一期')}<div class="topnews">${kicker(news.date.replaceAll('-',' . ')+'　／　'+news.sections[0].group)}<a href="${W31.href(news,0)}"><h3>${esc(news.title)}</h3></a>${link(W31.href(news,1),news.sections[1].title)}</div></div></section>${dailyPromo31()}
+ return `${d==='boat'?boatHero31():hero}${three31()}<div class="wrap">${current31()}<section class="firstread"><div>${titleRow('创始人晨读','/founders/','读最新一期')}<div class="story"><a href="/founders/001-walt-disney.html" class="portrait"><img src="${thumb31('/founders/assets/001-walt-disney/cover.jpg')}" alt="长椅上的父亲 · 情境插画"></a><div>${kicker('第 001 期　／　沃尔特·迪士尼')}<a href="/founders/001-walt-disney.html"><h2>长椅上的父亲</h2></a><p>女儿们在转，父亲在等。能不能有个地方，让一家人一起玩？</p><div class="actions">${owner?link(mine(),'读私人版'):''}${link('#morning','进入晨读')}</div></div></div></div><div>${titleRow('世界晨报','/morning/','读最新一期')}<div class="topnews">${kicker(news.date.replaceAll('-',' . ')+'　／　'+news.sections[0].group)}<a href="${W31.href(news,0)}"><h3>${esc(news.title)}</h3></a>${link(W31.href(news,1),news.sections[1].title)}</div></div></section>${dailyPromo31()}
  <section class="block">${calendar31.shelf()}<div class="shelf">${[villageV5,books[9],books[5],books[2],books[1]].map(cover).join('')}</div></section>
  <section class="block two"><div>${titleRow('写给日常','#essays','文章')} ${[0,14,35].map(i=>essayCard(articles[i])).join('')}</div><div>${titleRow('留一段声音','#music','全部专辑')}${albums.map(a=>albumCard(a)).join('')}</div></section>
  <div class="crosslinks">${[['poems','读一首诗'],['courses','走进课堂'],['health','健康服务'],['about','认识何华清']].map(([k,t])=>link('#'+k,t)).join('')}</div></div>`
 }
 function directions(){
- return page('首页风格','四种相遇','同一间书房，四个开始。选择后会记住这台设备的首页。',`<div class="designs themes31">${[['boat','一叶，一页','/edition-31/art/boat31.jpg','点一下水面，随机遇见著作、文章或诗歌。'],['ink','湖上书房','/edition-31/art/lake.jpg','先坐下，再决定今天读什么。'],['journal','人物特写','/edition-31/art/meyer.webp','从一个有悬念的问题，走进创始人的选择。'],['night','一曲开场',albums[0].cover,'把封面交给音乐，适合在晚间打开。']].map(([k,t,img,desc])=>`<a href="#home/${k}"><img src="${img}" alt=""><h2>${t}${read('view31','boat')===k?'　✓':''}</h2><p>${desc}</p>${icon('arrow-narrow-right',30)}</a>`).join('')}</div>`)
+ return page('首页风格','四种相遇','同一间书房，四个开始。选择后会记住这台设备的首页。',`<div class="designs themes31">${[['boat','一叶，一页','/edition-31/art/boat31.jpg','点一下水面，随机遇见著作、文章或诗歌。'],['ink','湖上书房','/edition-31/art/lake.jpg','先坐下，再决定今天读什么。'],['journal','人物特写','/founders/assets/001-walt-disney/cover.jpg','从一个有悬念的问题，走进创始人的选择。'],['night','一曲开场',albums[0].cover,'把封面交给音乐，适合在晚间打开。']].map(([k,t,img,desc])=>`<a href="#home/${k}"><img src="${img}" alt=""><h2>${t}${read('view31','boat')===k?'　✓':''}</h2><p>${desc}</p>${icon('arrow-narrow-right',30)}</a>`).join('')}</div>`)
 }
 
 
@@ -1585,11 +1585,11 @@ function speak(){
 
 ;
 
-const modes=[['brief','晨读精华','时间短，先读三节'],['full','完整读本','从开篇读到第十章'],['partner','假如他是我的合伙人','从合伙人的追问开始'],['team','团队带教','带一道题去现场']]
+const modes=[['brief','晨读精华','时间短，先读三节'],['full','完整读本','从开篇读到研究档案'],['partner','假如他是我的合伙人','从合伙人的追问开始'],['team','团队带教','带一道题去现场']]
 const gates=()=>owner?`<div class="modes">${modes.map(([k,t,d],i)=>`<a href="${mine(k)}"><small>0${i+1}　${icon('arrow-narrow-right',18)}</small><h3>${t}</h3><p>${d}</p></a>`).join('')}</div>`:''
-const gate=()=>`<div class="gate">${kicker('仅限本人或获授权的账号')}<h2>私人晨读</h2><p>登录并验证账号权限后，方可阅读私人内容。</p><div class="actions">${link(site+'/account/founders/','到官网登录','external-link','btn')}${link(pub+'#resume','读公开版')+link('#study','返回我的书房')}</div></div>`
+const gate=()=>`<div class="gate">${kicker('仅限本人或获授权的账号')}<h2>私人晨读</h2><p>登录并验证账号权限后，方可阅读私人内容。</p><div class="actions">${link(site+'/account/founders/','到官网登录','external-link','btn')}${link(pub,'读公开版')+link('#study','返回我的书房')}</div></div>`
 function morning(){
- return page('每个清晨','创始人晨读','',`<div class="feature"><img src="/edition-31/art/meyer.webp" alt="丹尼·迈耶"><div>${kicker('创始人晨读　／　001　　2026.12.13')}<h2>丹尼·迈耶</h2><p class="lead">客人没有开口的时候，应该先问一句，还是替她把事办好？</p><div class="actions">${owner?link(mine(),'私人晨读','arrow-narrow-right','btn')+link(pub,'读公开版','book','btn line'):link('/founders/','读公开版','book','btn')+link(mine(),'私人晨读','lock','btn line')}</div>${link('#research','查访谈、账本与出处')}</div></div>${gates()}<section class="block two"><div>${titleRow('公开晨读','#research','研究索引')}${cardRow(pub,'谁说她想把那半份鱼带回家？','创始人晨读　／　服务与判断')}${cardRow('#world',news.title,'世界晨报　／　'+news.date)}</div><div>${titleRow('回到自己的问题','#study','我的书房')}${cardRow('#study/week','本周专题','周复盘','从这一周的摘录里找一句值得再想的话。')}${cardRow('#study/month','本月经营手记','月沉淀','把经得起检验的判断留下，也记下反例。')}</div></section>`)
+ return page('每个清晨','创始人晨读','',`<div class="feature"><img style="object-position:50% 68%" src="/founders/assets/001-walt-disney/cover.jpg" alt="沃尔特·迪士尼"><div>${kicker('创始人晨读　／　001　　2026.12.14')}<h2>沃尔特·迪士尼</h2><p class="lead" style="text-wrap:balance">女儿们在转，父亲在等。能不能有个地方，让一家人一起玩？</p><div class="actions">${owner?link(mine(),'私人晨读','arrow-narrow-right','btn')+link(pub,'读公开版','book','btn line'):link(pub,'读公开版','book','btn')+link(mine(),'私人晨读','lock','btn line')}</div>${link('#research','查访谈、账本与出处')}</div></div>${gates()}<section class="block two"><div>${titleRow('公开晨读','#research','研究索引')}${cardRow(pub,'长椅上的父亲','创始人晨读　／　家庭体验与经营选择')}${cardRow('#world',news.title,'世界晨报　／　'+news.date)}</div><div>${titleRow('回到自己的问题','#study','我的书房')}${cardRow('#study/week','本周专题','周复盘','从这一周的摘录里找一句值得再想的话。')}${cardRow('#study/month','本月经营手记','月沉淀','把经得起检验的判断留下，也记下反例。')}</div></section>`)
 }
 function world(){
  const last=read('last.news',null)
@@ -1599,19 +1599,28 @@ const assetItems=a=>a.items||a.threads||a.entities||a.steps||[]
 function research(which){
  let idx=ASSETS.findIndex(x=>x.id===which)
  if(idx<0)idx=0
- const a=ASSETS[idx],fy=a.fy2025
- return page('第 001 期　／　丹尼·迈耶','经营研究','',`<div class="research"><nav>${ASSETS.map((x,i)=>`<a href="#research/${x.id}" aria-current="${idx===i}"><small>${pad(i+1)}</small>${esc(x.label)}</a>`).join('')}</nav><div>${titleRow(a.label,pub+a.anchor,'读完整章节')}${a.method?`<p class="lead">${esc(a.method)}</p>`:''}
- ${fy?`<h3>Shake Shack · 2025 财年</h3><p>截至 ${fy.date} 的 ${fy.weeks} 周，单位为千美元。</p><div class="stats">${[['公司总收入',fy.revenue],['营业利润',fy.operatingIncome],['归属公司净利润',fy.netIncomeAttributable]].map(([k,v])=>`<div><small>${k}</small><h2>${v.toLocaleString()}</h2></div>`).join('')}</div><h3>全球门店变化</h3><p>直营与授权门店合计，按各报告期末统计。</p>${a.stores.map(s=>`<div class="bar"><small>${s.date}</small><div><i style="width:${s.total/7.38}%"></i></div><span>${s.total}</span></div>`).join('')}${link(pub+'#sources','对照财报出处')}`:''}
+ const a=ASSETS[idx]
+ return page('第 001 期　／　沃尔特·迪士尼','经营研究','',`<div class="research"><nav>${ASSETS.map((x,i)=>`<a href="#research/${x.id}" aria-current="${idx===i}"><small>${pad(i+1)}</small>${esc(x.label)}</a>`).join('')}</nav><div>${titleRow(a.label,pub+a.anchor,'读完整章节')}${a.method?`<p class="lead">${esc(a.method)}</p>`:''}
  ${assetItems(a).map(x=>cardRow(x.url||pub+(x.anchor||a.anchor),x.title||x.name||x.when,x.refs?.join('　')||x.id||'',(x.brief||x.scope||x.action||x.evidence?.join(' · ')||'')+(x.reconsider?'　'+x.reconsider:''),x.url?'external-link':'chevron-right')).join('')}${idx===7?link('#study/action','记下我的试行','pencil','btn'):''}</div></div>`)
 }
 const snap=()=>null
-const pubClips=()=>read('hhq31ed.guest.founders.clips.001-danny-meyer',[],true)
+const f3key='hhq.founders.v3.001-walt-disney.public.'
+function f3value(key){try{return localStorage.getItem(f3key+key)||''}catch{return ''}}
+function f3resume(){
+ const place=f3value('place')
+ return /^s(?:1|2|[5-9]|1[0-3]|15|25)$/.test(place)?pub+'#'+place:''
+}
+function f3decisions(){
+ const d=read(f3key+'decisions',[],true)
+ return Array.isArray(d)?d.filter(n=>n&&typeof n.choice==='string'&&typeof n.why==='string'&&Number.isFinite(n.time)):[]
+}
+const pubClips=()=>read('hhq31ed.guest.founders.clips.001-walt-disney',[],true)
 function clipList(){
- const own=(snap()?.notes||[]).map(x=>({...x,href:mine(typeof x.href==='string'&&/^#?[\w-]+$/.test(x.href)?x.href.replace(/^#/,''):'resume'),title:'私人晨读 · 两串钥匙'}))
+ const own=(snap()?.notes||[]).map(x=>({...x,href:mine(typeof x.href==='string'&&/^#?[\w-]+$/.test(x.href)?x.href.replace(/^#/,''):'resume'),title:'私人晨读 · 长椅上的父亲'}))
  const open=pubClips().map((x,i)=>({...x,href:pub+'#clipping-'+i}))
- const decisions=read('hhq31ed.guest.founders.decisions.001-danny-meyer',[],true)
- if(Array.isArray(decisions))decisions.forEach((x,i)=>open.push({title:'半份鱼 · 第 '+(i+1)+' 次判断',text:x.choice,note:x.why,time:x.time,href:pub+'#mine'}))
- const thoughts=read('hhq31ed.guest.founders.note.001-danny-meyer',[],true)
+ const decisions=f3decisions()
+ if(Array.isArray(decisions))decisions.forEach((x,i)=>open.push({title:'长椅上的父亲 · 第 '+(i+1)+' 次判断',text:x.choice,note:x.why,time:x.time,href:pub+'#vote'}))
+ const thoughts=read('hhq31ed.guest.founders.note.001-walt-disney',[],true)
  if(Array.isArray(thoughts)&&thoughts.some(Boolean))open.push({title:'公开晨读 · 本期手记',note:thoughts.filter(Boolean).join('\n'),href:pub+'#mine'})
  return [...read('notes',[]),...own,...open].sort((a,b)=>(b.time||0)-(a.time||0))
 }
@@ -1625,14 +1634,14 @@ function personal(what){
  const empty=`<p class="caption">${view==='fav'?'还没有收藏。':view==='notes'?'还没有摘录。':'还没有阅读记录。'}可以从这篇开始。</p>`+cardRow('#read/meng-zhong-deng/dream-001','菩萨的眼泪','梦中灯 · 试读','在正文旁点铅笔做摘录，点「收藏」留下整篇。')
  let html=''
  if(view==='recent'||view==='fav'){
- const p=read('hhq31ed.guest.founders.place.001-danny-meyer',null,true)
+ 
  if(view==='recent'&&listen)html+=`<div class="actions">${act('replay','续听《'+listen.title+'》','player-play','btn line')}</div>`
- let starred=false;try{starred=localStorage.getItem('hhq31ed.guest.founders.bookmark.001-danny-meyer')==='yes'}catch{}
- if(view==='fav'&&starred)html+=cardRow(pub+"#resume",'谁说她想把那半份鱼带回家？','公开晨读 · 001')
+ const starred=f3value('bookmark')==='yes'
+ if(view==='fav'&&starred)html+=cardRow(f3resume()||pub,'长椅上的父亲','公开晨读 · 001')
  html+=arr.map(x=>cardRow(x.href,x.title,x.desc)).join('')||(!html?empty:'')
  }else if(view==='notes')html=notes.length?allNotes(notes):empty
  else html=journal(view)
- const hero=owner?`<div class="deskhero"><div>${kicker('私人晨读　／　第 001 期')}<h2>两串钥匙</h2><p>丹尼·迈耶　·　服务与判断</p>${s?`<p class="resume">${esc(s.title)}　${Math.min(100,Math.round(s.percent||0))}%</p>`:''}<div class="actions">${link(mine(),s?'继续私人晨读':'打开私人晨读','arrow-narrow-right','btn')}${link(pub,'读公开版')}</div></div></div>${gates()}`:''
+ const hero=owner?`<div class="deskhero"><div>${kicker('私人晨读　／　第 001 期')}<h2>长椅上的父亲</h2><p>沃尔特·迪士尼　·　家庭体验与经营选择</p>${s?`<p class="resume">${esc(s.title)}　${Math.min(100,Math.round(s.percent||0))}%</p>`:''}<div class="actions">${link(mine(),s?'继续私人晨读':'打开私人晨读','arrow-narrow-right','btn')}${link(pub,'读公开版')}</div></div></div>${gates()}`:''
  return `<div class="wrap page"><div class="desktitle"><h1>我的书房</h1><small>${icon('lock',16)} 本机记录　<a href="/account/" style="text-decoration:underline;text-underline-offset:.25em">登录与账号</a></small></div>${deskhead31(last)}${hero}<div class="deskgrid"><div><nav class="filters" id="deskbar">${Object.entries(tabNames).map(([key,t])=>`<a href="#study/${key}" aria-current="${key===view}">${t}${key==='notes'?' '+notes.length:''}</a>`).join('')}</nav>${html}</div><aside><h3>书房目录</h3>${link(W31.mine,'我的晨报','external-link')}${act('catalog','作品总目','books')}${link('#research','经营研究 · 九类资料')}${link('#world','世界晨报')}${link('#books','我的书架')}${link('#account','官网账号','user')}<hr>${act('dump','导出本地记录','download')}${act('import','恢复本地备份','refresh')}<p class="caption">记录随当前浏览器保存。更换设备或清理缓存前，请先导出并妥善保管。</p></aside></div></div>`
 }
 function periodKey(v){
@@ -1657,8 +1666,8 @@ function ledger(){
  for(const e of HHQESSAYS)put('essay/'+e.id,e.kind,e.title,'#essay/'+e.id,e.url,'公开',e.part||e.topic)
  for(const a of albums)for(const t of a.tracks)put('track/'+t.id,'音乐',t.title,'#music/'+a.id,t.url,'公开',a.title)
  HHQNEWS.forEach(issue=>issue.sections.forEach((s,i)=>put('world/'+issue.date+'/'+W31.href(issue,i).split('/').at(-1),'世界晨报',s.title,W31.href(issue,i),issue.url,'公开',issue.date)))
- put('founders/001','创始人晨读','谁说她想把那半份鱼带回家？',pub,site+pub)
- for(const a of ASSETS)put('research/'+a.id,'研究',a.label,'#research/'+a.id,site+pub+a.anchor,'公开','丹尼·迈耶')
+ put('founders/001','创始人晨读','长椅上的父亲',pub,site+pub)
+ for(const a of ASSETS)put('research/'+a.id,'研究',a.label,'#research/'+a.id,site+pub+a.anchor,'公开','沃尔特·迪士尼')
  
  return rows
 }
@@ -2508,9 +2517,9 @@ window.mountStudio31=(k,a)=>{
 'use strict'
 const plusOrigin='hq31ed.owner.originPlus'
 function unifiedRecent(){
- const list=read('recent',[]).slice(),p=read('hhq31ed.guest.founders.place.001-danny-meyer',null,true),s=snap()
- if(p)list.push({href:pub+'#resume',title:'谁说她想把那半份鱼带回家？',desc:'公开晨读 · 001',time:p.time||0})
- if(owner&&s)list.push({href:mine(),title:'两串钥匙',desc:['私人晨读',s.title,Math.min(100,Math.round(s.percent||0))+'%'].filter(Boolean).join(' · '),time:s.time||0})
+ const list=read('recent',[]).slice(),p=f3resume(),s=snap()
+ if(p)list.push({href:p,title:'长椅上的父亲',desc:'公开晨读 · 001',time:Number(f3value('time'))||0})
+ if(owner&&s)list.push({href:mine(),title:'长椅上的父亲',desc:['私人晨读',s.title,Math.min(100,Math.round(s.percent||0))+'%'].filter(Boolean).join(' · '),time:s.time||0})
  return list.sort((a,b)=>(b.time||0)-(a.time||0))
 }
 function three31(){
@@ -2519,7 +2528,7 @@ function three31(){
 }
 function deskhead31(last){
  const rec=last[0]
- return `<section class="doorDesk" aria-label="书房常用入口"><div><small>世界晨报</small>${link(W31.mine,'我的晨报','external-link')}${link('/morning/','读最新一期')}<p>官网验证权限</p></div><div><small>创始人晨读</small>${link(mine(),'私人晨读',owner?'arrow-narrow-right':'lock')}${link('/founders/','读最新一期')}<p>${'账号验证权限'}</p></div><div><small>${rec?'接着上次读':'把想法留下来'}</small>${link(rec?.href||'#study/action',rec?.title||'记一次实践')}${link('#study/week','本周复盘')}<p>${rec?esc(rec.desc):'本机保存'}</p></div></section>`
+ return `<section class="doorDesk" aria-label="书房常用入口"><div><small>世界晨报</small>${link(W31.mine,'我的晨报','external-link')}${link('/morning/','读最新一期')}<p>官网验证权限</p></div><div><small>创始人晨读</small>${link(mine(),'私人晨读',owner?'arrow-narrow-right':'lock')}${link('/founders/','读最新一期')}<p>${link(pub,'001 · 沃尔特·迪士尼')}</p></div><div><small>${rec?'接着上次读':'把想法留下来'}</small>${link(rec?.href||'#study/action',rec?.title||'记一次实践')}${link('#study/week','本周复盘')}<p>${rec?esc(rec.desc):'本机保存'}</p></div></section>`
 }
 function boatHero31(){
  return `<section class="harbor" id="lake" aria-label="湖上书页"><canvas id="hills" aria-hidden="true"></canvas><canvas id="water" aria-hidden="true"></canvas>
@@ -3080,17 +3089,17 @@ function material(){
   const title=book?.title&&book.title!==n.title?book.title+' · '+str(n.title):str(n.title)
   add(kind,[h,n.anchor||'',n.text].join('|'),title,n.text,n.note,h,stamp(n.time),group,'note')
  }
- const ns='hhq31ed.'+(owner?'':'guest.')+'founders.',tag='.001-danny-meyer'
+ const ns='hhq31ed.'+(owner?'':'guest.')+'founders.',tag='.001-walt-disney'
  const get=k=>read(ns+k+tag,[],true)
- array(get('clips')).forEach((n,i)=>add('创始人晨读',[n.sid,n.i,n.text].join('|'),n.title||'半份鱼的故事',n.text,n.note,pub+'#clipping-'+i,stamp(n.time)))
- array(get('decisions')).forEach((n,i)=>add('创始人晨读',[n.time,n.choice,n.why].join('|'),'半份鱼 · 我的判断',n.choice,n.why,pub+'#mine',stamp(n.time)))
+ array(get('clips')).forEach((n,i)=>add('创始人晨读',[n.sid,n.i,n.text].join('|'),n.title||'长椅上的父亲',n.text,n.note,pub+'#clipping-'+i,stamp(n.time)))
+ f3decisions().forEach((n,i)=>add('创始人晨读',[n.time,n.choice,n.why].join('|'),'长椅上的父亲 · 我的判断',n.choice,n.why,pub+'#vote',stamp(n.time)))
  const thoughts=get('note')
- if(Array.isArray(thoughts))add('创始人晨读','founders:note','半份鱼 · 本期手记','',thoughts.map(str).filter(Boolean).join('\n'),pub+'#mine','')
+ if(Array.isArray(thoughts))add('创始人晨读','founders:note','长椅上的父亲 · 本期手记','',thoughts.map(str).filter(Boolean).join('\n'),pub+'#mine','')
  if(owner&&typeof snap==='function'){
   const snapshot=snap()
   for(const n of array(snapshot?.notes)){
    const dest=/^#?[\w-]+$/.test(str(n.href))?n.href.replace(/^#/,''):'resume'
-   add('私人晨读',dest+'|'+n.text,'两串钥匙',n.text,n.note,mine(dest),stamp(n.time))
+   add('私人晨读',dest+'|'+n.text,'长椅上的父亲',n.text,n.note,mine(dest),stamp(n.time))
   }
  }
  for(const issue of array(window.HHQNEWS)){
@@ -3345,8 +3354,6 @@ function editionMount(route){
   const heading=$('h2',feature)
   const title=document.createElement('a');title.href=front.getAttribute('href');title.textContent=heading.textContent
   heading.replaceChildren(title)
-  const card=$('.lead',feature)
-  card.innerHTML=esc(card.textContent).replace('应该先问一句，','<span class="ed-question">应该先问一句，</span>')
   top.querySelector('.eyebrow').innerText='人物与企业'
   top.insertAdjacentHTML('beforeend',link('#study','我的书房','book','more deskJump'))
   const modes=$('.modes',main)
@@ -3465,8 +3472,13 @@ const actionsMap={
  scope(s){searchMode=s;cap=50;results()},
  moreResults(){cap+=80;results()}
 }
-function allowed(k){return k.startsWith(keyPrefix)||k.startsWith('hhq31ed.guest.founders.')&&k.endsWith('.001-danny-meyer')}
+function allowed(k){return k.startsWith(keyPrefix)||/^hhq31ed\.guest\.founders\.[a-z]+\.\d{3,}-[a-z0-9-]+$/.test(k)||k.startsWith(f3key)&&['place','time','bookmark','decisions','size','color'].includes(k.slice(f3key.length))}
 function validRecord(k,v){
+ if(k.startsWith(f3key)){
+  const type=k.slice(f3key.length)
+  if(type==='decisions')return Array.isArray(JSON.parse(v))
+  return ({place:/^s\d+$/,time:/^\d{1,15}$/,bookmark:/^(yes|no)$/,size:/^\d{1,2}$/,color:/^(day|night)$/})[type]?.test(v)===true
+ }
  if(k.startsWith('hhq31ed.guest.founders.'))return true
  const x=JSON.parse(v)
  if(['recent','fav','notes'].includes(k.slice(keyPrefix.length)))return Array.isArray(x)&&x.every(y=>y&&typeof y.href==='string'&&/^#[a-z]/.test(y.href))
@@ -3485,8 +3497,8 @@ function indexSite(){
  for(const x of HHQESSAYS)push(x.kind,'#essay/'+x.id,x.title,x.part||x.topic,x.paragraphs)
  HHQNEWS.forEach(issue=>issue.sections.forEach((c,i)=>push('晨读',W31.href(issue,i),c.title,'世界晨报 '+issue.date+' '+c.group,c.paragraphs)))
  window.editionDaily31.index(push)
- if(owner)push('晨读',mine(),'两串钥匙','私人晨读 丹尼·迈耶 合伙人 团队带教')
- for(const a of ASSETS){push('晨读','#research/'+a.id,a.label,'丹尼·迈耶');for(const x of assetItems(a))push('晨读',x.url||pub+(x.anchor||a.anchor),x.title||x.name||x.when,a.label,x.brief||x.scope||x.action||'')}
+ if(owner)push('晨读',mine(),'长椅上的父亲','私人晨读 沃尔特·迪士尼 合伙人 团队带教')
+ for(const a of ASSETS){push('晨读','#research/'+a.id,a.label,'沃尔特·迪士尼');for(const x of assetItems(a))push('晨读',x.url||pub+(x.anchor||a.anchor),x.title||x.name||x.when,a.label,x.brief||x.scope||x.action||'')}
  for(const t of tracks)push('音乐','#music/'+t.a.id,t.title,t.a.title,t.desc)
  return out
 }
@@ -3515,7 +3527,7 @@ function results(){
  const pos=ps[i].toLowerCase().indexOf(q)
  found.push({...t,href:t.href+(Array.isArray(t.body)?(t.href.startsWith('/books/chuan-yue-shi-kong-de-ai/')?'#b-'+String(i+1).padStart(3,'0'):'/'+i):''),snippet:ps[i].slice(Math.max(0,pos-19),pos+65)})
  }
- $('#matches').innerHTML=`<small>${q?found.length+' 条匹配':'浏览目录'}</small>`+(found.slice(0,cap).map(t=>cardRow(t.href,t.title,t.tag||t.group,t.snippet)).join('')||'<p>没有找到，可以试试「迈耶」「立春」或「梦中灯」。</p>')+(found.length>cap?act('moreResults','显示更多','plus'):'' )
+ $('#matches').innerHTML=`<small>${q?found.length+' 条匹配':'浏览目录'}</small>`+(found.slice(0,cap).map(t=>cardRow(t.href,t.title,t.tag||t.group,t.snippet)).join('')||'<p>没有找到，可以试试「迪士尼」「立春」或「梦中灯」。</p>')+(found.length>cap?act('moreResults','显示更多','plus'):'' )
  if(q&&!allText31&&['','书籍','文章','诗歌'].includes(searchMode)){
   const d=document.createElement('div')
   d.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.6rem 0'
@@ -3712,7 +3724,8 @@ window.addEventListener('hashchange',render)
   return once('founders',async()=>{
    const data=await json('/founders/catalog.json?at='+nowKey())
    if(!Array.isArray(data))return
-   editions=data.filter(f=>f?.public===true&&validDay(f.date)&&Number.isInteger(f.number)&&f.number>0&&text(f.slug)&&
+   editions=data.filter(f=>f?.public===true&&validDay(f.date)&&
+    (f.date==='2026-12-14'&&f.number===1&&f.slug==='001-walt-disney'||f.date>'2026-12-14'&&f.number>1)&&Number.isInteger(f.number)&&f.number>0&&text(f.slug)&&
     /^\d{3,}-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(f.slug)&&f.slug.split('-')[0]===String(f.number).padStart(3,'0')&&
     [f.title,f.person,f.question,f.image].every(text)&&/^assets\/(?:[\w-]+\/)*[\w.-]+\.(?:webp|png|jpe?g|avif|svg)$/i.test(f.image))
     .sort((a,b)=>b.date.localeCompare(a.date))
@@ -3733,7 +3746,7 @@ window.addEventListener('hashchange',render)
    const tag=['创始人晨读','第 '+String(f.number).padStart(3,'0')+' 期',f.person,f.date,f.topic].filter(text).join('　')
    push('晨读','/founders/'+f.slug+'.html',f.title,tag,[f.question,f.description].filter(text).join(' '))
   }
-  if(!editions.length)push('晨读',pub,'谁说她想把那半份鱼带回家？','丹尼·迈耶　创始人晨读')
+  if(!editions.length)push('晨读',pub,'长椅上的父亲','沃尔特·迪士尼　创始人晨读')
  }
  function requireValue(x){if(!x)throw Error('format')}
  function refsOf(r){
@@ -3815,7 +3828,15 @@ window.addEventListener('hashchange',render)
    const open=root('.actions [href="/founders/"]',lead)
    if(open){open.title='读创始人晨读最新一期';open.setAttribute('aria-label','读公开版 · 最新一期')}
   }
-  if(!f||f.slug==='001-danny-meyer')return
+  if(!f)return
+  const dest='/founders/'+f.slug+'.html',hero=root('.wrap.journal')
+  if(hero&&hero.dataset.edIssue!==f.slug){
+   hero.dataset.edIssue=f.slug
+   root('.eyebrow',hero).textContent='何华清的创始人晨读　／　第 '+String(f.number).padStart(3,'0')+' 期'
+   root('h1',hero).textContent=f.title
+   root('p',hero).textContent=[f.person,f.topic].filter(text).join('　·　')
+   const img=root('img',hero);img.src='/founders/'+f.image;img.alt=f.person+' · 创始人晨读'
+  }
   const idx=String(f.number).padStart(3,'0'),src='/founders/'+f.image
   for(const box of [lead,home]){
    if(!box||box.dataset.edIssue===f.slug)continue
@@ -3824,7 +3845,7 @@ window.addEventListener('hashchange',render)
    if(pic){
     const previous=pic.getAttribute('src')
     pic.addEventListener('error',()=>{if(pic.getAttribute('src')===src){pic.hidden=true;pic.removeAttribute('src')}},{once:true})
-    pic.alt=f.person+' · 创始人晨读';pic.hidden=false
+    pic.alt=f.person+' · 创始人晨读';pic.hidden=false;pic.style.objectPosition=f.slug==='001-walt-disney'?'50% 68%':''
     if(src!==previous)pic.src=src
    }
    if(box===lead){
@@ -3832,10 +3853,12 @@ window.addEventListener('hashchange',render)
     const date=root('.issue-date',box);date.dateTime=f.date;date.textContent=f.date.replaceAll('-','.')
     root('h2 a',box).textContent=f.person
     root('.lead',box).textContent=f.question
-    for(const a of box.querySelectorAll('.founderImage,h2 a'))setLink(a,'/founders/'+f.slug+'.html')
-    const old=root('a[href="#research"]',box);if(old)old.textContent='第 001 期研究索引'
+    for(const a of box.querySelectorAll('.founderImage,h2 a,.actions a'))if(a.getAttribute('href')?.startsWith('/founders/'))setLink(a,dest)
+    const old=root('a[href="#research"]',box);if(old)old.textContent=f.number===1?'查访谈、账本与出处':'第 001 期研究索引'
    }else{
     root('.eyebrow',box).textContent='第 '+idx+' 期　／　'+f.person
+    setLink(root('a.portrait',box),dest)
+    setLink(root('h2',box)?.closest('a'),dest)
     root('h2',box).textContent=f.title
     root('p',box).textContent=f.question
    }
@@ -3906,7 +3929,7 @@ render()
    n.classList.toggle('whole-font',unknown)
  }
  const run=()=>{
-  for(const n of document.querySelectorAll('.founderSpread h2,.founderSpread .lead,.story h2,.story .eyebrow,.topnews h3,.w-front h1, .w-bites summary>span:nth-child(2),.w-copy,.w31 article h2'))safe(n)
+  for(const n of document.querySelectorAll('.wrap.journal h1,.wrap.journal p,.founderSpread h2,.founderSpread .lead,.story h2,.story .eyebrow,.topnews h3,.w-front h1, .w-bites summary>span:nth-child(2),.w-copy,.w31 article h2'))safe(n)
  }
  let raf
  new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;run()})}).observe(document.querySelector('#main'),{subtree:true,childList:true,characterData:true})

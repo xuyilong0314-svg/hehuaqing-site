@@ -7,20 +7,12 @@
     <description>走进一位创始人的人生现场，想一想自己会怎么选。</description>
     <atom:link href="https://www.hehuaqing.com/founders/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>差一美元，还要凑单吗？</title>
-      <link>https://www.hehuaqing.com/founders/002-jeff-bezos.html</link>
-      <guid>https://www.hehuaqing.com/founders/002-jeff-bezos.html</guid>
-      <description>从一张差一美元的订单，回到亚马逊推出 Prime 的那一年。对读两次贝索斯访谈和大卫·森拉的读书笔记，亲手算算那笔没有消失的运费。</description>
-      <category>定价与承诺</category>
+      <title>长椅上的父亲</title>
+      <link>https://www.hehuaqing.com/founders/001-walt-disney.html</link>
+      <guid>https://www.hehuaqing.com/founders/001-walt-disney.html</guid>
+      <description>女儿们在转，父亲在等。能不能有个地方，让一家人一起玩？从一张长椅到一座乐园，读迪士尼的访谈和账本，再替他做一次决定。</description>
+      <category>家庭体验与经营选择</category>
       <dc:date>2026-12-14</dc:date>
-    </item>
-    <item>
-      <title>谁说她想把那半份鱼带回家？</title>
-      <link>https://www.hehuaqing.com/founders/001-danny-meyer.html</link>
-      <guid>https://www.hehuaqing.com/founders/001-danny-meyer.html</guid>
-      <description>读丹尼·迈耶和 Shake Shack 的故事。七组访谈、一张经营小票，跟着大卫·森拉重读《Setting the Table》，再判断怎样把第一家店的本事交给第二个人。</description>
-      <category>服务与判断</category>
-      <dc:date>2026-12-13</dc:date>
     </item>
   </channel>
 </rss>

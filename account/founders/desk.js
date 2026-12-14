@@ -43,7 +43,17 @@ async function rpc(e,name,params={}){
 async function listing(e){
  const r=await rpc(e,'founder_library');
  if(typeof r?.owner!=='boolean'||!Array.isArray(r.issues)||!r.issues.every(i=>dayRx.test(i.day)&&typeof i.label==='string'&&i.label.length<=180&&[i.pdf_bytes,i.worksheet_bytes].every(n=>Number.isInteger(n)&&n>=0&&n<=48*1024*1024)))throw Error();
- return r;
+ // The new series reuses a date. An old catalogue must never select its replacement by date alone.
+ const issues=r.issues.filter(i=>i.day>'2026-12-14'||(i.day==='2026-12-14'&&i.label==='001 · 沃尔特·迪士尼')).sort((a,b)=>b.day.localeCompare(a.day));
+ if(new Set(issues.map(i=>i.day)).size!==issues.length)throw Error();
+ return {...r,issues};
+}
+function sameIssue(a,b){
+ return a.day===b.day&&a.label===b.label&&a.pdf_bytes===b.pdf_bytes&&a.worksheet_bytes===b.worksheet_bytes;
+}
+function readyForDownload(issue,kind){
+ if(kind==='pdf'&&issue.day==='2026-12-14')return issue.pdf_bytes===11976927;
+ return issue[kind+'_bytes']>0;
 }
 async function part(e,i,kind,offset=0){
  const data=await rpc(e,'founder_read',{p_day:i.day,p_kind:kind,p_part:offset});
@@ -55,6 +65,7 @@ async function part(e,i,kind,offset=0){
 function showBook(e,raw,top){
  const html=new TextDecoder('utf-8',{fatal:true}).decode(raw);
  if(!/^<!doctype html>/i.test(html)||/<(?:script|iframe|frameset|form|embed|object|base|link|audio|video|svg|input)\b|\son[a-z]+\s*=|http-equiv\s*=/i.test(html))throw Error();
+ if(current.day==='2026-12-14'&&!html.includes('<main id="disney-001" data-issue="001-walt-disney" data-day="2026-12-14">'))throw Error();
  const csp='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'none\'; base-uri \'none\'; form-action \'none\'; style-src \'unsafe-inline\'; font-src https://www.hehuaqing.com/founders/assets/; img-src https://www.hehuaqing.com/founders/assets/">';
  const f=document.createElement('iframe');
  f.title='私人晨读正文';f.referrerPolicy='no-referrer';
@@ -86,7 +97,7 @@ function monitor(e){
   try{
    const {issues}=await listing(e);
    if(e!==epoch)return;
-   if(!issues.some(i=>i.day===current.day))throw {code:'42501'};
+   if(!issues.some(i=>sameIssue(i,current)))throw {code:'42501'};
    if(issues.map(i=>i.day).join()!==[...$('day').options].map(o=>o.value).join())fill(issues,current.day);
    monitor(e);
   }catch(err){if(e===epoch)denied(err)}
@@ -129,16 +140,18 @@ async function openLibrary(want){
   current=issues.find(i=>i.day===(want||old?.day))||issues[0];
   const book=await part(e,current,'html');
   if(e!==epoch)return;
+  if(!(await listing(e)).issues.some(i=>sameIssue(i,current)))throw {code:'42501'};
+  if(e!==epoch)return;
   fill(issues,current.day);
   $('scope').textContent=owner?'我的私人读本':'已获本期阅读许可';
-  for(const k of ['pdf','worksheet'])$(k).hidden=!current[k+'_bytes'];
+  for(const k of ['pdf','worksheet'])$(k).hidden=!readyForDownload(current,k);
   showBook(e,book,old?.day===current.day?old.top:0);resume=null;
   clearTimeout(later);monitor(e);
  }catch(err){if(e===epoch)denied(err)}
 }
 async function download(kind){
  closeTray();
- if(!current||delivering)return;
+ if(!current||delivering||!readyForDownload(current,kind))return;
  const e=epoch,i=current,n=i[kind+'_bytes'],count=Math.ceil(n/block),pieces=new Array(count);
  if(!n)return;delivering=true;
  try{
@@ -155,7 +168,7 @@ async function download(kind){
   const doc=new Blob(pieces,{type:'application/pdf'});
   if(doc.size!==n||new TextDecoder().decode(pieces[0].slice(0,5))!=='%PDF-')throw Error();
   const book=await listing(e);
-  if(e!==epoch||!book.issues.some(x=>x.day===i.day))throw {code:'42501'};
+  if(e!==epoch||!book.issues.some(x=>sameIssue(x,i)))throw {code:'42501'};
   const href=URL.createObjectURL(doc);urls.add(href);
   const a=document.createElement('a');a.href=href;a.download='私人晨读_'+i.day+(kind==='worksheet'?'_练习纸':'')+'.pdf';a.click();
   tip('已请求下载，请妥善保管。');
@@ -167,7 +180,7 @@ async function download(kind){
 $('pdf').onclick=()=>download('pdf');$('worksheet').onclick=()=>download('worksheet');
 $('print').onclick=async()=>{
  const e=epoch;closeTray();
- try{const r=await listing(e);if(e!==epoch)return;if(!r.issues.some(i=>i.day===current.day))throw {code:'42501'};frame.contentWindow.print()}catch(err){if(e===epoch)denied(err)}
+ try{const r=await listing(e);if(e!==epoch)return;if(!r.issues.some(i=>sameIssue(i,current)))throw {code:'42501'};frame.contentWindow.print()}catch(err){if(e===epoch)denied(err)}
 };
 $('options').onclick=()=>{const show=$('tray').hidden;$('tray').hidden=!show;$('options').setAttribute('aria-expanded',String(show))};
 $('retry').onclick=()=>openLibrary();
