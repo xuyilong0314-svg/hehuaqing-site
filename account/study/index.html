@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f8f6ef">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://mdwbtgjyrdqfwupvadir.supabase.co https://account-api.hehuaqing.com; form-action 'none'; object-src 'none'">
+<title>私人书房 · 何华清</title>
+<link rel="stylesheet" href="./study.css?v=1">
+</head>
+<body>
+<div id="preview"></div>
+<header class="nav"><div class="wrap"><a id="back" href="/account/"><span aria-hidden="true">‹</span> 我的阅读</a><button id="hide" hidden>收起书房</button></div></header>
+<main class="wrap" id="desk" tabindex="-1">
+ <div class="idle"><h1>私人书房</h1><p role="status">正在核对账号…</p><noscript>请开启 JavaScript 后再进入书房。</noscript></div>
+</main>
+<div id="notice" hidden role="status"></div>
+<dialog id="prompt" aria-labelledby="question"><form method="dialog"><h2 id="question"></h2><p id="detail"></p><div class="actions"><button value="no">取消</button><button value="yes" class="primary">确认</button></div></form></dialog>
+<script type="module" src="./session.js?v=1"></script>
+</body>
+</html>

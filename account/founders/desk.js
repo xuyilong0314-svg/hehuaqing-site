@@ -25,7 +25,7 @@ function cover(message,{login=false,retry=false,keep=false}={}){
 }
 function denied(error){
  if(['PGRST202','42883'].includes(error?.code)){
-  cover('私人书库尚未启用。启用后可在这里阅读已获授权的期刊。',{retry:true});
+  cover('私人书库暂未就绪。\n无需重新登录，请稍后再试。',{retry:true});
   return;
  }
  const lock=['42501','PGRST301'].includes(error?.code);
