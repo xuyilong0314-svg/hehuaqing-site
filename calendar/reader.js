@@ -67,10 +67,55 @@
         </div>
       </div>
       <nav class="cal-turn">${nav(list[i+1],'←　上一页')}<a href="${rootURL}">浏览其他著作</a>${nav(list[i-1],'下一页　→')}</nav>
-      <dialog class="cal-large"><div><span>长按图片保存，或使用浏览器下载</span><button type="button">关闭　×</button></div><img alt="${escape(x.alt)}"><a href="${x.hd}" download="${escape(name)}_高清.png">下载高清 PNG</a></dialog>
+      <dialog class="cal-large"><div><span role="status" aria-live="polite"></span><button type="button" style="flex-shrink:0">关闭　×</button></div><img alt="${escape(x.alt)}"><div data-loading style="display:none;gap:20px;flex-wrap:wrap"><a data-fast href="${x.share}" download="${escape(name)}.jpg">先看朋友圈图</a><a data-retry href="${x.share}">重新加载</a></div><a href="${x.hd}" download="${escape(name)}_高清.png">下载高清 PNG</a></dialog>
     </article>`;
     const el=s=>root.querySelector(s),dialog=el('dialog'),say=m=>el('.cal-msg').textContent=m;
-    const large=src=>{el('dialog img').src=src;dialog.showModal()};
+    const label=el('dialog [role=status]'),options=el('[data-loading]'),fast=el('[data-fast]'),retry=el('[data-retry]');
+    let loadingImage=null,waiting;
+    const dispose=()=>{
+      clearTimeout(waiting);
+      if(loadingImage){
+        loadingImage.onload=loadingImage.onerror=null;
+        loadingImage.removeAttribute('src');
+        loadingImage=null;
+      }
+    };
+    function large(src){
+      dispose();
+      const img=new Image(),kind=src===x.hd?'高清 PNG':src===x.original?'无损原图':'朋友圈图';
+      loadingImage=img;
+      img.alt=x.alt;img.style.display='none';
+      el('dialog img').replaceWith(img);
+      label.textContent='正在载入'+kind+'…';
+      options.style.display='none';
+      fast.style.display=src===x.share?'none':'inline-flex';
+      retry.href=src;
+      retry.onclick=e=>{e.preventDefault();large(src)};
+      const fail=()=>{
+        if(loadingImage!==img)return;
+        clearTimeout(waiting);
+        label.textContent=kind+'未能载入，请重试。';
+        options.style.display='flex';
+      };
+      img.onerror=fail;
+      img.onload=()=>{
+        if(loadingImage!==img)return;
+        if(img.naturalWidth!==(src===x.hd?2160:1080)||img.naturalHeight!==(src===x.hd?2880:1440))return fail();
+        clearTimeout(waiting);
+        img.style.removeProperty('display');
+        options.style.display='none';
+        label.textContent=kind+(src===x.hd?' ':'')+'已载入，长按图片保存';
+      };
+      waiting=setTimeout(()=>{
+        if(loadingImage!==img)return;
+        label.textContent=kind+'还在载入，可继续等待。';
+        options.style.display='flex';
+      },8000);
+      img.src=src;
+      if(!dialog.open)dialog.showModal();
+    }
+    fast.onclick=e=>{e.preventDefault();large(x.share)};
+    dialog.addEventListener('close',()=>{if(!dialog.open)dispose()});
     el('dialog button').onclick=()=>dialog.close();
     el('.cal-print').onclick=el('[data-large]').onclick=()=>large(x.original);
     const phone=()=>matchMedia('(max-width:760px)').matches||/iPhone|iPad|Android|MicroMessenger/i.test(navigator.userAgent);
