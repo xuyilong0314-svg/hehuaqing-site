@@ -52,7 +52,7 @@ function sameIssue(a,b){
  return a.day===b.day&&a.label===b.label&&a.pdf_bytes===b.pdf_bytes&&a.worksheet_bytes===b.worksheet_bytes;
 }
 function readyForDownload(issue,kind){
- if(kind==='pdf'&&issue.day==='2026-12-14')return issue.pdf_bytes===11976927;
+ if(kind==='pdf'&&issue.day==='2026-12-14')return [1421459,11976927].includes(issue.pdf_bytes);
  return issue[kind+'_bytes']>0;
 }
 async function part(e,i,kind,offset=0){
@@ -145,6 +145,7 @@ async function openLibrary(want){
   fill(issues,current.day);
   $('scope').textContent=owner?'我的私人读本':'已获本期阅读许可';
   for(const k of ['pdf','worksheet'])$(k).hidden=!readyForDownload(current,k);
+  $('pdf').textContent=current.day==='2026-12-14'&&current.pdf_bytes===1421459?'下载本期 PDF · 手机版':'下载本期 PDF';
   showBook(e,book,old?.day===current.day?old.top:0);resume=null;
   clearTimeout(later);monitor(e);
  }catch(err){if(e===epoch)denied(err)}
@@ -167,6 +168,8 @@ async function download(kind){
   if(e!==epoch)return;
   const doc=new Blob(pieces,{type:'application/pdf'});
   if(doc.size!==n||new TextDecoder().decode(pieces[0].slice(0,5))!=='%PDF-')throw Error();
+  const tail=new TextDecoder().decode(await doc.slice(-64).arrayBuffer());
+  if(!tail.trimEnd().endsWith('%%EOF')){tip('附件正在传送，请稍后重新打开本期。',3800);return}
   const book=await listing(e);
   if(e!==epoch||!book.issues.some(x=>sameIssue(x,i)))throw {code:'42501'};
   const href=URL.createObjectURL(doc);urls.add(href);
