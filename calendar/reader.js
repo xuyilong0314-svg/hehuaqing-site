@@ -1,6 +1,11 @@
 /* 每日一页 · public reader. The only data input is the published manifest. */
 (() => {
   const escape = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const beijingToday=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,10);
+  function updateStamp(root){
+    const marker=root.querySelector('.cal-date em[data-latest]');
+    if(marker)marker.textContent=marker.dataset.latest===beijingToday()?'今日':'最近一期'
+  }
   const dayLink=d=>'#calendar/'+d;
   const archive='#calendar/archive';
   const dayLabel=d=>d.replaceAll('-',' · ');
@@ -43,14 +48,14 @@
     const title=x.chapter.split(/·|　/).at(-1).trim(),name='何华清·每日一页_'+x.date+'_'+title;
     document.title=title+' · '+x.date+' · 何华清每日一页';
     const words=x.quote.includes('\n')?x.quote:x.quote.replace(/([。！？]”?)((?![”’])[^\n])/gu,'$1\n$2');
-    const stamp=slot?'日期页':x.date===data.today?'今日':'最近一期';
+    const stamp=slot?'日期页':x.date===beijingToday()?'今日':'最近一期';
     const bookURL=bookIndex(x.bookId);
     root.innerHTML=`<article class="cal-box">
       <div class="cal-head"><h1>每日一页</h1><a href="${archive}">往期台历　↗</a></div>
       <div class="cal-spread">
         <button type="button" aria-label="放大台历" class="cal-print"><img fetchpriority="high" width="1080" height="1440" src="${x.share}" alt="${escape(x.alt)}"></button>
         <div class="cal-info">
-          <div class="cal-date"><em>${stamp}</em><a href="${dayLink(x.date)}"><time datetime="${x.date}">${dayLabel(x.date)}</time></a><span>${x.weekday}　农历${x.lunar}</span></div>
+          <div class="cal-date"><em${slot?'':' data-latest="'+escape(x.date)+'"'}>${stamp}</em><a href="${dayLink(x.date)}"><time datetime="${x.date}">${dayLabel(x.date)}</time></a><span>${x.weekday}　农历${x.lunar}</span></div>
           <h2>${escape(title)}</h2>
           <blockquote>${escape(words)}</blockquote>
           <p class="cal-by">何华清<a href="${bookURL}" target="_blank" rel="noopener noreferrer" style="display:inline">《${escape(x.book)}》</a>　${escape(x.chapter)}</p>
@@ -85,6 +90,7 @@
     unmount();controller=new AbortController();
     const signal=controller.signal;let last='',timer,loading=false;
     const refresh=async()=>{
+      updateStamp(root);
       if(signal.aborted||loading||!root.isConnected)return;loading=true;
       try{
         const data=standalone||await fetch('/calendar/public.json',{signal,cache:'no-store',credentials:'omit'}).then(r=>{if(!r.ok)throw Error();return r.json()});
@@ -96,7 +102,7 @@
         const retry=root.querySelector('.cal-empty button');if(retry)retry.onclick=refresh;
       }finally{
         loading=false;clearTimeout(timer);
-        if(!standalone&&!signal.aborted)timer=setTimeout(refresh,Math.min(60000,86400000-((Date.now()+7200000)%86400000)+500))
+        if(!signal.aborted)timer=setTimeout(refresh,Math.min(60000,86400000-((Date.now()+8*3600000)%86400000)+500))
       }
     };
     signal.addEventListener('abort',()=>{clearTimeout(timer);root.querySelector('dialog[open]')?.close()});
