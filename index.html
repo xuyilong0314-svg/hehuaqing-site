@@ -24,6 +24,103 @@
 <link rel="image_src" href="https://www.hehuaqing.com/share/home-20261112.jpg">
 <link rel="apple-touch-icon" href="https://www.hehuaqing.com/share/home-20261112.jpg">
 <meta name="hhq-version" content="3.1-20261213"><meta name="referrer" content="no-referrer"><title>何华清个人网站｜著作、音乐与生活</title><script>(()=>{
+ const src='/edition-31/js/edition.bundle.js?v=fast-6587d98ca06d', hash=location.hash
+ const query=new URLSearchParams(location.search), fragment=new URLSearchParams(hash.slice(1))
+ if(query.has('code')||fragment.has('access_token')||fragment.has('error_code')||fragment.has('error'))return
+ let done=false,tried=false,hard=false,box,wait,retry,tip,alt,opened=false
+ const stale=()=>done||location.hash!==hash
+ const initial=()=>document.querySelector('#main>.preparing')
+ function clean(){
+   done=true;clearTimeout(wait);clearTimeout(retry)
+   window.removeEventListener('online',again)
+   window.removeEventListener('error',fail,true)
+   document.removeEventListener('load',loaded,true)
+   window.removeEventListener('hashchange',change)
+   box?.remove()
+ }
+ function loaded(e){if(e.target?.getAttribute?.('src')===src)clean()}
+ function change(){box?.remove(); document.querySelector('[data-first-lines]')?.remove()}
+ function fail(e){
+  if(e.target?.tagName!=='SCRIPT'||e.target.getAttribute('src')!==src||done||tried)return
+  tried=true
+  if(!navigator.onLine){window.addEventListener('online',again,{once:true});hint()}
+  else retry=setTimeout(again,450)
+ }
+ function again(){
+  if(done)return
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',again,{once:true});return}
+  const js=document.createElement('script')
+  js.src=src+'&retry=1';js.referrerPolicy='no-referrer'
+  js.onload=clean;js.onerror=()=>{hard=true;hint()}
+  document.head.append(js)
+ }
+ function hint(){
+  if(done||!document.body)return
+  if(!box){
+   box=document.createElement('aside');box.id='slow-open31'
+   box.setAttribute('aria-label','访问提示')
+   tip=document.createElement('span');tip.setAttribute('role','status')
+   alt=document.createElement('a');alt.href='/site-map.html';alt.textContent='全站目录';alt.referrerPolicy='no-referrer'
+   const button=document.createElement('button')
+   button.type='button';button.textContent='重新载入';button.onclick=()=>location.reload()
+   box.append(tip,alt,button);document.body.append(box)
+  }
+  tip.textContent=hard?'书房暂未连上':!navigator.onLine?'网络已断开':'网络较慢'
+  if(hard&&initial())initial().querySelector(':scope>p')?.replaceChildren('网络暂时没有连上，可以重新载入或先浏览其他栏目。')
+  if(alt.dataset.hash!==location.hash){
+   alt.dataset.hash=location.hash;alt.href='/site-map.html';alt.textContent='全站目录'
+   if(location.hash==='#books'){alt.href='/books/';alt.textContent='离线书架'}
+  }
+  preview()
+ }
+ async function preview(){
+  const entry=window.publicLines31
+  if(!entry||opened||stale()||!initial()||entry.hash!==hash)return
+  opened=true
+  try{
+   const read=async key=>{
+    const r=await window.firstLeaves31?.get(String(key))
+    if(stale()||!r?.ok||r.bodyUsed||r.redirected||new URL(r.url).origin!==location.origin)throw Error()
+    return r.clone().json()
+   }
+   const [index,leaves]=await Promise.all([read('index'),read(entry.id)])
+   if(stale()||!initial())return
+   const [kind,slug,unit,n]=hash.slice(1).split('/')
+   const book=kind==='read'
+   const i=book?index.books.findIndex(x=>x.id===slug&&x.restricted===false):-1
+   if(book&&i<0)return
+   const group=book?index.books[i].chapters:index.essays
+   const j=book?(unit?group.findIndex(x=>x.id===unit):0):group.findIndex(x=>x.id===slug&&x.kind==='文章')
+   const data=group[j]
+   if(!data||data.restricted||Number(data.leaf)!==entry.id)return
+   const paras=leaves.find(x=>x[0]===i&&x[1]===j)?.[2]
+   if(!Array.isArray(paras)||!paras.length||!paras.every(x=>typeof x==='string'))return
+   const offset=book?n:unit
+   if(offset&&(!/^\d+$/.test(offset)||+offset>=paras.length))return
+   const start=Number(offset||0)
+   const text=document.createElement('article')
+   text.className='reading b31-reading';text.dataset.firstLines='true'
+   const note=document.createElement('div');note.className='b31-context'
+   note.textContent='何华清　·　正文节选'
+   const title=document.createElement('h1');title.textContent=data.title
+   const prose=document.createElement('div');prose.className='prose'
+   for(const line of paras.slice(start,start+2)){
+    const div=document.createElement('div');div.className='par'
+    const p=document.createElement('p');p.textContent=line;div.append(p);prose.append(div)
+   }
+   text.append(note,title,prose)
+   if(entry.original){
+    alt.href=entry.original;alt.textContent='读原文'
+   }
+   document.querySelector('#main').prepend(text)
+  }catch{}
+ }
+ window.addEventListener('hashchange',change)
+ document.addEventListener('load',loaded,true)
+ window.addEventListener('error',fail,true)
+ wait=setTimeout(()=>{if(document.body)hint();else document.addEventListener('readystatechange',hint,{once:true})},4200)
+})();
+</script><script defer fetchpriority="high" src="/edition-31/js/edition.bundle.js?v=fast-6587d98ca06d"></script><script>(()=>{
  const hash=location.hash,path=hash.slice(1).split('/'),section=path[0]||'home'
  function readView(k,d){try{return JSON.parse(localStorage.getItem('hq31ed.guest.'+k))??d}catch{return d}}
  document.documentElement.classList.toggle('dark',!!readView('dark',false))
@@ -57,9 +154,37 @@
  const table={"guangyao-xinkangmei/preface":1,"guangyao-xinkangmei/":1,"guangyao-xinkangmei/author-preface":1,"guangyao-xinkangmei/reading-note":1,"guangyao-xinkangmei/ch01":1,"guangyao-xinkangmei/ch02":1,"guangyao-xinkangmei/ch03":1,"guangyao-xinkangmei/ch04":1,"guangyao-xinkangmei/ch05":1,"guangyao-xinkangmei/ch06":1,"guangyao-xinkangmei/ch07":1,"guangyao-xinkangmei/ch08":1,"guangyao-xinkangmei/ch09":1,"guangyao-xinkangmei/ch10":1,"guangyao-xinkangmei/ch11":1,"guangyao-xinkangmei/ch12":1,"guangyao-xinkangmei/ch13":2,"guangyao-xinkangmei/ch14":2,"guangyao-xinkangmei/ch15":2,"guangyao-xinkangmei/ch16":2,"guangyao-xinkangmei/ch17":2,"guangyao-xinkangmei/ch18":2,"guangyao-xinkangmei/ch19":2,"guangyao-xinkangmei/ch20":2,"guangyao-xinkangmei/ch21":2,"guangyao-xinkangmei/ch22":2,"guangyao-xinkangmei/ch23":2,"guangyao-xinkangmei/ch24":3,"guangyao-xinkangmei/ch25":3,"guangyao-xinkangmei/ch26":3,"guangyao-xinkangmei/ch27":3,"guangyao-xinkangmei/ch28":3,"guangyao-xinkangmei/ch29":3,"guangyao-xinkangmei/closing":3,"meng-zhong-deng/dream-001":9,"meng-zhong-deng/":9,"meng-zhong-deng/chapter-01":9,"meng-zhong-deng/chapter-03":9,"meng-zhong-deng/dream-004":9,"meng-zhong-deng/dream-005":9,"meng-zhong-deng/dream-006":9,"meng-zhong-deng/dream-007":9,"meng-zhong-deng/dream-008":9,"meng-zhong-deng/dream-009":9,"meng-zhong-deng/dream-010":9,"meng-zhong-deng/chapter-07":9,"meng-zhong-deng/chapter-11":9,"meng-zhong-deng/chapter-02":9,"meng-zhong-deng/dream-014":9,"meng-zhong-deng/dream-015":9,"meng-zhong-deng/dream-016":9,"meng-zhong-deng/dream-017":9,"meng-zhong-deng/dream-018":9,"meng-zhong-deng/dream-019":9,"meng-zhong-deng/dream-020":9,"meng-zhong-deng/chapter-10":9,"meng-zhong-deng/dream-022":9,"meng-zhong-deng/dream-023":9,"meng-zhong-deng/chapter-15":9,"meng-zhong-deng/chapter-06":9,"meng-zhong-deng/dream-026":9,"meng-zhong-deng/dream-027":9,"meng-zhong-deng/dream-028":9,"meng-zhong-deng/dream-029":9,"meng-zhong-deng/chapter-05":9,"meng-zhong-deng/dream-031":9,"meng-zhong-deng/dream-032":9,"meng-zhong-deng/dream-033":9,"meng-zhong-deng/dream-034":9,"meng-zhong-deng/dream-035":9,"meng-zhong-deng/dream-036":9,"meng-zhong-deng/chapter-08":9,"meng-zhong-deng/chapter-09":9,"meng-zhong-deng/dream-039":9,"meng-zhong-deng/dream-040":9,"meng-zhong-deng/dream-041":9,"meng-zhong-deng/dream-042":10,"meng-zhong-deng/dream-043":10,"meng-zhong-deng/dream-044":10,"meng-zhong-deng/dream-045":10,"meng-zhong-deng/dream-046":10,"meng-zhong-deng/dream-047":10,"meng-zhong-deng/dream-048":10,"meng-zhong-deng/dream-049":10,"meng-zhong-deng/dream-050":10,"meng-zhong-deng/dream-051":10,"meng-zhong-deng/dream-052":10,"meng-zhong-deng/dream-053":10,"meng-zhong-deng/dream-054":10,"meng-zhong-deng/dream-055":10,"meng-zhong-deng/dream-056":10,"meng-zhong-deng/dream-057":10,"meng-zhong-deng/dream-058":10,"meng-zhong-deng/dream-059":10,"meng-zhong-deng/dream-060":10,"meng-zhong-deng/chapter-04":10,"meng-zhong-deng/chapter-17":10,"meng-zhong-deng/dream-063":10,"meng-zhong-deng/chapter-14":10,"meng-zhong-deng/dream-065":10,"meng-zhong-deng/dream-066":10,"meng-zhong-deng/dream-067":10,"meng-zhong-deng/dream-068":10,"meng-zhong-deng/dream-069":10,"meng-zhong-deng/dream-070":10,"meng-zhong-deng/dream-071":10,"meng-zhong-deng/dream-072":10,"meng-zhong-deng/dream-073":10,"meng-zhong-deng/dream-074":10,"meng-zhong-deng/dream-075":10,"meng-zhong-deng/dream-076":10,"meng-zhong-deng/dream-077":10,"meng-zhong-deng/dream-078":10,"meng-zhong-deng/dream-079":10,"meng-zhong-deng/dream-080":10,"meng-zhong-deng/dream-081":10,"meng-zhong-deng/dream-082":10,"meng-zhong-deng/dream-083":10,"meng-zhong-deng/dream-084":11,"meng-zhong-deng/chapter-13":11,"meng-zhong-deng/dream-086":11,"meng-zhong-deng/dream-087":11,"meng-zhong-deng/dream-088":11,"meng-zhong-deng/dream-089":11,"meng-zhong-deng/dream-090":11,"meng-zhong-deng/dream-091":11,"meng-zhong-deng/dream-092":11,"meng-zhong-deng/dream-093":11,"meng-zhong-deng/dream-094":11,"meng-zhong-deng/dream-095":11,"meng-zhong-deng/dream-096":11,"meng-zhong-deng/chapter-16":11,"meng-zhong-deng/chapter-12":11,"meng-zhong-deng/dream-099":11,"meng-zhong-deng/dream-100":11,"meng-zhong-deng/dream-101":11,"meng-zhong-deng/dream-102":11,"meng-zhong-deng/dream-103":11,"meng-zhong-deng/dream-104":11,"meng-zhong-deng/dream-105":11,"meng-zhong-deng/dream-106":11,"meng-zhong-deng/dream-107":11,"meng-zhong-deng/chapter-18":11,"shenti-shiheng/dedication":12,"shenti-shiheng/":12,"shenti-shiheng/navigation":12,"shenti-shiheng/prologue":12,"shenti-shiheng/ch01":12,"shenti-shiheng/ch02":12,"shenti-shiheng/ch03":12,"shenti-shiheng/ch04":12,"shenti-shiheng/ch05":12,"shenti-shiheng/ch06":12,"shenti-shiheng/ch07":12,"shenti-shiheng/ch08":12,"shenti-shiheng/ch09":12,"shenti-shiheng/ch10":12,"shenti-shiheng/ch11":13,"shenti-shiheng/ch12":13,"shenti-shiheng/ch13":13,"shenti-shiheng/ch14":13,"shenti-shiheng/ch15":13,"shenti-shiheng/appendix1":13,"shenti-shiheng/appendix2":13,"shenti-shiheng/appendix3":13,"shenti-shiheng/appendix4":13,"shenti-shiheng/appendix5":13,"shenti-shiheng/transparency":13,"shenti-shiheng/afterword":13,"renjian-huayan/cover":14,"renjian-huayan/":14,"renjian-huayan/titlepage":14,"renjian-huayan/contents":14,"renjian-huayan/preface":14,"renjian-huayan/guide":14,"renjian-huayan/ch01":14,"renjian-huayan/ch02":14,"renjian-huayan/ch03":14,"renjian-huayan/ch04":14,"renjian-huayan/ch05":14,"renjian-huayan/ch06":15,"renjian-huayan/ch07":15,"renjian-huayan/ch08":15,"renjian-huayan/ch09":15,"renjian-huayan/ch10":15,"renjian-huayan/ch11":15,"renjian-huayan/ch12":16,"renjian-huayan/ch13":16,"renjian-huayan/ch14":16,"renjian-huayan/ch15":16,"renjian-huayan/ch16":16,"renjian-huayan/ch17":16,"renjian-huayan/ch18":16,"renjian-huayan/ch19":16,"renjian-huayan/ch20":17,"renjian-huayan/ch21":17,"renjian-huayan/ch22":17,"renjian-huayan/ch23":17,"renjian-huayan/ch24":17,"renjian-huayan/ch25":17,"renjian-huayan/ch26":18,"renjian-huayan/ch27":18,"renjian-huayan/ch28":18,"renjian-huayan/ch29":18,"renjian-huayan/ch30":18,"renjian-huayan/ch31":19,"renjian-huayan/ch32":19,"renjian-huayan/ch33":19,"renjian-huayan/ch34":19,"renjian-huayan/ch35":19,"renjian-huayan/ch36":19,"renjian-huayan/ch37":20,"renjian-huayan/ch38":20,"renjian-huayan/ch39":20,"renjian-huayan/ch39_2":21,"renjian-huayan/ch39_3":21,"renjian-huayan/ch39_4":21,"renjian-huayan/ch40":22,"renjian-huayan/glossary":22,"renjian-huayan/people":22,"renjian-huayan/edition":22,"jing-mi-de-kuang-chao/poem-001":36,"jing-mi-de-kuang-chao/":36,"jing-mi-de-kuang-chao/poem-002":36,"jing-mi-de-kuang-chao/poem-003":36,"jing-mi-de-kuang-chao/poem-004":36,"jing-mi-de-kuang-chao/poem-005":36,"jing-mi-de-kuang-chao/poem-006":36,"jing-mi-de-kuang-chao/poem-007":36,"jing-mi-de-kuang-chao/poem-008":36,"jing-mi-de-kuang-chao/poem-009":36,"jing-mi-de-kuang-chao/poem-010":36,"jing-mi-de-kuang-chao/poem-011":36,"jing-mi-de-kuang-chao/poem-012":36,"jing-mi-de-kuang-chao/poem-013":36,"jing-mi-de-kuang-chao/poem-014":36,"jing-mi-de-kuang-chao/poem-015":36,"jing-mi-de-kuang-chao/poem-016":36,"jing-mi-de-kuang-chao/poem-017":36,"jing-mi-de-kuang-chao/poem-018":36,"jing-mi-de-kuang-chao/poem-019":36,"jing-mi-de-kuang-chao/poem-020":36,"jing-mi-de-kuang-chao/poem-021":36,"jing-mi-de-kuang-chao/poem-022":36,"jing-mi-de-kuang-chao/poem-023":36,"jing-mi-de-kuang-chao/poem-024":36,"jing-mi-de-kuang-chao/poem-025":36,"jing-mi-de-kuang-chao/poem-026":36,"jing-mi-de-kuang-chao/poem-027":36,"jing-mi-de-kuang-chao/poem-028":36,"jing-mi-de-kuang-chao/poem-029":36,"jing-mi-de-kuang-chao/poem-030":36,"jing-mi-de-kuang-chao/poem-031":36,"jing-mi-de-kuang-chao/poem-032":36,"jing-mi-de-kuang-chao/poem-033":36,"jing-mi-de-kuang-chao/poem-034":36,"jing-mi-de-kuang-chao/poem-035":36,"jing-mi-de-kuang-chao/poem-036":36,"jing-mi-de-kuang-chao/poem-037":36,"jing-mi-de-kuang-chao/poem-038":36,"jing-mi-de-kuang-chao/poem-039":36,"jing-mi-de-kuang-chao/poem-040":36,"jing-mi-de-kuang-chao/poem-041":36,"jing-mi-de-kuang-chao/poem-042":36,"jing-mi-de-kuang-chao/poem-043":36,"jing-mi-de-kuang-chao/poem-044":36,"jing-mi-de-kuang-chao/poem-045":36,"jing-mi-de-kuang-chao/poem-046":36,"jing-mi-de-kuang-chao/poem-047":36,"jing-mi-de-kuang-chao/poem-048":36,"jing-mi-de-kuang-chao/poem-049":36,"jing-mi-de-kuang-chao/poem-050":36,"jing-mi-de-kuang-chao/poem-051":36,"jing-mi-de-kuang-chao/poem-052":36,"jing-mi-de-kuang-chao/poem-053":36,"jing-mi-de-kuang-chao/poem-054":36,"jing-mi-de-kuang-chao/poem-055":36,"jing-mi-de-kuang-chao/poem-056":36,"jing-mi-de-kuang-chao/poem-057":36,"jing-mi-de-kuang-chao/poem-058":36,"jing-mi-de-kuang-chao/poem-059":36,"jing-mi-de-kuang-chao/poem-060":36,"jing-mi-de-kuang-chao/poem-061":36,"jing-mi-de-kuang-chao/poem-062":36,"jing-mi-de-kuang-chao/poem-063":36,"jing-mi-de-kuang-chao/poem-064":36,"jing-mi-de-kuang-chao/poem-065":36,"jing-mi-de-kuang-chao/poem-066":36,"jing-mi-de-kuang-chao/poem-067":36,"jing-mi-de-kuang-chao/poem-068":36,"jing-mi-de-kuang-chao/poem-069":36,"jing-mi-de-kuang-chao/poem-070":36,"jing-mi-de-kuang-chao/poem-071":36,"jing-mi-de-kuang-chao/poem-072":36,"jing-mi-de-kuang-chao/poem-073":36,"jing-mi-de-kuang-chao/poem-074":36,"jing-mi-de-kuang-chao/poem-075":36,"jing-mi-de-kuang-chao/poem-076":36,"jing-mi-de-kuang-chao/poem-077":36,"jing-mi-de-kuang-chao/poem-078":36,"renjian-tanjing/imprint":37,"renjian-tanjing/":37,"renjian-tanjing/preface":37,"renjian-tanjing/intro":37,"renjian-tanjing/s01":37,"renjian-tanjing/s02":37,"renjian-tanjing/s03":37,"renjian-tanjing/s04":37,"renjian-tanjing/s05":37,"renjian-tanjing/s06":37,"renjian-tanjing/s07":37,"renjian-tanjing/s08":37,"renjian-tanjing/s09":37,"renjian-tanjing/s10":37,"renjian-tanjing/s11":37,"renjian-tanjing/s12":37,"renjian-tanjing/s13":37,"renjian-tanjing/s14":37,"renjian-tanjing/s15":37,"renjian-tanjing/s16":37,"renjian-tanjing/s17":37,"renjian-tanjing/s18":37,"renjian-tanjing/s19":37,"renjian-tanjing/s20":37,"renjian-tanjing/s21":37,"renjian-tanjing/s22":38,"renjian-tanjing/s23":38,"renjian-tanjing/s24":38,"renjian-tanjing/s25":38,"renjian-tanjing/s26":38,"renjian-tanjing/s27":38,"renjian-tanjing/s28":38,"renjian-tanjing/s29":38,"renjian-tanjing/s30":38,"renjian-tanjing/s31":38,"renjian-tanjing/s32":38,"renjian-tanjing/s33":38,"renjian-tanjing/s34":38,"renjian-tanjing/s35":38,"renjian-tanjing/s36":38,"renjian-tanjing/s37":38,"renjian-tanjing/s38":38,"renjian-tanjing/s39":38,"renjian-tanjing/s40":38,"renjian-tanjing/s41":38,"renjian-tanjing/s42":38,"renjian-tanjing/afterword":38,"renjian-tanjing/appendix1":38,"renjian-tanjing/appendix2":38,"renjian-tanjing/appendix3":39,"renjian-tanjing/appendix4":39,"yizhou-yihui/preface":40,"yizhou-yihui/":40,"yizhou-yihui/intro-1":40,"yizhou-yihui/ch-01":40,"yizhou-yihui/ch-02":40,"yizhou-yihui/ch-03":40,"yizhou-yihui/ch-04":40,"yizhou-yihui/ch-05":40,"yizhou-yihui/ch-06":40,"yizhou-yihui/ch-07":40,"yizhou-yihui/ch-08":40,"yizhou-yihui/ch-09":40,"yizhou-yihui/ch-10":40,"yizhou-yihui/ch-11":40,"yizhou-yihui/ch-12":40,"yizhou-yihui/ch-13":40,"yizhou-yihui/ch-14":40,"yizhou-yihui/ch-15":41,"yizhou-yihui/ch-16":41,"yizhou-yihui/ch-17":41,"yizhou-yihui/ch-18":41,"yizhou-yihui/ch-19":41,"yizhou-yihui/ch-20":41,"yizhou-yihui/ch-21":41,"yizhou-yihui/ch-22":41,"yizhou-yihui/ch-23":41,"yizhou-yihui/ch-24":41,"yizhou-yihui/ch-25":41,"yizhou-yihui/ch-26":41,"yizhou-yihui/ch-27":41,"yizhou-yihui/intro-2":41,"yizhou-yihui/ch-28":41,"yizhou-yihui/ch-29":41,"yizhou-yihui/ch-30":42,"yizhou-yihui/ch-31":42,"yizhou-yihui/ch-32":42,"yizhou-yihui/ch-33":42,"yizhou-yihui/ch-34":42,"yizhou-yihui/ch-35":42,"yizhou-yihui/ch-36":42,"yizhou-yihui/ch-37":42,"yizhou-yihui/ch-38":42,"yizhou-yihui/ch-39":42,"yizhou-yihui/ch-40":42,"yizhou-yihui/ch-41":42,"yizhou-yihui/ch-42":42,"yizhou-yihui/ch-43":42,"yizhou-yihui/ch-44":42,"yizhou-yihui/ch-45":42,"yizhou-yihui/ch-46":43,"yizhou-yihui/ch-47":43,"yizhou-yihui/ch-48":43,"yizhou-yihui/ch-49":43,"yizhou-yihui/ch-50":43,"yizhou-yihui/ch-51":43,"yizhou-yihui/ch-52":43,"yizhou-yihui/ch-53":43,"yizhou-yihui/ch-54":43,"yizhou-yihui/ch-55":43,"yizhou-yihui/ch-56":43,"yizhou-yihui/ch-57":43,"yizhou-yihui/ch-58":43,"yizhou-yihui/ch-59":43,"yizhou-yihui/ch-60":43,"yizhou-yihui/ch-61":43,"yizhou-yihui/ch-62":44,"yizhou-yihui/intro-3":44,"yizhou-yihui/ch-63":44,"yizhou-yihui/ch-64":44,"yizhou-yihui/ch-65":44,"yizhou-yihui/ch-66":44,"yizhou-yihui/ch-67":44,"yizhou-yihui/ch-68":44,"yizhou-yihui/ch-69":44,"yizhou-yihui/ch-70":44,"yizhou-yihui/ch-71":44,"yizhou-yihui/ch-72":44,"yizhou-yihui/ch-73":44,"yizhou-yihui/ch-74":44,"yizhou-yihui/ch-75":44,"yizhou-yihui/ch-76":44,"e/ren-bu-shi-canque":45,"e/yuan-shengming-de-ben-gen":45,"e/si-xia-ni-de-hei-jiao-dai":45,"e/zhu-zhao-shi-wu":45,"e/yuan-shang-ji-mo-de-cun-zhuang":45,"e/guang-yu-yin":45,"e/po-jiu":45,"e/he-fang-xiang-cong-ben-ti-zhong-sheng-zhang":45,"e/yuan-xin-bu-ken-xi-mie-de-huo":45,"e/shi-jian-zhi-wai":45,"e/weilai-buke-de-rengyao-zuo-jihua":45,"e/huan-quan-zi-gai-bu-liao-ming":45,"e/hai-zi-bu-ting-hua-xian-bie-shuo-shou-shang":45,"e/zhang-da-zhi-hou-bu-bi-fan-shi-shun-cong-fu-mu":45,"e/qing-ting-sheng-ming-de-dan-yin":45,"e/xin-zhong-bu-diao-ling-de-lan-lian-hua":45,"e/lv-xing-de-yi-yi":45,"e/xing-yuan-jing-jin-ru-shi-jie-de-shen-ti":45,"e/jia-ting-sheng-ming-wen-du-de-lu-huo":45,"e/he-yi-wei-fu-xian-huo-cheng-bang-yang":45,"e/jian-kang-yuan-jing-de-zhou-yu-zai-ti":45,"e/rang-sheng-ming-bao-chi-bo-dong":45,"e/dong-tai-feng-bao":45,"e/hai-zi-tou-tou-zao-lian":45,"e/hai-zi-zui-xu-yao-de-shi-bei-xiang-xin":45,"e/wei-shen-me-yi-zhi-zai-nu-li":45,"e/zhe-ge-shi-dai-zen-me-gao-qian":45,"e/gong-si-cong-miao-xiao-zou-xiang-wei-da":45,"e/xiang-xu-de-li-liang":45,"e/yuan-shang-ji-mo-de-cun-zhuang-topic":45,"e/wo-zong-jue-de-bu-gou-hao":45,"e/zi-ji-bian-shi-zi-ji-de-hao-you":45,"e/zhen-zheng-de-an-quan-gan":46,"e/cong-ku-nan-zhi-zhong-zhan-fang":46,"e/yuan-jing-bu-shi-di-da":46,"e/wo-dao-di-shi-shei":46,"e/bie-ji-zhe-gai-bian-dui-fang":46,"e/shui-mian-bu-shi-ke-yi-xi-sheng-de-cheng-ben":46,"e/yuan-xin-ling-01":46,"e/yuan-xin-ling-02":46,"e/yuan-xin-ling-03":46,"e/yuan-xin-ling-04":46,"e/yuan-xin-ling-05":46,"e/yuan-xin-ling-06":46,"e/yuan-xin-ling-07":46,"e/yuan-xin-ling-08":46,"e/yuan-xin-ling-09":46,"e/yuan-xin-ling-10":46,"e/yuan-xin-ling-11":46,"e/yuan-xin-ling-12":46,"e/yuan-xin-ling-13":46,"e/yuan-xin-ling-14":46,"e/yuan-xin-ling-15":46,"e/yuan-xin-ling-16":46,"e/yuan-xin-ling-17":46,"e/yuan-xin-ling-18":46,"e/yuan-xin-ling-19":46,"e/yuan-xin-ling-20":46,"e/yuan-xin-ling-21":46,"e/yuan-xin-ling-22":46,"e/yuan-xin-ling-23":46,"e/yuan-xin-ling-24":46,"e/yuan-xin-ling-25":46,"e/yuan-xin-ling-26":46,"e/yuan-xin-ling-27":46,"e/yuan-xin-ling-28":46,"e/yuan-xin-ling-29":46,"e/yuan-jia-ting-01":46,"e/yuan-jia-ting-02":46,"e/yuan-jia-ting-03":46,"e/yuan-jia-ting-04":46,"e/yuan-jia-ting-05":46,"e/yuan-jia-ting-06":46,"e/he-she-hui-guan-xi-01":46,"e/he-she-hui-guan-xi-02":46,"e/he-she-hui-guan-xi-03":46,"e/he-she-hui-guan-xi-04":46,"e/he-she-hui-guan-xi-05":46,"e/he-she-hui-guan-xi-06":46,"e/he-she-hui-guan-xi-07":46,"e/he-she-hui-guan-xi-08":46,"e/he-she-hui-guan-xi-09":46,"e/he-she-hui-guan-xi-10":46,"e/he-she-hui-guan-xi-11":46,"e/he-she-hui-guan-xi-12":46,"e/he-she-hui-guan-xi-13":46,"e/he-she-hui-guan-xi-14":46,"e/he-she-hui-guan-xi-15":46,"e/he-shi-ye-01":46,"e/he-shi-ye-02":46,"e/he-shi-ye-03":46,"e/he-shi-ye-04":46,"e/he-shi-ye-05":46,"e/he-shi-ye-06":46,"e/he-shi-ye-07":46,"e/he-shi-ye-08":46,"e/he-shi-ye-09":46,"e/he-shi-ye-10":46,"e/he-shi-ye-11":46,"e/he-shi-ye-12":46,"e/xing-jian-kang-01":46,"e/xing-jian-kang-02":46,"e/xing-jian-kang-03":46,"e/xing-jian-kang-04":46,"e/xing-jian-kang-05":46,"e/xing-jian-kang-06":46,"e/xing-jian-kang-07":46,"e/xing-jian-kang-08":46,"e/xing-jian-kang-09":46,"e/xing-jian-kang-10":46,"e/xing-jian-kang-11":46,"e/xing-zhi-shi-ji-neng-01":46,"e/xing-zhi-shi-ji-neng-02":46,"e/xing-zhi-shi-ji-neng-03":46,"e/xing-zhi-shi-ji-neng-04":46,"e/xing-zhi-shi-ji-neng-05":46,"e/xing-zhi-shi-ji-neng-06":46,"e/xing-zhi-shi-ji-neng-07":46,"e/xing-zhi-shi-ji-neng-08":46,"e/xing-zhi-shi-ji-neng-09":46,"e/jin-ye-wo-men-shen-qing-xiang-yi":46,"e/wei-le-gao-bie-de-ju-hui":46}
  const lookup=section==='read'?path[1]+'/'+(path[2]||'').split('?')[0]:'e/'+path[1]
  const id=table[lookup]
- if(Number.isSafeInteger(id)&&id>0)start(id)
+ if(Number.isSafeInteger(id)&&id>0){
+   start(id)
+   let original=''
+   if(section==='read'&&/^[a-z0-9_-]+\/[a-z0-9_-]+$/.test(lookup)&&["guangyao-xinkangmei", "jing-mi-de-kuang-chao", "meng-zhong-deng", "renjian-huayan", "shenti-shiheng", "yizhou-yihui"].includes(path[1]))original='/books/'+lookup+'.html'
+   if(section!=='read'&&["ren-bu-shi-canque", "yuan-shengming-de-ben-gen", "si-xia-ni-de-hei-jiao-dai", "zhu-zhao-shi-wu", "yuan-shang-ji-mo-de-cun-zhuang", "guang-yu-yin", "po-jiu", "he-fang-xiang-cong-ben-ti-zhong-sheng-zhang", "yuan-xin-bu-ken-xi-mie-de-huo", "shi-jian-zhi-wai", "weilai-buke-de-rengyao-zuo-jihua", "huan-quan-zi-gai-bu-liao-ming", "hai-zi-bu-ting-hua-xian-bie-shuo-shou-shang", "zhang-da-zhi-hou-bu-bi-fan-shi-shun-cong-fu-mu", "qing-ting-sheng-ming-de-dan-yin", "xin-zhong-bu-diao-ling-de-lan-lian-hua", "lv-xing-de-yi-yi", "xing-yuan-jing-jin-ru-shi-jie-de-shen-ti", "jia-ting-sheng-ming-wen-du-de-lu-huo", "he-yi-wei-fu-xian-huo-cheng-bang-yang", "jian-kang-yuan-jing-de-zhou-yu-zai-ti", "rang-sheng-ming-bao-chi-bo-dong", "dong-tai-feng-bao", "hai-zi-tou-tou-zao-lian", "hai-zi-zui-xu-yao-de-shi-bei-xiang-xin", "wei-shen-me-yi-zhi-zai-nu-li", "zhe-ge-shi-dai-zen-me-gao-qian", "gong-si-cong-miao-xiao-zou-xiang-wei-da", "xiang-xu-de-li-liang", "yuan-shang-ji-mo-de-cun-zhuang-topic", "wo-zong-jue-de-bu-gou-hao", "zi-ji-bian-shi-zi-ji-de-hao-you", "zhen-zheng-de-an-quan-gan", "cong-ku-nan-zhi-zhong-zhan-fang", "yuan-jing-bu-shi-di-da", "wo-dao-di-shi-shei", "bie-ji-zhe-gai-bian-dui-fang", "shui-mian-bu-shi-ke-yi-xi-sheng-de-cheng-ben", "jin-ye-wo-men-shen-qing-xiang-yi", "wei-le-gao-bie-de-ju-hui"].includes(path[1]))original='/articles/'+path[1]+'.html'
+   window.publicLines31={hash,id,original}
+ }
 })();
-</script><script defer fetchpriority="high" src="/edition-31/js/edition.bundle.js?v=fast-6587d98ca06d"></script><style data-source="/edition-31/edition.bundle.css?v=fast-079ca6c41e13">@font-face{font-family:HHQEdition;src:url("/edition-31/art/type/additions.woff2") format("woff2");font-style:normal;font-weight:200 900;font-display:swap;unicode-range:U+D7,U+E9,U+2103,U+2160,U+2190,U+2194,U+221D,U+2248,U+2260,U+2264,U+2265,U+2466,U+2467,U+2468,U+2605,U+4EA5,U+4EA9,U+4EF2,U+4F43,U+4FAF,U+4FC4,U+4FD8,U+50DA,U+5180,U+5197,U+51FD,U+5242,U+527F,U+5308,U+5323,U+540F,U+5428,U+57D4,U+5974,U+5A1C,U+5BC7,U+5BE8,U+5C4A,U+5CE1,U+5E1C,U+5EC9,U+5F08,U+5F29,U+5F3C,U+5F6A,U+5F79,U+6096,U+67AA,U+67EF,U+6853,U+68FA,U+6DEE,U+6E58,U+6F15,U+71CE,U+7235,U+72D0,U+7329,U+748B,U+75EA,U+7624,U+762B,U+78BE,U+796F,U+7C9F,U+7CA4,U+7E3B,U+7EC5,U+7F22,U+8026,U+8042,U+81C3,U+81FB,U+83B1,U+83CC,U+848B,U+85E9,U+8700,U+8859,U+8C0F,U+8C15,U+8D38,U+90E1,U+91B4,U+9504,U+9600,U+9655,U+968B,U+96C7,U+97E9,U+9972,U+9977,U+9A6F,U+9ABC,U+9B41,U+9B4F,U+9E3F;}
+</script><script>;(()=>{try{
+ if(location.hash!=='#books'||location.search||navigator.connection?.saveData||!('imageSrcset' in document.createElement('link')))return
+ for(const role of ['guest','owner']){
+  const state=JSON.parse(localStorage.getItem('hq31ed.'+role+'.list31.books')||'{}')
+  if(state.sel||(state.order&&state.order!=='natural'))return
+ }
+ const begin=()=>{
+ if(location.hash!=='#books'||document.querySelector('.shelf'))return
+ const dir='/assets/covers/',edition=dir+'edition-20261213/'
+ function hint(s,l){
+  const a=document.createElement('link')
+  a.rel='preload';a.as='image';a.fetchPriority='low'
+  if(l){a.imageSizes='(max-width: 740px) 41vw, (max-width: 1000px) 27vw, 215px';a.imageSrcset=s+' 320w, '+l+' 640w'}
+  else a.href=s
+  document.head.append(a)
+ }
+ hint(edition+'yuan-shang-ji-mo-de-cun-zhuang-320.webp')
+ hint(dir+'lun-hui-zhi-yan-1-320-8ed45a059cf2.webp',dir+'lun-hui-zhi-yan-1-640-9c5e330ac79e.webp')
+ hint(edition+'geming-de-zuzhi-luoji-320.webp',edition+'geming-de-zuzhi-luoji-640.webp')
+ }
+ document.addEventListener('readystatechange',()=>{if(document.readyState==='interactive'){const n=performance.getEntriesByType('navigation')[0];if(n&&n.responseEnd>n.responseStart)setTimeout(begin,(n.responseEnd-n.responseStart)*2.8)}},{once:true})
+}catch{}})();
+</script><style data-source="/edition-31/edition.bundle.css?v=fast-079ca6c41e13">@font-face{font-family:HHQEdition;src:url("/edition-31/art/type/additions.woff2") format("woff2");font-style:normal;font-weight:200 900;font-display:swap;unicode-range:U+D7,U+E9,U+2103,U+2160,U+2190,U+2194,U+221D,U+2248,U+2260,U+2264,U+2265,U+2466,U+2467,U+2468,U+2605,U+4EA5,U+4EA9,U+4EF2,U+4F43,U+4FAF,U+4FC4,U+4FD8,U+50DA,U+5180,U+5197,U+51FD,U+5242,U+527F,U+5308,U+5323,U+540F,U+5428,U+57D4,U+5974,U+5A1C,U+5BC7,U+5BE8,U+5C4A,U+5CE1,U+5E1C,U+5EC9,U+5F08,U+5F29,U+5F3C,U+5F6A,U+5F79,U+6096,U+67AA,U+67EF,U+6853,U+68FA,U+6DEE,U+6E58,U+6F15,U+71CE,U+7235,U+72D0,U+7329,U+748B,U+75EA,U+7624,U+762B,U+78BE,U+796F,U+7C9F,U+7CA4,U+7E3B,U+7EC5,U+7F22,U+8026,U+8042,U+81C3,U+81FB,U+83B1,U+83CC,U+848B,U+85E9,U+8700,U+8859,U+8C0F,U+8C15,U+8D38,U+90E1,U+91B4,U+9504,U+9600,U+9655,U+968B,U+96C7,U+97E9,U+9972,U+9977,U+9A6F,U+9ABC,U+9B41,U+9B4F,U+9E3F;}
 
 @font-face{font-family:HHQEdition;src:url("/edition-31/art/type/read-0-799aab3857.woff2") format("woff2");font-style:normal;font-weight:200 900;font-display:swap;unicode-range:U+51CF,U+52A0,U+5C11,U+5E74,U+767B,U+767D,U+76EE,U+7BC7,U+7F6E,U+83DC,U+8BBE,U+8F7D,U+8FD4}
 @font-face{font-family:HHQEdition;src:url("/edition-31/art/type/read-1-9df8342b98.woff2") format("woff2");font-style:normal;font-weight:200 900;font-display:swap;unicode-range:U+2192,U+4E03,U+4E09,U+4E5D,U+4E8C,U+4E94,U+4EAE,U+4ECE,U+4EE5,U+5012,U+516B,U+516D,U+5178,U+521D,U+523B,U+5254,U+5341,U+5357,U+53CA,U+53E4,U+540C,U+542B,U+552E,U+5668,U+56DB,U+573A,U+575B,U+589E,U+5927,U+5931,U+5BA1,U+5BD2,U+5BF9,U+5E7F,U+5F26,U+5F52,U+5FAA,U+603B,U+611F,U+6258,U+62E5,U+6392,U+63A5,U+6536,U+6563,U+65AF,U+65B9,U+675F,U+6807,U+680F,U+6838,U+6BCF,U+6C7D,U+6C8C,U+6CB3,U+6DF7,U+7231,U+7247,U+73AF,U+7535,U+76F8,U+7956,U+7A7A,U+7A7F,U+7EC4,U+7EC7,U+7F8E,U+82B1,U+836F,U+83B2,U+85CF,U+8861,U+8868,U+89C9,U+8BA2,U+8D8A,U+8DE8,U+8F66,U+8F6E,U+8FDC,U+8FDE,U+8FEA,U+903B,U+9047,U+9192,U+949F,U+957F,U+9664,U+9690,U+96C6,U+96F6,U+9769,U+989D,U+9A6C,U+9AA8}
@@ -1365,7 +1490,7 @@ html.dark .w31 .w-market i{background:var(--solid);box-shadow:inset 0 0 0 1px va
 #lake #quote .hhq-cal-sentence{display:block;text-wrap:balance}
 
 #mast:empty{min-height:var(--head,60px)}#main:has(>.preparing){min-height:calc(100vh - var(--head,60px))}#lake [aria-busy=true]{opacity:.65}
-#end:empty,#end:empty~#site-utilities{visibility:hidden}</style><link rel="icon" href="/edition-31/art/seal.svg"><link rel="preload" as="image" href="/edition-31/art/seal.svg"></head>
+#end:empty,#end:empty~#site-utilities{visibility:hidden}#slow-open31{position:fixed;inset:auto 10px calc(12px + env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:calc(100vw - 20px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 13px;padding:3px 14px;border-radius:6px;color:#f6f4ec;background:#283833;z-index:30;box-shadow:0 2px 14px #1c28232e;line-height:1.6}#slow-open31>*{font-size:14px}#slow-open31 a,#slow-open31 button{padding:11px 0;color:#fff5dd;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}#main>[data-first-lines]+.preparing{display:none}#main>[data-first-lines]{padding-bottom:120px}</style><link rel="icon" href="/edition-31/art/seal.svg"><link rel="preload" as="image" href="/edition-31/art/seal.svg"></head>
 <body class="guest"><a class="skip" href="#main">跳到正文</a><header id="mast"></header><main id="main" tabindex="-1"><div class="wrap preparing"><h1>何华清的书房</h1><p>正在打开书房。也可以先读今天的晨报。</p><div class="actions"><a href="https://www.hehuaqing.com/morning/">世界晨报</a><a href="/founders/">创始人晨读</a><a href="https://www.hehuaqing.com/account/">我的书房</a><button onclick="location.reload()">重新载入</button></div></div></main><footer id="end"></footer><aside id="player" aria-label="音乐播放器" hidden></aside><audio id="audio" preload="none"></audio><dialog id="box"></dialog><div id="toast" role="status"></div>
 <script>(()=>{
  if(!window.startBoat31)return
