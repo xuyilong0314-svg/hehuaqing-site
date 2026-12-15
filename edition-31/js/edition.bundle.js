@@ -716,199 +716,199 @@ window.HHQNEWS = [
 ;
 window.ASSETS=[{"id":"001-person","label":"人物","anchor":"#s2","method":"1901 — 1966　沃尔特·迪士尼","items":[{"title":"贴在别处的拍卖告示","brief":"离开小镇的那个孩子，后来成了坐在长椅上的父亲。","anchor":"#s2"},{"title":"从一卷样片到一座城","brief":"从画师、制片人到乐园的建造者，他亲手做的工作怎样变了？","anchor":"#s5"}]},{"id":"001-firm","label":"企业与交易","anchor":"#s6","method":"从下一部短片的归属，看到一座乐园的合作者。","items":[{"title":"留下来拍下一集的人","brief":"合同将要到期，角色归谁，画师还在吗？","anchor":"#s6"},{"title":"门还没开，节目先播了","brief":"电视台要每周的节目，乐园要在开门前见到观众。","anchor":"#s9"}]},{"id":"001-account","label":"经营数据","anchor":"#s10","method":"股本、垫款与银行贷款的风险不同，不能加总为投资收益。","items":[{"title":"五十万美元以外","brief":"ABC 在什么情况下要买下未偿票据？","anchor":"#s10"},{"title":"七百五十万美元怎样收回","brief":"股权售价和初始股本相除，漏掉了哪些现金流？","anchor":"#s10"}]},{"id":"001-cases","label":"经营案例","anchor":"#s1","method":"先选一个人去见，再看历史上发生了什么。","items":[{"title":"周一，你想先见谁？","brief":"工程师、电视网，还是制片人？","anchor":"#vote"},{"title":"多坐上去一个大人","brief":"改变同乘比例、座次和轮次，观察等待时间。教学模拟。","anchor":"#park"},{"title":"纽约的星期六，少了五分之一","brief":"另一座乐园遇到了意料之外的周末。","anchor":"#s13"}]},{"id":"001-talk","label":"访谈对读","anchor":"#s7","method":"根据公开访谈材料中文转述，可回到原始材料核对。","items":[{"title":"星期六的长椅","brief":"1963 年，迪士尼回忆陪两个女儿去游乐场的情景。","anchor":"#s7"},{"title":"电影交片以后，树还在长","brief":"约 1956 年，他谈到电影和乐园的不同。","anchor":"#s7"}]},{"id":"001-senra","label":"森拉读书","anchor":"#s8","method":"对读节目说明及部分第三方转写，未完整核听。","items":[{"title":"Founders 第 2 期","brief":"怎样理解失去角色权利的那次教训？","anchor":"#s8"},{"title":"Founders 第 158 期","brief":"乐园开张之前，谁在摸索怎样把人留下来？","anchor":"#s8"},{"title":"Founders 第 346 期","brief":"重读同一本传记，森拉把问题往前追到了车库。","anchor":"#s8"}]},{"id":"001-ideas","label":"经营思想","anchor":"#s15","method":"将创始人的愿望与具体的人、产品和劳动条件放在一起读。","items":[{"title":"把一秒钟交给另一个人","brief":"如何让画师看见重量？","anchor":"#s11"},{"title":"银幕背后的十二个小时","brief":"署名、工时和报酬，谁在承担好作品的代价？","anchor":"#s12"},{"title":"那张长椅，留不留？","brief":"先问问父亲，他想怎样过这个下午。","anchor":"#s15"}]},{"id":"001-field","label":"实践与复盘","anchor":"#s15","method":"用十五分钟观察一次。只记录现象，避免写入他人的身份信息。","steps":[{"when":"前五分钟","action":"看一次完整的服务。谁在参与，谁在旁边等？"},{"when":"再五分钟","action":"问等候的人，他想加入，还是想留一点自己的时间？"},{"when":"最后五分钟","action":"写下一个能试的小改动，以及什么结果会让你收回它。"}]},{"id":"001-sources","label":"出处与证据","anchor":"#s25","method":"资料编号沿用公开读本，点击各条可查阅原始出处。","items":[{"id":"01","name":"ABC 母公司 · 1955 年报","url":"https://westmb.org/L_Networks/ABC%20Annual%20Report%201955.pdf#page=22","brief":"印刷页 15、21，节目、投资及垫款。PDF 第 22 页"},{"id":"02","name":"ABC 母公司 · 1956 年报","url":"https://www.worldradiohistory.com/Archive-Station-Albums/Networks/ABC/ABC-American-Broadcasting-1956-Annual-Report.pdf#page=29","brief":"报表附注 A，贷款余额、质押范围及违约购入义务"},{"id":"03","name":"ABC 母公司 · 1960 年报","url":"https://www.worldradiohistory.com/Archive-Station-Albums/Networks/ABC/ABC-American-Broadcasting-1960-Annual-Report.pdf#page=29","brief":"经营回顾及附注，股权售价、现金与票据结清日"},{"id":"04","name":"迪士尼投资者资料 · 2004 年史表","url":"https://adisney.go.com/adownload/investorrelations/disney_fb04.pdf#page=69","brief":"1960 年 7 月 6 日回购记录，余股 34.5%"},{"id":"05","name":"迪士尼档案 · 票本的五个故事","url":"https://d23.com/e-ticket-memories-five-favorite-facts-about-ticket-books/","brief":"第 1 节，入场票、八项游乐券与开售日期"},{"id":"07","name":"《时代》 · 自由乐园告急","url":"https://time.com/archive/6832638/entertainment-trouble-in-freedomland/","brief":"1960 年同期报道，建设超支、周末客流和相邻旅馆"},{"id":"08","name":"纽约州交通厅 · 区域历史","url":"https://www.dot.ny.gov/portal/page/portal/content/delivery/region11/projects/X73127-Home/X73127-Repository/Bruckner-Hutch%20Project%20DDR-EA-D4f%20Appendix%20B.11%20-%20Contaminated%20Materials%20and%20Hazardous%20Substances.pdf#page=22","brief":"第 4 节，布朗克斯用地沿革及 1964 年关园记录"},{"id":"09","name":"好时社区档案 · 乐园的起源","url":"https://hersheyarchives.org/encyclopedia/hersheypark/","brief":"家庭野餐、小镇乐队与五美分电车"},{"id":"10","name":"迪士尼档案馆 · 沃尔特小传","url":"https://d23.com/about-walt-disney/","brief":"家庭与红十字会经历，长片首映日期及制作成本。"},{"id":"11","name":"家族博物馆 · 我一直爱火车","url":"https://www.waltdisney.org/blog/i-have-always-loved-trains","brief":"1965 年《铁路杂志》署名文开篇。注意馆方的代笔说明。"},{"id":"12","name":"PBS 美国经历 · 沃尔特·迪士尼","url":"https://www.pbs.org/wgbh/americanexperience/films/walt-disney/","brief":"文字稿检索 auction、Oswald、Ruthie Tompson、Sorrell、Bob Gurr。"},{"id":"13","name":"企鹅兰登 · 传记作者加布勒访谈","url":"https://www.penguinrandomhouse.com/books/57290/walt-disney-by-neal-gabler/9780679757474/","brief":"作者问答中的马塞林、童年与罗伊的财务角色。"},{"id":"14","name":"迪士尼档案 · 四页合同","url":"https://thewaltdisneycompany.com/news/disney100-anniversary-disney-contract/","brief":"1923 年 10 月 16 日爱丽丝系列签约记录及首尾页。"},{"id":"15","name":"迪士尼幻想工程 · 建园编年","url":"https://sites.disney.com/waltdisneyimagineering/our-story/","brief":"1953 年选址与赖曼画稿，1954 年电视首播，1955 年开园。"},{"id":"17","name":"家族博物馆 · 艺术的礼物","url":"https://www.waltdisney.org/blog/walt-disney-and-gift-art","brief":"格雷厄姆的动作分析课与工作室教学。"},{"id":"18","name":"家族博物馆 · 制片厂的转型期","url":"https://www.waltdisney.org/blog/ye-olden-days-no-more-walt-disney-studios-transition","brief":"1932 年厂内设课与短片技术实验。"},{"id":"19","name":"家族博物馆 · 比尔·贾斯蒂斯口述","url":"https://www.waltdisney.org/blog/thanks-and-appreciation-swell-job-remembering-bill-justice","brief":"1937 年入班、录用、学习补画与参加长片制作。"},{"id":"20","name":"美国动画工会 · 1941 年的罢工","url":"https://animationguild.org/about-the-guild/disney-strike-1941/","brief":"汤姆·西托编写，涉及巴比特、利润分享和罢工五周的说法。"},{"id":"21","name":"美国国家公园管理局 · 美国劳工史","url":"https://www.nps.gov/articles/000/upload/Labor_History_in_US-Theme_Study-Final-revised.pdf#page=294","brief":"第 294 页，薪级、署名、巨龙道具与九周纠察。"},{"id":"22","name":"家族博物馆 · 发行商与选择权","url":"https://www.waltdisney.org/blog/mickeys-follies-walts-distribution-deals-defeats-and-decisions","brief":"六部短片款项、戴维斯一家、幸运兔、电视权及博伟发行。"},{"id":"24","name":"家族博物馆 · 沃尔特生平年表","url":"https://www.waltdisney.org/sites/default/files/Walt_Disney_Timeline.pdf_2014.pdf","brief":"1901 至 1966 年，早年美术工作、转型、二战、世博会与晚年。"},{"id":"25","name":"迪士尼百科 · 沃尔特·伊莱亚斯·迪士尼","url":"https://d23.com/a-to-z/disney-walter-elias/","brief":"逝世前的未来社区计划及家庭资料。"},{"id":"26","name":"加州迪士尼乐园 · 美国小镇大街","url":"https://disneyland.disney.go.com/destinations/disneyland/parks/main-street-usa/","brief":"对照入口街道的铁路与百货商店。"},{"id":"27","name":"好时社区档案 · 五美分的旅程","url":"https://hersheyarchives.org/encyclopedia/the-nickel-ride-hersheys-trolley-system/","brief":"牛奶、通勤、观光与车费补贴"},{"id":"30","name":"CBC《望远镜》访谈影像索引","url":"https://www.dix-project.net/document/misc-broadcast_1963-09-25_walt-s-world","brief":"1963 年 9 月 25 日，弗莱彻·马克尔访迪士尼。DIX 索引附影像入口"},{"id":"31","name":"迪士尼谈父女出游和入园比例","url":"https://disneyandmore.blogspot.com/2019/07/its-disneyland-64th-anniversary.html","brief":"吉姆·科基斯提供的 CBC 访谈节录，前两问。本文据文字转述"},{"id":"32","name":"迪士尼谈一件永远做不完的作品","url":"https://www.waltdisney.org/blog/walts-own-words-plussing-disneyland","brief":"迪士尼家族博物馆，约 1956 年皮特·马丁访谈，交片和树木两段"},{"id":"35","name":"Founders 第 2 期 · 沃尔特·迪士尼","url":"https://www.founderspodcast.com/episodes/2-walt-disney","brief":"2016 年 10 月 10 日，官网节目和尼尔·加布勒传记书目"},{"id":"36","name":"第 2 期 · 第三方转写","url":"https://podscripts.co/podcasts/founders/2-walt-disney","brief":"Podscripts 约 01:10、17:23 至 18:58、50:00，留意口述中的犹疑"},{"id":"38","name":"Founders 第 158 期 · 迪士尼乐园","url":"https://www.founderspodcast.com/episodes/158-walt-disney-disneyland","brief":"2020 年 12 月 14 日，官方提要 38:48、47:32，流程与组织"},{"id":"40","name":"Founders 第 346 期 · 迪士尼如何成就自己","url":"https://www.founderspodcast.com/episodes/346-how-walt-disney-built-himself","brief":"2024 年 4 月 22 日，官网说明重读加布勒的迪士尼传"},{"id":"41","name":"第 346 期 · 第三方转写","url":"https://podscripts.co/podcasts/founders/346-how-walt-disney-built-himself","brief":"Podscripts 约 01:26 至 02:46、25:19 至 26:34，重读与车库里的动画"},{"id":"42","name":"Founders 第 347 期 · 怎样建成乐园","url":"https://www.founderspodcast.com/episodes/347-how-walt-disney-built-his-greatest-creation-disneyland","brief":"2024 年 4 月 29 日，官方提要 13:00、54:00，斯诺的乐园史"},{"id":"43","name":"第 347 期 · 第三方转写","url":"https://podscripts.co/podcasts/founders/347-how-walt-disney-built-his-greatest-creation-disneyland","brief":"Podscripts 约 06:38、13:21 至 14:46、52:04 至 55:40，重读、电视与培训"}]}];
 ;
-/* Local public pages. Source: ColumnPages.jsx, VisionPage.jsx, SiteShell.jsx and public service-entries.js. */
-;(() => {
-'use strict';
-const official='https://www.hehuaqing.com';
-const urls={
-  contact:official+'/classic.html#contact',account:official+'/account/',privacy:official+'/analytics/privacy.html',
-  home:official+'/zhongyi/aform/#/home',numbers:official+'/zhongyi/aform/numbers/',
-  clients:official+'/zhongyi/aform/#/clients',students:official+'/zhongyi/aform/#/students',team:official+'/team/'
-};
-const css=`<style>
-.extra{padding-top:clamp(28px,4vw,64px);padding-bottom:clamp(48px,7vw,100px);color:var(--ink)}
-.extra .x-start{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);align-items:center;gap:4vw;padding:0 2.8% clamp(38px,5vw,78px) 0}
-.extra .x-start h1{font:500 clamp(36px,4.35vw,66px)/1.38 var(--song);letter-spacing:.04em;margin:23px 0 24px;text-wrap:balance}
-.extra.x-about .x-start h1{font-size:clamp(27px,3.86vw,54px)}
-.extra .x-start .lead{line-height:1.95;max-width:30em;text-wrap:pretty}
-.extra .x-start .actions{margin-top:32px}
-.extra .x-start .eyebrow,.extra .x-side .eyebrow{letter-spacing:.15em}
-.extra .x-way{color:var(--jade);font-size:15px;display:inline-flex;align-items:baseline;gap:.8em;min-height:40px;line-height:1.65;padding-block:8px;text-wrap:pretty;max-width:100%}
-.extra .x-way:hover,.extra summary:hover strong,.extra .x-art a:hover figcaption{color:var(--red)}
-.extra .x-arrow{display:inline-block;flex-shrink:0;font-family:var(--sans);transition:transform .22s}
-.extra a:hover .x-arrow{transform:translateX(3px)}
-.extra .x-art{text-align:center;justify-self:center;width:min(96%,385px);margin:0}
-.extra .x-art a{display:block}
-.extra .x-art img{width:100%;height:auto;mix-blend-mode:multiply;transition:transform .55s ease}
-.extra .x-art a:hover img{transform:translateY(-4px)}
-.extra .x-art img.x-round{aspect-ratio:1;object-fit:cover;clip-path:circle(49% at 50% 50%)}
-.extra .x-art figcaption{font:13px/1.6 var(--sans);color:var(--muted);letter-spacing:.06em;margin-top:18px}
-.extra .x-art.x-volume{width:clamp(196px,19vw,274px)}
-.extra .x-volume img{mix-blend-mode:normal;box-shadow:0 22px 32px -20px #122f266e,0 3px 4px #122f2620;border-radius:1px 4px 4px 1px}
-.extra .x-volume figcaption{margin-top:25px}
-.extra .x-art.x-orbit{width:112%;max-width:640px;align-self:stretch;display:grid;align-content:center}
-.extra .x-orbit img{mask-image:radial-gradient(ellipse 56% 62% at 57% 51%,black 53%,transparent 94%)}
-html.dark .extra .x-art img{mix-blend-mode:normal;filter:brightness(.88)}
-html.dark .extra .x-art img.x-round{filter:invert(1) hue-rotate(180deg) brightness(1.65);mix-blend-mode:screen}
-html.dark .extra .x-orbit img{filter:invert(1) hue-rotate(180deg) brightness(1.5);mix-blend-mode:screen}
-.extra .x-part{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:6%;border-top:1px solid var(--rule);padding:clamp(34px,4.5vw,70px) 0}
-.extra .x-part:last-child{padding-bottom:0}
-.extra .x-side h2{margin-top:14px;font-weight:500}
-.extra .x-side p{font-size:15px;line-height:1.9;margin-top:16px;max-width:23em;text-wrap:pretty}
-.extra .x-body{min-width:0}
-.extra details{border-bottom:1px solid var(--rule)}
-.extra details:first-child{margin-top:-17px}
-.extra details summary{display:flex;position:relative;align-items:center;gap:18px;min-height:75px;list-style:none;cursor:pointer;line-height:1.6;padding:15px 0;user-select:none}
-.extra summary::-webkit-details-marker{display:none}
-.extra summary strong{font:500 clamp(21px,1.85vw,29px)/1.55 var(--song);letter-spacing:.035em;color:var(--ink);transition:color .2s}
-.extra summary em,.extra .x-time time{font:15px/1.6 Georgia,var(--song);color:var(--red);letter-spacing:.04em;min-width:34px}
-.extra .x-zh em{font:500 29px var(--song)}
-.extra .x-sign{position:relative;margin-left:auto;display:block;flex:0 0 19px;height:19px}
-.extra .x-sign:before,.extra .x-sign:after{content:"";width:16px;height:1px;background:var(--jade);position:absolute;left:1px;top:9px}
-.extra .x-sign:after{transform:rotate(90deg);transition:transform .22s}
-.extra [open] .x-sign:after{transform:none}
-.extra .x-text{padding:0 4% 26px 52px;max-width:44em;font-size:16px;line-height:1.95}
-.extra .x-text p+p{margin-top:14px}
-.extra .x-text .actions{margin-top:9px;gap:2px 22px}
-.extra .x-text ol{list-style:none;margin:15px 0;padding:0;display:flex;gap:7px 20px;flex-wrap:wrap;font-size:14px;color:var(--ink)}
-.extra .x-text li{display:flex;align-items:center;gap:8px}
-.extra .x-text li:before{content:"";background:var(--red);width:4px;height:4px;border-radius:50%}
-.extra .x-list{display:flex;flex-direction:column;align-items:flex-start;margin-top:12px}
-.extra .x-list a{width:100%;justify-content:space-between;border-top:1px dashed var(--rule);padding:13px 0;font-size:16px}
-.extra .x-time{display:grid;grid-template-columns:130px 1fr;gap:20px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--rule)}
-.extra .x-time:first-child{padding-top:0}
-.extra .x-time h3{font-size:22px;font-weight:500}
-.extra .x-time p{line-height:1.9;margin:9px 0 0}
-.extra .x-note{color:var(--muted);font-size:14px;line-height:1.9;margin-top:20px}
-.extra .x-copy{font:500 clamp(21px,2vw,30px)/1.9 var(--song);color:var(--ink);text-wrap:pretty}
-.extra .x-copy+.actions{margin-top:24px}
-.extra .x-last{display:flex;gap:18px 30px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:35px;border-top:1px solid var(--rule)}
-.extra .x-last p{font:500 clamp(20px,2vw,27px)/1.55 var(--song);color:var(--ink)}
-.extra .x-slim .x-art{max-width:312px}
-@media(max-width:900px){
-.extra .x-start{grid-template-columns:1.35fr minmax(0,1fr);padding-right:0}
-.extra .x-art.x-orbit{width:100%}
-.extra .x-part{grid-template-columns:31% 1fr}
-.extra .x-text{padding-right:0}
-.extra summary em{min-width:24px}
-.extra .x-time{grid-template-columns:100px 1fr;gap:12px}
-}
-@media(max-width:690px){
-.extra{padding-top:34px}
-.extra .x-start{display:flex;flex-direction:column;align-items:stretch;gap:26px;padding-bottom:34px}
-.extra .x-start h1{font-size:clamp(30px,7.8vw,44px);margin:18px 0 17px;line-height:1.42}
-.extra.x-about .x-start h1{font-size:clamp(24px,8vw,41px)}
-.extra .x-start .lead{font-size:16px;line-height:1.85}
-.extra .x-start .actions{margin-top:21px;gap:8px 16px}
-.extra .x-art,.extra .x-art.x-volume{align-self:center;width:min(71%,242px)}
-.extra .x-art.x-volume{width:164px}
-.extra .x-art.x-orbit{width:min(92%,337px);margin:-10px auto}
-.extra .x-slim .x-art{max-width:180px}
-.extra .x-art figcaption,.extra .x-volume figcaption{font-size:12px;margin-top:11px}
-.extra .x-part{display:block}
-.extra .x-side{margin-bottom:26px}
-.extra .x-side h2{margin-top:8px}
-.extra .x-side p{max-width:34em;margin-top:11px}
-.extra details summary{min-height:65px;gap:10px}
-.extra summary strong{font-size:20px}
-.extra .x-zh em{font-size:23px}
-.extra .x-text{padding:0 0 20px;font-size:15.5px}
-.extra .x-list a{font-size:15px;line-height:1.6}
-.extra .x-time{display:block;padding:19px 0}
-.extra .x-time h3{font-size:21px;margin-top:6px}
-.extra .x-last{padding-top:28px}
-.extra .x-way{font-size:15px}
-}
-@media(prefers-reduced-motion:reduce){.extra *,.extra *:before,.extra *:after{transition:none!important}}
-</style>`;
-const safe=s=>String(s??'').replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]));
-const way=(url,text,cls='x-way')=>{
-  const ext=url.startsWith('https://');
-  return `<a class="${cls}" href="${safe(url)}"${ext?' target="_blank" rel="noopener noreferrer"':''}><span>${safe(text)}</span><span class="x-arrow" aria-hidden="true">${ext?'↗':'→'}</span></a>`;
-};
-const acts=(...a)=>`<div class="actions">${a.join('')}</div>`;
-const head=(code,title,copy,links,art,slim=false,note='')=>`<section class="x-start${slim?' x-slim':''}"><div><div class="eyebrow">${code}</div><h1>${title}</h1><p class="lead">${copy}</p>${links}${note?`<p class="x-note">${note}</p>`:''}</div>${art}</section>`;
-const part=(code,title,html,copy='')=>`<section class="x-part"><div class="x-side"><div class="eyebrow">${code}</div><h2>${title}</h2>${copy?`<p>${copy}</p>`:''}</div><div class="x-body">${html}</div></section>`;
-const fold=(label,title,body,open=false)=>`<details${open?' open':''}${/[元核形]/.test(label)?' class="x-zh"':''}><summary><em>${label}</em><strong>${title}</strong><i class="x-sign" aria-hidden="true"></i></summary><div class="x-text">${body}</div></details>`;
-const end=(copy,...links)=>`<div class="x-last"><p>${copy}</p>${acts(...links)}</div>`;
-const ordered=items=>`<ol>${items.map(x=>`<li>${x}</li>`).join('')}</ol>`;
-const reads=items=>`<div class="x-list">${items.join('')}</div>`;
-const book=id=>window.HHQBOOKS.find(x=>x.id===id);
-const passage=(id,key,label)=>{const b=book(id),i=b.chapters.findIndex(x=>x.id===key);return way('#read/'+id+'/'+i,label||b.chapters[i].title)};
-const article=id=>window.HHQESSAYS.find(x=>x.id===id);
-const essay=id=>way('#essay/'+id,article(id).title);
-const art=no=>{
- const id='jing-mi-de-kuang-chao',p=book(id).chapters[no-1];
- return `<figure class="x-art"><a href="#read/${id}/${no-1}" aria-label="读《${safe(p.title)}》，赏亮子插画"><img class="x-round" src="${safe(p.image)}" alt="${safe(p.imageAlt)}"><figcaption>${safe(p.imageAlt.replace('亮子绘制的原书插画',''))}　亮子绘 <span aria-hidden="true">↗</span></figcaption></a></figure>`;
-};
-const body='shenti-shiheng';
-const parts=[
- ['元','生命的本根','人在尚未被外部评价体系完全定义之前，更本初、更清明、更完整的存在状态。','yuan-shengming-de-ben-gen','ren-bu-shi-canque'],
- ['核','生命的中轴','从本体中生长出来、能够长期组织人生的方向与愿心，是“我真正为何而活”的深处召唤。','he-fang-xiang-cong-ben-ti-zhong-sheng-zhang','yuan-xin-bu-ken-xi-mie-de-huo'],
- ['形','进入现实的身体','行动、作品、关系、事业与共同体，让内在之光被现实承载、被时间看见。','xing-yuan-jing-jin-ru-shi-jie-de-shen-ti','jian-kang-yuan-jing-de-zhou-yu-zai-ti']
-];
-const arts=[
- ['家庭','愿景也要能在亲密与养育中留下温度。'],
- ['事业','从工作与创造里，看一个人选定的方向怎样落在现实里。'],
- ['精神','人在时间、苦难与无常里，怎样越来越清明？'],
- ['知识建构','一时的感动，怎样长成可以说清、可以传递的思想？'],
- ['社会关系','从一个人到一群人，看看相遇与相处中各自的分寸。'],
- ['健康','身体承载着理想，也承载着每一天的生活。']
-];
-const drop=([item,title,copy,href,label],i)=>fold(item,title,`<p>${copy}</p>${acts(way(href,label))}`,i===0);
-const pages={
- courses:()=>head('课程　／　学习与实践','把理解，<br>带回行动。','在阅读中建立认识，在交流中辨清问题，再把学到的东西，放回自己的生活。',acts(way('#health','古中医','btn'),way('#vision','愿景思维','btn line')),art(71))+
- part('两条学习路径','从哪里开始？',
- fold('01','古中医','<p>从阴阳五行到日常观察，从理解生命到照顾生活。通过阅读与实践，学习把人放在方法之前。</p>'+ordered(['阴阳与五行','记录与理解','饮食、活动与起居'])+acts(way('#book/'+body,'读古中医著作'),passage(body,'ch08','从日常观察读起')),true)+
- fold('02','愿景思维','<p>从理解一个人出发，逐渐走向方向、关系与行动。现有课程路径包括愿景基础、线下徒步与愿景师培训的雏形。</p>'+ordered(['一阶　愿景基础','二阶　线下徒步','三阶　愿景师培训'])+acts(way('#vision','读元、核、形与六艺'),essay('yuan-shengming-de-ben-gen'))),
- '这里介绍长期学习方向。具体日期与参加方式，请到官网联系。')+
- end('让学习有节律，让行动有来处。',way('#essays','阅读公开文章'),way(urls.contact,'课程咨询与邀请','btn')),
- health:()=>head('古中医　／　健康与服务','从理解生命，<br>到照顾生活。','用古中医的语言，看见生命的往来。让每一次学习，都能回到具体的日常。',acts(way('#book/'+body,'从一本书开始','btn'),way(urls.home,'上医健康管理服务表')),
- `<figure class="x-art x-volume"><a href="#book/${body}"><img width="1024" height="1536" style="height:auto" src="${book(body).cover}" alt="《${book(body).title}》封面"><figcaption>身体与日常　／　何华清 著</figcaption></a></figure>`,false,'本栏用于传统文化学习与日常健康观察，不作为诊断或治疗建议。')+
- part('学习　／　观察　／　实践','读进去，也用起来。',
- fold('01','先看见人，再学习方法。','<p>从一本完整的书开始，理解阴阳五行的传统表达，也把目光放回一个人的生活。</p>'+acts(way('#read/'+body+'/0','从卷首开始读')),true)+
- fold('02','观察日常，留下真实记录。','<p>读懂观察的方法与边界，再去记录睡眠、饮食、活动和自己的感受。</p>'+reads([passage(body,'ch08'),passage(body,'appendix4')]))+
- fold('03','把照顾，做成一件小事。','<p>在饮食、活动、情绪与起居之间，找到一件可以慢慢坚持的事。</p>'+acts(passage(body,'ch12'))))+
- part('官网服务','健康记录',`<p class="x-copy">建立档案，记录变化，持续跟进。</p>${acts(way(urls.home,'到官网填写服务表','btn'))}<p class="x-note">健康资料请在官网登录后填写。此页不收集健康资料。</p>`,
- '服务表和跟进记录在官网打开。')+
- end('也请留意观察的边界。',passage(body,'appendix4','什么时候停止自我观察并求助')),
- vision:()=>head('愿景思维　／　思想与实践','元、核、形','元是本根，核是中轴，形是进入现实后的身体。它们帮助我们看见，一个人如何从内在成立，再进入现实。',acts(way('#essay/yuan-shengming-de-ben-gen','读《元》','btn'),way('#essays','浏览文章')),art(48))+
- part('从理解到生活','看见根，也看见方向。',parts.map(([k,t,desc,...ids],i)=>fold(k,t,`<p>${desc}</p>${reads(ids.map(essay))}`,!i)).join(''))+
- part('六艺','从具体的生活读起。',arts.map(([t,d],i)=>fold('0'+(i+1),t,`<p>${d}</p>${reads(window.HHQESSAYS.filter(x=>x.kind==='文章'&&x.topic===t).map(x=>essay(x.id)))}`,!i)).join(''),'六个日常主题。展开其中一项，选一篇此刻想读的文章。')+
- end('从一篇文章，走到一次实践。',way('#courses','学习与实践'),way('#poems','走进诗歌')),
- about:()=>head('关于何华清　／　医生与作者','先理解一个人，<br>再谈如何帮助他生长。','以医学面对身体，以写作保存思考。也以音乐，留下一段可以安静相伴的时间。',acts(way('#books','阅读著作','btn'),way('#music/shixu','听《时序》')), '<figure class="x-art x-orbit"><img src="/edition-31/art/pages/paper-orbit.jpg" alt="薄薄的书页在自然光中展开，形成一个开放的环"></figure>')+
- part('同一条路，不同的表达','身体、写作与愿景','<p class="x-copy">我所关心的，是一个人怎样重新安顿自己的身体、家庭、事业与精神。医学、写作与愿景思维，共同指向这条仍在生长的生命主线。</p>'+acts(way('#health','从身体读起'),way('#vision','理解愿景思维'))) +
- part('一路走来','在时间里，慢慢成形。',[
- ['2012—2014','从书写开始','日记、散文与思考，保存关于时间、孤独、信念与人的追问。','/books/chuan-yue-shi-kong-de-ai/','读《穿越时空的爱》'],
- ['2021—2023','走入真实的现场','《一周一会》把长期思考带回人与人的相遇，在讲述中继续检验。','#book/yizhou-yihui','读《一周一会》'],
- ['2024','从问题走入日常','《一日一问》与《愿景法则》的整理，为深的问题寻找更短、更清楚的入口。','#vision','走进愿景思维'],
- ['此后','继续写，也继续实践','持续整理书稿、音乐与学习路径，让理解能够被保存、被学习，也被传递。','#music','听音乐']
- ].map(([date,t,d,url,label])=>`<div class="x-time"><time>${date}</time><div><h3>${t}</h3><p>${d}</p>${way(url,label)}</div></div>`).join(''))+
- end('认识一个人，也从他的作品开始。',way('#poems','读一首诗'),way('#contact','联系与交流','btn')),
- contact:()=>head('联系　／　交流与合作','从一次真诚的<br>沟通开始。','课程交流、讲座邀请、写作与内容合作，欢迎清楚地说说你的来意。',acts(way(urls.contact,'查看官网联系方式','btn')),art(26),true,'请在官网查看微信与邮箱。')+
- part('写信之前','说说你的来意。',[
- ['01','课程交流与讲座邀请','可以说明希望交流的主题、时间与参加人数。','#courses','先看课程方向'],
- ['02','写作与内容合作','可以说明计划发布的平台、合作形式与期待。','#books','浏览著作']
- ].map(drop).join(''))+end('适合完整说明的事情，可以写一封邮件。',way(urls.contact,'到官网查看邮箱')),
- account:()=>head('账号　／　个人服务','我的账号','登录、注册、个人资料与阅读记录，都在官网账号页处理。',acts(way(urls.account,'到官网登录或注册','btn')),'<figure class="x-art"><a href="#read/jing-mi-de-kuang-chao/poem-059"><img class="x-round" src="/edition-31/library/images/jing-mi-de-kuang-chao-poem-059.webp" alt="亮子绘制的原书插画《门》"><figcaption>《门》　亮子绘 ↗</figcaption></a></figure>',true,'请在账号页完成身份验证。')+
- part('账号与阅读','你想去哪里？',[
- ['01','账号与个人资料','请在官网账号页登录，查看或管理自己的个人资料。',urls.account,'打开官网账号页'],
- ['02','私人晨读','登录后核验私人阅读权限。','/account/founders/','打开私人晨读'],
- ['03','我的晨报','请在官网核验账号权限。','https://www.hehuaqing.com/morning/mine/','去官网验证'],
- ['04','阅读记录','本机的阅读进度只保存在当前浏览器。','#study/recent','接着读'],
- ['05','阅读隐私','了解官网如何处理阅读记录。',urls.privacy,'查看隐私说明'],
- ['06','本机书房','继续阅读这台设备上打开过的作品。','#study','回到我的书房']
- ].map(drop).join(''))+end('还想再读一会儿？',way('#books','走进著作'),way('#essays','浏览文章')),
- team:()=>head('团队　／　协作与服务','团队工作台','团队协作、任务与服务安排，请在官网登录后按团队权限进入。',acts(way(urls.team,'进入官网工作台','btn')),art(41),true,'本页只提供入口，不显示成员或客户资料。')+
- part('官网服务','按需进入。',[
- ['01','我的客户','查看自己服务的客户档案与跟进记录。登录后进入。',urls.clients,'在官网查看我的客户'],
- ['02','学员列表','学员资料、本人记录与数字性格，仅向有权限的管理账号开放。',urls.students,'在官网打开学员列表'],
- ['03','数字性格','生日三角形与数字特征，登录并获授权后查看。',urls.numbers,'在官网查看数字性格']
- ].map(drop).join(''),'所有服务均在官网新标签页打开，能看到的内容由当前登录账号的权限决定。')+
- end('建立档案，记录变化，持续跟进。',way('#health','健康与服务'),way(urls.home,'打开上医健康管理服务表'))
-};
-window.extraPage=key=>Object.hasOwn(pages,key)?css+'<div class="extra wrap x-'+key+'">'+pages[key]()+'</div>':'';
-})();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ;
 /* Thumbnail URLs for shelves and list views. Detail views retain the originals. */
@@ -1717,7 +1717,7 @@ async function play(id,at=0){
  if(!song)return
  if(now===song&&!audio.paused){audio.pause();return}
  if(now!==song){
- now=song;audio.src=song.src;if(at)audio.currentTime=at
+ now=song;audio.preload='auto';audio.src=song.src;if(at)audio.currentTime=at
  player.innerHTML=`<div class="wrap"><a href="#music/${song.a.id}" class="playing"><img src="${thumb31(song.a.cover)}" alt=""><span>${esc(song.title)}</span></a><div class="transport">${act('prev','','player-skip-back','bare','上一首')}${act('pause','','player-play','disc','播放或暂停')}${act('next','','player-skip-forward','bare','下一首')}</div><div class="slider"><small id="elapsed">0:00</small><input type="range" aria-label="播放进度" min="0" value="0" max="${song.seconds}" step="0.1"><small>${song.duration}</small></div>${act('loop','','repeat',loop?'bare active':'bare','单曲循环')}${act('playlist','','playlist','bare','播放列表')}${act('silence','','x','bare','收起并停止')}</div>`
  $('input',player).oninput=e=>audio.currentTime=+e.target.value
  player.hidden=false;document.body.classList.add('has-audio')
@@ -1736,10 +1736,11 @@ audio.onended=()=>{if(loop){audio.currentTime=0;play(now.id)}else skipSong(1)}
 let full31=false, allText31=false
 const partLoads31=new Map()
 const partPath31='/edition-31/library/leaf-2/'
-const leaf31=async (key)=>{
+const leaf31=async (key,low=false)=>{
+ if(seenLeaf31.has(key))return seenLeaf31.get(key)
  if(partLoads31.has(key))return partLoads31.get(key)
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),60000)
- const op=fetch(partPath31+key+'.json'+((key==='index'||/^4[0-4]$/.test(String(key)))?'?v=yihui-20261213-r1':/^[4-8]$/.test(String(key))?'?v=letters-20261213':''),{credentials:'omit',signal:controller.signal,priority:key==='index'?'high':'auto'}).then(r=>{if(!r.ok)throw Error('无法打开章节');return r.json()}).finally(()=>{clearTimeout(timer);partLoads31.delete(key)})
+ const op=leafFetch31(key,()=>fetch(partPath31+key+'.json'+((key==='index'||/^4[0-4]$/.test(String(key)))?'?v=yihui-20261213-r1':/^[4-8]$/.test(String(key))?'?v=letters-20261213':''),{credentials:'omit',signal:controller.signal,priority:low?'low':'high'})).then(r=>{if(!r.ok)throw Error('无法打开章节');return r.json()}).finally(()=>{clearTimeout(timer);partLoads31.delete(key)})
  partLoads31.set(key,op)
  return op
 }
@@ -2841,482 +2842,482 @@ function waitStage31(){
 
 
 ;
-/* Local reviews use the existing world31 records. Nothing here grants access,
-   modifies storage, or sends a reader's decisions to the official site. */
-;(()=>{
-'use strict'
-const dayOK=d=>typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d
-const idOK=t=>typeof t==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,90}$/.test(t)
-const text=v=>typeof v==='string'?esc(v):''
-const own=(q,n=document)=>n.querySelector(q)
-const all=(q,n=document)=>Array.from(n.querySelectorAll(q))
-const issue=d=>{
- const list=HHQNEWS.filter(b=>W31.is(b)&&b.date===d)
- return list.length===1?list[0]:null
-}
-const latest=()=>HHQNEWS.filter(W31.is).map(x=>x.date).sort().at(-1)
-const way=(zone,day,id)=>'#world/'+zone+'/'+day+(idOK(id)?'/'+id:'')
-const link=(h,label,extra='')=>'<a href="'+esc(h)+'" '+extra+'>'+esc(label)+icon('arrow-narrow-right',16)+'</a>'
-const privateLink=()=>'<a class="dispatch-private" href="'+esc(W31.mine)+'" target="_blank" rel="noopener noreferrer" aria-label="我的晨报，前往官网验证阅读权限，新窗口打开">'+icon('lock',15)+'<strong>我的晨报</strong><span>官网验证</span>'+icon('arrow-up-right',14)+'</a>'
-const tool=(zone,caption)=>'<button type="button" data-dispatch-recall="'+zone+'" aria-haspopup="dialog">'+caption+'<span data-d-count hidden></span></button>'
-const tools=()=>'<div class="dispatch-actions">'+tool('question','我的判断')+tool('watch','我的追踪')+'</div>'
-const idsOf=(b,zone)=>b.sections.map((s,i)=>({s,i,id:W31.href(b,i).split('/')[2]})).filter(row=>W31.back(b,row.i)===way(zone,b.date))
-function section(b,zone,id){
- if(!b||!idOK(id))return null
- const rows=idsOf(b,zone).filter(x=>x.id===id)
- if(rows.length!==1||W31.canonical('#news/'+b.date+'/'+id)!=='#news/'+b.date+'/'+id)return null
- return rows[0]
-}
-function record(day){
- const r=read('world31.'+day,null)
- if(!r||typeof r!=='object'||Array.isArray(r)||(r.date&&r.date!==day))return null
- const answers=Array.isArray(r.answers)?r.answers.filter(x=>x&&['会','不会','还看不清'].includes(x.choice)):[]
- const checks=Array.isArray(r.checks)?r.checks.filter(x=>x&&idOK(x.id)&&typeof x.text==='string'):[]
- const active=new Set(Array.isArray(r.watch)?r.watch.filter(idOK):[])
- const ids=[...new Set([...active,...checks.map(t=>t.id)])]
- if(!answers.length&&!ids.length)return null
- return {day,b:issue(day),answers,ids,active,checks,review:typeof r.review==='string'?r.review:''}
-}
-function archive(){
- const days=new Set(HHQNEWS.filter(W31.is).map(b=>b.date))
- const prefix=keyPrefix+'world31.'
- try{
-  for(let i=0;i<localStorage.length;i++){
-   const key=localStorage.key(i)
-   if(key?.startsWith(prefix)&&dayOK(key.slice(prefix.length)))days.add(key.slice(prefix.length))
-  }
- }catch{}
- return [...days].filter(dayOK).sort().reverse().map(record).filter(Boolean)
-}
-function counts(scope){
- const rows=archive()
- for(const btn of all('[data-dispatch-recall]',scope)){
-  const n=own('[data-d-count]',btn)
-  if(!n)continue
-  const value=btn.dataset.dispatchRecall==='watch'?rows.reduce((n,r)=>n+r.ids.length,0):rows.filter(r=>r.answers.length).length
-  n.hidden=!value;n.textContent=String(value)
- }
-}
-const entry=(when,heading,t)=>'<div class="dispatch-entry"><div><b>'+esc(heading)+'</b>'+(when?'<time>'+text(when)+'</time>':'')+'</div>'+(t?'<p>'+text(t)+'</p>':'')+'</div>'
-const unavailable=b=>'<p class="dispatch-warning">'+(b?'稿件标识有变，无法确认原位置。':'这期原报暂未载入。')+'已保留本机记录。</p>'
-function controls(b,zone,unit){
- return '<div class="dispatch-links">'+link(way(zone,b.date,unit),zone==='question'?'回到原判断':'回到原期追踪','data-dispatch-locate')+
-  (zone==='question'?link(way('studio',b.date,'review'),'写本期复盘','data-dispatch-locate'):link('#news/'+b.date+'/'+unit,'读原稿'))+'</div>'
-}
-function decisions(row){
- const {answers,b,day}=row
- const first=answers[0]
- // Validate both the issue and unit. Never use the new head story's ordinal.
- const unit=first.unit||((typeof first.href==='string'&&first.href.startsWith('#news/'+day+'/'))?first.href.split('/')[2]:null)
- const x=section(b,'question',unit)
- const aligned=x&&idsOf(b,'question')[0]?.id===unit&&answers.every(a=>(!a.unit||a.unit===unit)&&(!a.href||W31.canonical(a.href)==='#news/'+day+'/'+unit))
- const title=text(first.question)||text(x?.s?.title)||'当期判断'
- return '<h3>'+title+'</h3>'+answers.map((a,i)=>{
-  const pct=a.confidence!==null&&Number.isFinite(a.confidence)&&a.confidence>=0&&a.confidence<=100?' · '+a.confidence+'%':''
-  const row=(i?'修订 '+i:'初判')+'　'+a.choice+pct
-  return (i&&a.question&&a.question!==answers[i-1].question?'<p class="dispatch-warning">修订时的问题　'+text(a.question)+'</p>':'')+entry(a.at,row,a.reason)+(a.afterReading?'<small class="dispatch-mark">读过分析后作答</small>':'')
- }).join('')+
- (row.review?entry('','本期复盘',row.review):'')+
- (aligned?(x.s.title!==first.question&&first.question?'<p class="dispatch-warning">题面已有修订，上方保留当时的问题。</p>':'')+controls(b,'question',unit):unavailable(b))
-}
-function tracking(row){
- const {b,ids,checks,active,day}=row
- return ids.map(id=>{
-  const x=section(b,'watch',id),notes=checks.filter(n=>n.id===id)
-  const aligned=x&&notes.every(a=>!a.href||W31.canonical(a.href)==='#news/'+day+'/'+id)
-  return '<section class="dispatch-event"><small>'+(active.has(id)?'正在追踪':'已取消追踪，留存进展')+'　·　'+notes.length+' 条进展</small>'+
-   '<h3>'+(aligned?text(x.s.title):'原稿编号　'+esc(id))+'</h3>'+
-   notes.map((n,i)=>entry(n.at,'进展 '+(i+1),n.text)).join('')+
-   (aligned?controls(b,'watch',id):unavailable(b))+'</section>'
- }).join('')
-}
-function openArchive(zone){
- const activeDay=own('.w31[data-day]')?.dataset.day||own('[data-d-issue]')?.dataset.dIssue||latest()
- const current=issue(activeDay)
- const problem=current&&idsOf(current,'question')[0]?.s
- const inactive=problem&&(problem.result||!dayOK(problem.due)||dateOf()>=problem.due)
- const emptyCopy=zone==='question'?(inactive?'本期判断已截止。还可以回看题目和编辑分析。':'选一个答案，写下理由。读过分析后仍可以修订。'):'遇到想继续了解的事，点「追踪这件事」，以后可以补记进展。'
- const title=zone==='question'?'我的判断':'我的追踪'
- const rows=archive().filter(row=>zone==='question'?row.answers.length:row.ids.length)
- const local=read('world31.paused',false)?'本机保存已暂停。可在晨报手记中恢复。':'记录仅保存在当前浏览器，按晨报原期排列。'
- const options=rows.map(r=>'<option value="'+r.day+'">'+r.day+'</option>').join('')
- const filter=rows.length>1?'<label class="dispatch-select">按原期查看<select aria-label="按原期查看"><option value="">全部 '+rows.length+' 期</option>'+options+'</select></label>':''
- popup(title,'<div class="dispatch-journal" data-d-journal="'+zone+'"><p class="dispatch-copy">'+local+'</p>'+filter+'<div data-d-items></div></div>','drawer dispatch-drawer')
- const view=own('[data-d-items]',box),select=own('.dispatch-select select',box)
- box.addEventListener('close',()=>{if(!box.open&&box.contains(view))view.replaceChildren()},{once:true})
- function draw(date){
-  const list=date?rows.filter(row=>date===row.day):rows
-  view.innerHTML=list.length?list.map((r,i)=>{
-    const label=zone==='question'?r.answers.length+' 次判断':r.ids.length+' 项记录'
-    const number=r.b?.number??r.b?.no
-    return '<details class="dispatch-issue" '+(i===0?'open':'')+'><summary><span>'+r.day+(number!=null?' · 第 '+esc(String(number).padStart(3,'0'))+' 期':'')+'</span><span>'+label+'</span></summary><div>'+(zone==='question'?decisions(r):tracking(r))+'</div></details>'
-   }).join(''):'<div class="dispatch-empty"><h3>'+(zone==='question'?'还没有保存过判断':'还没有追踪记录')+'</h3><p>'+emptyCopy+'</p>'+
-   (activeDay?link(way(zone,activeDay),zone==='question'?'看本期判断题':'看本期追踪','data-dispatch-locate'):'')+'</div>'
- }
- if(select)select.addEventListener('change',()=>draw(select.value))
- draw('')
-}
-function focusEntry(root,key){
- if(!root||!root.isConnected)return
- const day=root.dataset.day,zone=root.dataset.zone,b=issue(day)
- let item
- if(!key)item=own('.w-body',root)
- else if(zone==='studio' && key === 'review')item=own('#w-review',root)
- else if(zone==='question'&&section(b,zone,key)&&idsOf(b,zone)[0]?.id===key)item=own('.w-old .w-log',root)||own('.w-judge',root)
- else if(zone==='watch'&&section(b,zone,key))item=all('[data-track]',root).find(el=>el.dataset.track===key)
- if(!item){toast('原期里找不到对应稿件，请核对原期记录。');return}
- for(const x of all('.dispatch-target',root))x.classList.remove('dispatch-target')
- item.classList.add('dispatch-target');item.tabIndex=-1
- item.focus({preventScroll:true});item.scrollIntoView({block:'start'})
-}
-function catalog(root){
- for(const line of all('#w-hits .w-hit .w-line',root)){
-  if(own('[data-d-catalog]',line))continue
-  const day=own('a[href^="#world/question/"]',line)?.getAttribute('href').split('/')[2]
-  if(dayOK(day)&&issue(day))line.insertAdjacentHTML('beforeend',link(way('watch',day),'本期追踪','data-d-catalog'))
- }
-}
-function enhanceWorld(root){
- const day=root.dataset.day,zone=root.dataset.zone
- if(!dayOK(day)||!issue(day)||root.dataset.dispatchReady)return
- root.dataset.dispatchReady='1'
- const header=own('.w-editions',root),info=own('a[href^="#world/mine/"]',header)
- if(info){
-  info.textContent='权限说明';info.classList.add('dispatch-info')
-  info.setAttribute('aria-label','我的晨报权限说明')
-  info.insertAdjacentHTML('beforebegin',privateLink())
- }
- const line=own('.w-tools',root)
- line.insertAdjacentHTML('afterend','<div class="dispatch-strip" data-d-issue="'+day+'"><span class="dispatch-date">出版日期 · '+day+'</span>'+tools()+'</div>')
- const note=own('.w-note',root)
- if(note&&zone!=='original'&&day===latest())note.hidden=true
- if(note&&zone!=='original'&&day!==latest()&&note.firstChild?.nodeType===3)note.firstChild.textContent='你正在阅读往期晨报'
- counts(root)
- if(zone==='library'){
-  catalog(root)
-  root.addEventListener('input',e=>{if(e.target.matches('#w-q,#w-date'))catalog(root)})
- }
- root.addEventListener('click',e=>{
-  const op=e.target.closest('[data-w]')?.dataset.w.split('/')[0]
-  if(['vote','track','evidence','delete'].includes(op))counts(root)
-  if(zone==='library'&&['sort','reset','tag'].includes(op))catalog(root)
- })
- const extra=location.hash.split('/')[3]
- if(extra&&idOK(extra)&&['watch','question','studio'].includes(zone))requestAnimationFrame(()=>focusEntry(root,extra))
-}
-function enhanceArticle(article){
- const r=typeof reading==='undefined'?null:reading
- if(!r||!W31.is(r.b)||own('.dispatch-article',article))return
- const day=r.b.date
- const meta=own('.b31-meta',article)
- if(!meta||!dayOK(day))return
- const byline=own('.byline',meta)
- if(byline)byline.textContent='世界晨报　·　'+day+(r.b.number!=null?'　·　第 '+String(r.b.number).padStart(3,'0')+' 期':'')
- meta.insertAdjacentHTML('afterend','<nav aria-label="晨报与本机记录" class="dispatch-article" data-d-issue="'+day+'">'+privateLink()+tools()+'</nav>')
- counts(article)
-}
-document.addEventListener('click',e=>{
- const button=e.target.closest('button[data-dispatch-recall]')
- if(button&&['watch','question'].includes(button.dataset.dispatchRecall)){openArchive(button.dataset.dispatchRecall);return}
- const a=e.target.closest('a[data-dispatch-locate]')
- if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return
- const [,zone,day,key]=a.getAttribute('href').split('/')
- const root=own('.w31[data-day]')
- if(!root||root.dataset.day!==day||root.dataset.zone!==zone)return
- // Keep unsaved text and the reader's current context when already on this issue.
- e.preventDefault();e.stopPropagation()
- if(box.open)box.close()
- focusEntry(root,key)
-},true)
-window.enhanceDispatch=()=>{
- const root=own('#main .w31[data-day]')
- if(root)enhanceWorld(root)
- const article=own('#main article.b31-reading')
- if(article)enhanceArticle(article)
-}
-})()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ;
-/* 本机书房。只在已完成渲染的书房中装配，手记和草稿沿用当前身份的读写接口。 */
-;(()=>{
-'use strict'
-const array=x=>Array.isArray(x)?x.filter(x=>x&&typeof x==='object'):[]
-const str=s=>typeof s==='string'?s:''
-const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{}
-const tags={action:'实践记录',week:'周复盘',month:'月沉淀'}
-const hint={action:'先记下发生的事',week:'这一周，什么让我改了主意？',month:'这个月，什么判断值得留下？'}
-const prompts={
- action:['我试了什么？对方怎样回应？','再试一次，我想改动哪一步？'],
- week:['当时我怎么想？后来，哪一件事让我重新看待它？','选一个具体的场合试一试。看到什么，我会改变判断？'],
- month:['用自己的话写下一个判断。它在什么时候成立，什么时候会失效？','下个月再用一次，留下一个支持它的事实，也留心反例。']
-}
-const valid=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d
-const shift=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10)
-const month=(d,n)=>new Date(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1+n,1)).toISOString().slice(0,10)
-const first=(d,k)=>k==='month'?d.slice(0,7)+'-01':k==='week'?shift(d,-((new Date(d).getUTCDay()+6)%7)):d
-const after=(d,k,n)=>k==='month'?month(d,n):shift(d,n*(k==='week'?7:1))
-const label=(d,k)=>k==='month'?d.slice(0,7):d
-const href=(k,d)=>'#study/'+k+'/'+label(first(d,k),k)
-const cn=(d,y=true)=>(y?d.slice(0,4)+'年':'')+Number(d.slice(5,7))+'月'+(d.length>7?Number(d.slice(8))+'日':'')
-const range=(k,a,b)=>k==='week'?cn(a)+' 至 '+cn(b,a.slice(0,4)!==b.slice(0,4)):cn(label(a,k))
-const digest=s=>{let a=2166136261,b=5381;for(const c of s){const n=c.codePointAt(0);a=Math.imul(a^n,16777619);b=Math.imul(b,33)^n}return (a>>>0).toString(36)+(b>>>0).toString(36)}
-const stamp=x=>{
- if(!x)return ''
- if(valid(x))return x
- const m=typeof x==='string'&&x.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})/)
- if(m){const day=m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');return valid(day)?day:''}
- const t=new Date(x)
- return Number.isFinite(+t)?dateOf(t):''
-}
-function safe(h){
- if(typeof h!=='string')return ''
- if(/^#(?:read|essay|news|world|book|research|music|study)(?:\/[\w.-]+)*$/.test(h))return h
- if(h===pub||h.startsWith(pub+'#')&&/^#[\w-]+$/.test(h.slice(pub.length)))return h
- if(h===pub002||h.startsWith(pub002+'#')&&/^#[\w-]+$/.test(h.slice(pub002.length)))return h
- if(owner&&h.startsWith('reader/index.html#')&&/^reader\/index\.html#[\w-]+$/.test(h))return h
- return ''
-}
-const journal=()=>obj(read('journal',{}))
-const journalRows=()=>Object.entries(journal()).flatMap(([id,raw])=>{
- const m=/^(action|week|month)_(\d{4}-\d\d(?:-\d\d)?)$/.exec(id)
- if(!m)return []
- const kind=m[1],day=m[2]+(kind==='month'?'-01':'')
- return valid(day)?[{id,kind,day,raw:obj(raw)}]:[]
-})
-function material(){
- const out=[],ids=new Set()
- function add(type,ref,title,body,note,source,day,group=type,kind=''){
-  const text=str(body).trim(),memo=str(note).trim()
-  if(!text&&!memo)return
-  const key=type+'-'+digest(ref)
-  if(ids.has(key))return
-  ids.add(key)
-  out.push({key,type,title:str(title)||type,text,note:memo,href:safe(source),day,group,kind})
- }
- for(const n of array(read('notes',[]))){
-  const h=safe(n.href);if(!h)continue
-  let book=window.HHQBOOKS?.find(b=>b?.id===h.split('/')[1])
-  const kind=h.startsWith('#news')?'世界晨报':book?'著作':n.source==='poem'||n.desc==='诗歌'?'诗歌':'文章'
-  const group=book?.title||(kind==='世界晨报'?kind:kind+' · '+str(n.title))
-  const title=book?.title&&book.title!==n.title?book.title+' · '+str(n.title):str(n.title)
-  add(kind,[h,n.anchor||'',n.text].join('|'),title,n.text,n.note,h,stamp(n.time),group,'note')
- }
- const ns='hhq31ed.'+(owner?'':'guest.')+'founders.',tag='.001-walt-disney'
- const get=k=>read(ns+k+tag,[],true)
- array(get('clips')).forEach((n,i)=>add('创始人晨读',[n.sid,n.i,n.text].join('|'),n.title||'长椅上的父亲',n.text,n.note,pub+'#clipping-'+i,stamp(n.time)))
- f3decisions().forEach((n,i)=>add('创始人晨读',[n.time,n.choice,n.why].join('|'),'长椅上的父亲 · 我的判断',n.choice,n.why,pub+'#vote',stamp(n.time)))
- f3decisions(f3key002).forEach((n,i)=>add('创始人晨读',['002',n.time,n.choice,n.why].join('|'),'灯亮之后，谁来收账？ · 我的判断',n.choice,n.why,pub002+'#vote',stamp(n.time)))
- const thoughts=get('note')
- if(Array.isArray(thoughts))add('创始人晨读','founders:note','长椅上的父亲 · 本期手记','',thoughts.map(str).filter(Boolean).join('\n'),pub+'#mine','')
- if(owner&&typeof snap==='function'){
-  const snapshot=snap()
-  for(const n of array(snapshot?.notes)){
-   const dest=/^#?[\w-]+$/.test(str(n.href))?n.href.replace(/^#/,''):'resume'
-   add('私人晨读',dest+'|'+n.text,'长椅上的父亲',n.text,n.note,mine(dest),stamp(n.time))
-  }
- }
- for(const issue of array(window.HHQNEWS)){
-  const day=issue.date
-  if(!valid(day))continue
-  const rec=obj(read('world31.'+day,{}))
-  if(rec.date&&rec.date!==day)continue
-  const u='#world/studio/'+day,date=stamp(rec.time),base=day+' · '
-  add('世界晨报',day+'note',base+'晨报手记',rec.quote?.quote,rec.note,safe(rec.quote?.href)||u,stamp(rec.noteAt)||date)
-  add('世界晨报',day+'review',base+'回看判断',rec.review,'',u,stamp(rec.reviewedAt)||date)
-  for(const n of array(rec.answers))add('世界晨报',[day,n.at,n.choice,n.reason].join('|'),n.question||base+'判断',n.choice,n.reason,safe(n.href)||'#world/question/'+day,stamp(n.at)||date)
-  for(const n of array(rec.checks))add('世界晨报',[day,n.at,n.id,n.text].join('|'),base+'追踪记录',n.text,'',safe(n.href)||'#world/watch/'+day,stamp(n.at)||date)
- }
- for(const {id,kind,day,raw} of journalRows()){
-  if(kind==='month')continue
-  add(tags[kind],id,cn(day)+(kind==='week'?' 起 · 周复盘':' · 实践记录'),raw.text,raw.next,href(kind,day),day,tags[kind],kind)
- }
- return out.sort((a,b)=>b.day.localeCompare(a.day))
-}
-const escapeMD=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/([\\`*_\[\]#|])/g,'\\$1')
-function publicUrl(h){
- if(!h)return ''
- if(h.startsWith(pub))return h.includes('#mine')||h.includes('#clipping')?site+pub:site+h
- if(h.startsWith(pub002))return site+h
- const [kind,id,ch]=h.split('/')
- let u=''
- if(kind==='#read'){
-  const b=window.HHQBOOKS?.find(x=>x.id===id)
-  const c=Array.isArray(b?.chapters)?(b.chapters.find(c=>c.id===ch)||b.chapters[legacyUnitYh31(id,ch)]):null
-  u=c?.url||b?.url
- }else if(kind==='#essay')u=window.HHQESSAYS?.find(x=>x.id===id)?.url
- else if(kind==='#news')u=window.HHQNEWS?.find(x=>x.date===id)?.url
- else if(kind==='#world')u=window.HHQNEWS?.find(x=>x.date===ch)?.url
- return /^https:\/\/www\.hehuaqing\.com\/[\w/?.%#=-]+$/.test(u||'')?u:''
-}
-function clearDraft(key){try{localStorage.removeItem(keyPrefix+key)}catch{}}
-function enhance(){
- const nav=document.getElementById('deskbar')
- if(!nav||nav.dataset.reviewMounted)return
- const parts=location.hash.split('/'),kind=parts[1],now=dateOf()
- if(!['#study','#my'].includes(parts[0]))return
- nav.dataset.reviewMounted='1'
- if(!Object.hasOwn(tags,kind)){
-  if(!kind||kind==='recent'||kind==='notes'){
-   nav.insertAdjacentHTML('afterend','<div class="rv-invite"><span>把读过的，带回生活里。</span><a href="#study/week">写周复盘 '+icon('arrow-narrow-right',16)+'</a><a href="#study/month">月沉淀</a></div>')
-  }
-  return
- }
- const form=nav.parentElement.querySelector('.journalform')
- if(!form)return
- const requested=parts[2]||''
- const day=/^\d{4}-\d\d$/.test(requested)?requested+'-01':requested
- const start=first(valid(day)&&day<=now?day:now,kind),stop=shift(after(start,kind,1),-1)
- const id=kind+'_'+label(start,kind),dateLabel=range(kind,start,stop),period=tags[kind],draftKey='reviewDraft.'+id
- const current=first(now,kind)===start
- const original=obj(journal()[id]),draft=obj(read(draftKey,null))
- const queue=typeof draft.text==='string'?draft:original
- const chosen=new Set((Array.isArray(queue.refs)?queue.refs:[]).filter(x=>typeof x==='string'))
- const entries=material().filter(x=>!x.kind||x.kind==='note'||x.kind==='action'&&kind!=='action'||x.kind==='week'&&kind==='month')
- const inPeriod=e=>e.day>=start&&e.day<=stop
- const eligible=entries.filter(inPeriod),keyMap=new Map(entries.map(x=>[x.key,x]))
- const unit={action:'天',week:'周',month:'月'}[kind]
- const periodName={action:'今天',week:'本周',month:'本月'}[kind]
- const sub={action:'写下经过',week:'我改变的判断',month:'留下的原则'}[kind]
- const action=kind==='action',prev=after(start,kind,-1),next=after(start,kind,1)
- const other=kind==='month'?'week':'action'
- const otherDate=stop>now?now:stop
- const selected=()=>Array.from(chosen,key=>keyMap.get(key)).filter(Boolean)
- const shell=document.createElement('section')
- shell.className='rv';shell.setAttribute('aria-label',period)
- form.replaceWith(shell)
- const fallback=original.time?'已保存 · '+stamp(original.time):'仅保存在本浏览器'
- const pending=typeof draft.text==='string'
- const steps=action&&typeof ASSETS!=='undefined'?array(issueSteps(label(start,kind))):[]
- const otherJournal=journalRows().filter(x=>x.kind===kind&&x.id!==id).sort((a,b)=>b.day.localeCompare(a.day))
- shell.innerHTML=`
- <header class="rv-head"><div><div class="rv-kicker">${period}　·　${dateLabel}</div><h2>${hint[kind]}</h2></div>
- <button type="button" class="rv-export" data-rv="export">${icon('download',16)} 导出手记</button></header>
- <div class="rv-time"><a href="${href(kind,prev)}" aria-label="上一${unit}">${icon('chevron-left',16)}上${unit}</a>
- <label><span class="rv-sr">选择${unit}期</span><input lang="zh-CN" type="${kind==='month'?'month':'date'}" value="${label(start,kind)}" max="${label(now,kind)}" aria-label="${kind==='month'?'选择月份':kind==='week'?'选择周内任意一天':'选择日期'}"></label>
- ${current?'<button type="button" disabled>下'+unit+icon('chevron-right',16)+'</button>':'<a href="'+href(kind,next)+'" aria-label="下一'+unit+'">下'+unit+icon('chevron-right',16)+'</a>'}
- <a class="rv-now" href="#study/${kind}" ${current?'aria-current="date"':''}>${periodName}</a></div>
- ${steps.length?'<details class="rv-suggestion"><summary>回看本期创始人晨读的实践建议</summary>'+steps.map(x=>'<p><b>'+esc(x.when)+'</b>　'+esc(x.action)+'</p>').join('')+'</details>':''}
- <div class="rv-linkhead"><div><h3>与这篇手记有关</h3><small id="rv-count"></small></div><button data-rv="choose" type="button" class="rv-more">挑选材料 ${icon('chevron-down',15)}</button></div>
- <div id="rv-selected"></div>
- <div class="rv-editor">
- <label for="review">${sub}</label><textarea id="review" data-id="${id}" rows="4" placeholder="${prompts[kind][0]}">${esc(str(queue.text))}</textarea>
- <label for="rv-next">${action?'下一步':kind==='week'?'下周，准备怎样试？':'下个月，如何验证？'}</label>
- <textarea id="rv-next" rows="2" placeholder="${prompts[kind][1]}">${esc(str(queue.next))}</textarea>
- <small>请勿记录他人的身份或健康资料。</small>
- <div class="rv-save"><button class="btn" type="button" data-rv="save">${icon('check',17)}保存${period}</button><span role="status" aria-live="polite" id="rv-status">${pending?'已恢复未提交的草稿':fallback}</span></div>
- <div class="rv-adjacent"><a href="${href(action?'week':other,otherDate)}">${action?'回看这一周':kind==='week'?'记一次实践':'回看这一周'} ${icon('arrow-narrow-right',16)}</a>${kind==='week'?'<a href="'+href('month',otherDate)+'">带到月沉淀 '+icon('arrow-narrow-right',16)+'</a>':''}</div>
- </div>
- <section class="rv-pool" aria-label="挑选材料">
- <div class="rv-linkhead"><h3>${action?'从读过的文字开始':'挑选材料'}</h3><button type="button" data-rv="write" class="rv-more">回到手记 ${icon('chevron-down',16)}</button></div>
- <div class="rv-scope" role="group" aria-label="材料范围"><button type="button" data-range="period">本期 ${eligible.length}</button><button type="button" data-range="all">全部时间</button><button type="button" data-range="picked">已关联</button></div>
- <div class="rv-query"><input type="search" placeholder="查找篇名、原句或批注" aria-label="查找材料"><select aria-label="按来源筛选"><option value="">所有来源</option>${[...new Set(entries.map(x=>x.type))].map(t=>'<option>'+esc(t)+'</option>').join('')}</select></div>
- <div id="rv-list"></div>
- </section>
- ${otherJournal.length?'<details class="rv-archive"><summary>其他'+period+' · '+otherJournal.length+'</summary>'+otherJournal.map(x=>'<a href="'+href(kind,x.day)+'"><small>'+cn(label(x.day,kind))+'</small><span>'+esc((str(x.raw.text)||str(x.raw.next)||'回看关联材料').slice(0,65))+'</span>'+icon('chevron-right',16)+'</a>').join('')+'</details>':''}`
- const q=s=>shell.querySelector(s),body=q('#review'),plan=q('#rv-next'),status=q('#rv-status'),search=q('input[type=search]'),type=q('select')
-
- const clash=pending&&original.time&&(
- str(draft.text)!==str(original.text)||str(draft.next)!==str(original.next)||
- JSON.stringify(array(draft.refs))!==JSON.stringify(array(original.refs)))
- if(clash){
-  const view=document.createElement('aside')
-  view.className='rv-both'
-  view.innerHTML=`<b>本期还有一份已归档的手记</b><p>下方显示的是本机草稿。两份记录都已保留，保存草稿会替换归档。</p><details><summary>对照已归档的内容</summary><p class="rv-original">${esc(str(original.text))}</p><p>下一步　${esc(str(original.next)||'还未填写')}</p><p>关联材料　${array(original.refs).length} 条</p></details><label><input type="checkbox"> 确认用这份草稿替换本期归档</label>`
-  shell.querySelector('.rv-editor').before(view)
- }
 
 
- const state=()=>({text:body.value,next:plan.value,refs:Array.from(chosen)})
- const saveDraft=()=>{
-  const x=state()
-  if(!x.text&&!x.next&&!x.refs.length&&!original.time){clearDraft(draftKey);status.textContent='仅保存在本浏览器';return}
-  status.textContent=save(draftKey,{...x,time:Date.now()})?'草稿已暂存 · 尚未归档':'草稿未保存，请导出手记'
- }
- function saveJournal(){
-  const check=shell.querySelector('.rv-both input')
-  if(check&&!check.checked){status.textContent='请先对照归档，再确认是否替换。';check.focus();return}
-  const record=state()
-  if(!record.text.trim()&&!record.next.trim()&&!record.refs.length){status.textContent='写下想法或先挑选材料。';body.focus();return}
-  const all=journal(),entry={...obj(all[id]),...record,label:period+' · '+label(start,kind),time:Date.now()}
-  if(save('journal',{...all,[id]:entry})){
-   shell.querySelector('.rv-both')?.remove();clearDraft(draftKey);status.textContent='已保存 · '+dateOf();Object.assign(original,entry)
-   toast('已保存到我的书房')
-  }else status.textContent='没有保存，请导出手记保留副本'
- }
- const sourceLink=(x,t='回到原文')=>x.href?'<a class="rv-source'+(x.kind==='note'?' clip':'')+'" href="'+esc(x.href)+'">'+t+' '+icon('arrow-narrow-right',15)+'</a>':''
- const rowTitle=x=>x.kind==='action'||x.kind==='week'?x.title:[x.type,x.title].filter(Boolean).join('　·　')
- const pickButton=x=>'<button type="button" class="rv-toggle" data-pick="'+x.key+'" aria-pressed="'+chosen.has(x.key)+'">'+(chosen.has(x.key)?'移除关联':'选入手记')+'</button>'
- function renderSelected(){
-  const active=selected()
-  q('#rv-count').textContent=active.length?'已关联 '+active.length+' 条 · '+new Set(active.map(x=>x.group)).size+' 处来源':eligible.length?'本期有 '+eligible.length+' 条材料':''
-  let html=active.map(x=>'<div class="rv-on"><div><small>'+esc(rowTitle(x))+'</small><p>'+esc((x.text||x.note).slice(0,110))+((x.text||x.note).length>110?'…':'')+'</p>'+sourceLink(x,x.kind==='action'||x.kind==='week'?'查看记录':'回到原文')+'</div>'+pickButton(x)+'</div>').join('')
-  if(active.length<chosen.size)html+='<div class="rv-missing">有 '+(chosen.size-active.length)+' 条关联的原记录已移除或不可见。<button type="button" data-rv="clean">移除失效关联</button></div>'
-  if(!html)html='<p class="rv-help">'+(eligible.length?'从摘录、手记和实际尝试里，选几条放在一起读。':'本期还没有材料。可以先写，也可以从其他时间挑选。')+'</p>'
-  q('#rv-selected').innerHTML=html
- }
- let scope='period',limit=8
- function display(){
-  const term=search.value.trim().toLocaleLowerCase()
-  const subset=entries.filter(x=>(scope==='all'||(scope==='period'?inPeriod(x):chosen.has(x.key)))&&(!type.value||type.value===x.type)&&[x.title,x.text,x.note,x.type].join(' ').toLocaleLowerCase().includes(term))
-  shell.querySelectorAll('[data-range]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.range===scope)))
-  const markup=subset.slice(0,limit).map(x=>'<article class="rv-material"><small>'+esc(x.day||'日期未记录')+'　·　'+esc(x.type)+'</small><h4>'+esc(x.title)+'</h4>'+(x.text?'<blockquote>'+esc(x.text)+'</blockquote>':'')+(x.note?'<p>'+esc(x.note)+'</p>':'')+'<div>'+sourceLink(x,['week','action'].includes(x.kind)?'查看记录':'回到原文')+pickButton(x)+'</div></article>').join('')
-  q('#rv-list').innerHTML=(markup||'<div class="rv-empty"><p>'+(term||type.value?'没有符合条件的材料。':scope==='picked'?'这篇手记还没有关联材料。':scope==='period'?'本期没有保存的摘录或记录。':'还没有保存的材料。在正文旁点铅笔，留下第一段摘录。')+'</p>'+(term||type.value||entries.length?'<button type="button" data-rv="all">查看全部材料</button>':'<a href="#books">打开书架</a><a href="#morning">读创始人晨读</a>')+'</div>')+(subset.length>limit?'<button type="button" class="rv-load" data-rv="more">再看 '+Math.min(subset.length-limit,8)+' 条</button>':'')
- }
- async function download(){
-  const own=state(),list=selected()
-  if(!own.text.trim()&&!own.next.trim()&&!list.length){status.textContent='写一点想法或挑选材料后再导出。';return}
-  if(list.some(x=>/^#(?:read|essay)\//.test(x.href))&&typeof booksReady31==='function')try{await booksReady31()}catch{}
-  const md=['# 何华清的书房 · '+period,'',dateLabel,'']
-  for(const [heading,t] of [[sub,own.text],['下一次实践',own.next]])if(t.trim())md.push('## '+heading,'',escapeMD(t.trim()).replace(/\n/g,'  \n'),'')
-  if(list.length)md.push('## 关联材料','')
-  list.forEach((x,i)=>{
-   md.push('### '+(i+1)+'. '+escapeMD(x.title),'',[x.type,x.day||'日期未记录'].join(' · '),'')
-   if(x.text)md.push('> '+escapeMD(x.text).replace(/\n/g,'\n> '),'')
-   if(x.note)md.push(escapeMD(x.note).replace(/\n/g,'  \n'),'')
-   const url=publicUrl(x.href)
-   if(url)md.push('[原作]('+url+')','')
-   if(x.href)md.push('书房位置  `'+x.href+'`','')
-  })
-  const download=document.createElement('a'),url=URL.createObjectURL(new Blob([md.join('\n')],{type:'text/markdown;charset=utf-8'}))
-  download.href=url;download.download='我的书房_'+period+'_'+label(start,kind)+'.md';download.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
-  status.textContent='已请求下载 Markdown 手记'
- }
- function reveal(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center',behavior:'instant'})}
- q('.rv-time input').onchange=e=>{
-  const value=e.target.value+(kind==='month'?'-01':'')
-  if(valid(value)&&value<=now){const h=href(kind,value);if(location.hash!==h)location.hash=h;else e.target.value=label(start,kind)}
-  else e.target.value=label(start,kind)
- }
- for(const item of [body,plan])item.addEventListener('input',saveDraft)
- search.oninput=type.onchange=()=>{limit=8;display()}
- shell.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveJournal()}})
- shell.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return
-  const key=b.dataset.pick
-  if(key&&keyMap.has(key)){
-   const inList=!!b.closest('#rv-list'),top=b.getBoundingClientRect().top
-   if(chosen.has(key))chosen.delete(key);else chosen.add(key)
-   renderSelected();display();saveDraft()
-   const replacement=inList?q('#rv-list [data-pick="'+key+'"]'):q('[data-rv="choose"]')
-   if(replacement&&inList){replacement.focus({preventScroll:true});scrollBy(0,replacement.getBoundingClientRect().top-top)}
-   else (replacement||search).focus({preventScroll:true})
-   return
-  }
-  if(b.dataset.range){scope=b.dataset.range;limit=8;display();return}
-  switch(b.dataset.rv){
-   case 'save':saveJournal();break
-   case 'choose':reveal(q('[data-range="'+scope+'"]'));break
-   case 'write':reveal(body);break
-   case 'all':scope='all';type.value='';search.value='';limit=8;display();break
-   case 'clean':for(const k of chosen)if(!keyMap.has(k))chosen.delete(k);renderSelected();display();saveDraft();break
-   case 'more':limit+=8;display();break
-   case 'export':download();break
-  }
- })
- renderSelected();display()
-}
-window.enhanceReview=enhance
-})()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ;
 
@@ -3610,6 +3611,121 @@ const calendar31 = (() => {
   return {shelf,page,leave,enter}
 })()
 
+
+const chunks31=new Map()
+function need31(name,url){
+ if(chunks31.has(url))return chunks31.get(url)
+ let job=new Promise((done,fail)=>{
+  const el=document.createElement('script')
+  el.src=url;el.async=true
+  el.onload=()=>typeof window[name]==='function'?done():fail(Error(name))
+  el.onerror=()=>fail(Error(name))
+  document.head.append(el)
+ }).catch(e=>{chunks31.delete(url);throw e})
+ chunks31.set(url,job);return job
+}
+function modules31(target,tasks){
+ for(const [routes,name,url] of [[["vision","courses","about","health","zhongyi","team","contact","account"],"extraPage","/edition-31/js/columns-9a1c25b16eb2.js"],[["study","my"],"enhanceReview","/edition-31/js/review-d5befbb82461.js"],[["news","world"],"enhanceDispatch","/edition-31/js/dispatch-d9569ecf2ba2.js"]]){
+  if(routes.includes(target.slice(1))&&typeof window[name]!=='function')tasks.push(need31(name,url))
+ }
+}
+const seenLeaf31=new Map()
+function leafFetch31(key,request){
+ const first=window.firstLeaves31?.get(String(key))
+ if(!first)return request()
+ window.firstLeaves31.delete(String(key))
+ return first.then(response=>response?.ok?response:request())
+}
+function nearby31(r){
+ const b=r.b
+ if(!b||b.restricted||!["guangyao-xinkangmei","meng-zhong-deng","shenti-shiheng","renjian-huayan","jing-mi-de-kuang-chao","renjian-tanjing","yizhou-yihui"].includes(b.id)||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||''))return
+ const next=b.chapters?.[Number(r.i)+1]
+ if(!next||next.leaf===r.c.leaf||!next.leaf||next.paragraphs)return
+ const key=next.leaf
+ setTimeout(()=>{
+  if(reading!==r||seenLeaf31.has(key)||partLoads31.has(key)||document.hidden||next.paragraphs)return
+  leaf31(key,true).then(x=>{
+   if(next.paragraphs)return
+   seenLeaf31.clear();seenLeaf31.set(key,x)
+  }).catch(()=>{})
+ },750)
+}
+// Replacing a daily edition must also invalidate its responsive sources.
+function liveArt31(pic,src){
+ if((pic.dataset.fastSrc||pic.getAttribute('src'))===src)return
+ pic.removeAttribute('srcset');pic.removeAttribute('sizes')
+ pic.dataset.fastSrc=src;pic.style.removeProperty('visibility');pic.src=src
+}
+let nearImages31
+function mountFast31(html,k){
+ nearImages31?.disconnect()
+ if(!['home','books','design','music','morning','research','courses','health','about','vision'].includes(k)||!html.includes('<img')){
+  main.innerHTML=html;return
+ }
+ const previews={"/founders/assets/002-thomas-edison/cover.jpg":{"width":1600,"small":[[360,"/edition-31/art/preview/cover360-368c5b4da5c9.webp"],[720,"/edition-31/art/preview/cover720-8ace940e0a29.webp"]]},"/books/chuan-yue-shi-kong-de-ai/assets/cover.webp":{"width":918,"small":[[336,"/edition-31/art/preview/cover336-953bd0ae7779.webp"]]},"/edition-31/art/winter31.jpg":{"width":480,"small":[[384,"/edition-31/art/preview/winter31384-3017b43de5db.webp"]]},"/edition-31/media/images/shixu.jpg":{"width":3000,"small":[[540,"/edition-31/art/preview/shixu540-2af7d8be60af.webp"]]},"/edition-31/media/images/xiangsheng.jpg":{"width":3000,"small":[[540,"/edition-31/art/preview/xiangsheng540-c6aaa000bcf6.webp"]]}},temp=document.createElement('template')
+ temp.innerHTML=html
+ const after=new Map()
+ let covers=0
+ for(const x of temp.content.querySelectorAll('img')){
+  const url=x.getAttribute('src')
+  if(!url||!url.startsWith('/'))continue
+  const book=!!x.closest('.shelf .cover')
+  let set=x.getAttribute('srcset'),sizes=x.getAttribute('sizes')
+  let priority=false,src=url
+  if(url.startsWith('/founders/')){
+   x.addEventListener('error',()=>{
+    if(x.dataset.fastSrc!==url||!x.hasAttribute('srcset'))return
+    x.removeAttribute('srcset');x.removeAttribute('sizes');x.src=url
+   },{once:true})
+  }
+  if(book){
+   covers++
+   if(url.includes('/edition-20261213/')&&url.endsWith('-320.webp')&&set){
+    set=url+' 320w, '+url.replace('-320.webp','-640.webp')+' 640w'
+   }
+   if(url.endsWith('lun-hui-zhi-yan-1-640-9c5e330ac79e.webp')){
+    src='/assets/covers/lun-hui-zhi-yan-1-320-8ed45a059cf2.webp'
+    set=src+' 320w, '+url+' 640w'
+   }
+   if(set)sizes='(max-width: 740px) 41vw, (max-width: 1000px) 27vw, 215px'
+   priority=k==='books'&&covers<=3
+  }
+  const alt=previews[url]
+  if(alt){
+   set=alt.small.map(([w,u])=>u+' '+w+'w').concat(url+' '+alt.width+'w').join(', ')
+   sizes=book?'(max-width: 740px) 42vw, 230px':url.includes('/founders/')?(x.closest('.firstread')?'(max-width: 740px) 30vw, 340px':'(max-width: 740px) 85vw, 540px'):url.includes('winter31')?'(max-width: 740px) 32vw, 300px':'(max-width: 740px) 46vw, 430px'
+  }
+  if(k==='music'&&x.closest('.albums'))x.setAttribute('fetchpriority','low')
+  x.decoding='async'
+  x.dataset.fastSrc=url
+  const reveal=()=>{
+   if(x.dataset.fastSrc!==url)return
+   if(sizes)x.sizes=sizes
+   if(set)x.srcset=set
+   if(x.getAttribute('src')!==src)x.src=src
+  }
+  if(priority){
+   x.loading='eager';x.setAttribute('fetchpriority','high');reveal()
+  }else if('IntersectionObserver' in window&&(book||x.loading==='lazy'||x.closest('.firstread,.albums,.block,.designs'))){
+   x.removeAttribute('srcset');x.removeAttribute('src');x.loading='eager'
+   x.style.visibility='hidden'
+   after.set(x,()=>{reveal();x.style.removeProperty('visibility')})
+  }else reveal()
+ }
+ main.replaceChildren(temp.content)
+ if(!after.size)return
+ const io=nearImages31=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue
+   const el=entry.target
+   after.get(el)?.();after.delete(el);io.unobserve(el)
+  }
+  if(!after.size)io.disconnect()
+ },{rootMargin:'160px 0px'})
+ for(const el of after.keys())io.observe(el)
+}
+
+
 function render(){
  calendar31.leave()
  const legacy=location.hash.match(/^#(?:books?|read)\/([a-z0-9-]+)(?:\/([^/?]+))?/)
@@ -3636,6 +3752,7 @@ function render(){
  const target=location.hash.split('/')[0]
  const requiresData=['#read','#book','#essay','#article','#courses','#vision','#health','#zhongyi','#about','#contact','#team','#search'].includes(target)||/^#(books)\/.+/.test(location.hash)
  const tasks=[]
+ modules31(target,tasks)
  if(requiresData){
   const entry=leafItem31(location.hash)
   if(!full31||(entry&&!Array.isArray(entry.paragraphs)))tasks.push(chapterReady31(location.hash))
@@ -3666,8 +3783,8 @@ function render(){
  const routes={
  calendar:()=>calendar31.page(a,b),home:()=>home(read('view31','boat')),design:directions,books:()=>collection(k),poems:()=>collection(k,a),essays:()=>collection(k,a),book:()=>detail(byId(books,a)),read:()=>article(byId(books,a),Number(b||0),c),essay:()=>article(byId(HHQESSAYS,a),0,b),news:()=>W31.resolve(a,b,c),music:()=>music(a),study:()=>personal(a),morning,world:()=>W31.page(a,b),research:()=>research(a),private:()=>page('私人书房','账号与阅读权限','',gate())}
  let html=Object.hasOwn(routes,k)?routes[k]():['vision','courses','about','health','team','contact','account'].includes(k)?window.extraPage(k):missing()
- editionBegin(k);main.innerHTML=html;main.focus({preventScroll:true});document.title=(reading?.c.title||context?.title||sectionNames[k]||'来坐一会儿')+' · 何华清'
- scrollTo(0,0);window.onBooksReady?.();editionMount(k);if(reading)afterRead()
+ editionBegin(k);mountFast31(html,k);window.firstRelease31?.();main.focus({preventScroll:true});document.title=(reading?.c.title||context?.title||sectionNames[k]||'来坐一会儿')+' · 何华清'
+ scrollTo(0,0);window.onBooksReady?.();editionMount(k);if(reading){afterRead();nearby31(reading)}
  if($('#lake'))makeBoat31($('#lake'))
 
  if(k==='world'||k==='news')window.W31?.mount?.()
@@ -3713,6 +3830,12 @@ window.addEventListener('hashchange',render)
  const validDay=x=>day(x)&&x<=beijing().slice(0,10)&&(x!==beijing().slice(0,10)||beijing().slice(11,13)>='07')
  let archive=[], editions=[], founder=null, page=''
  async function json(path){
+  const early=window.startNews31
+  if(early?.path===path){
+   window.startNews31=null
+   const val=await early.data
+   if(Array.isArray(val))return val
+  }
   const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),3400)
   try{
    const res=await fetch(path,{method:'GET',mode:'same-origin',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',signal:abort.signal})
@@ -3852,7 +3975,7 @@ window.addEventListener('hashchange',render)
    root('.eyebrow',hero).textContent='何华清的创始人晨读　／　第 '+String(f.number).padStart(3,'0')+' 期'
    root('h1',hero).textContent=f.title
    root('p',hero).textContent=[f.person,f.topic].filter(text).join('　·　')
-   const img=root('img',hero);img.src='/founders/'+f.image;img.alt=f.person+' · 创始人晨读'
+   const img=root('img',hero);liveArt31(img,'/founders/'+f.image);img.alt=f.person+' · 创始人晨读'
   }
   const idx=String(f.number).padStart(3,'0'),src='/founders/'+f.image
   for(const box of [lead,home]){
@@ -3861,9 +3984,9 @@ window.addEventListener('hashchange',render)
    const pic=root('img',box)
    if(pic){
     const previous=pic.getAttribute('src')
-    pic.addEventListener('error',()=>{if(pic.getAttribute('src')===src){pic.hidden=true;pic.removeAttribute('src')}},{once:true})
+    pic.addEventListener('error',()=>{if(pic.getAttribute('src')===src&&!pic.currentSrc.includes('/edition-31/art/preview/')){pic.hidden=true;pic.removeAttribute('src')}},{once:true})
     pic.alt=f.person+' · 创始人晨读';pic.hidden=false;pic.style.objectPosition=f.slug==='001-walt-disney'?'50% 68%':''
-    if(src!==previous)pic.src=src
+    if(src!==previous)liveArt31(pic,src)
    }
    if(box===lead){
     root('.eyebrow span',box).textContent='第 '+idx+' 期'
