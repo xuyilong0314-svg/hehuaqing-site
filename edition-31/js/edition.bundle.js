@@ -946,6 +946,8 @@ const pad=i=>String(i).padStart(2,'0'), dateOf=(date=new Date())=>date.toLocaleD
 const pub='/founders/001-walt-disney.html', mine=()=>'/account/founders/', site='https://www.hehuaqing.com'
 const pub002='/founders/002-thomas-edison.html', f3key002='hhq.founders.v3.002-thomas-edison.public.'
 const edisonAssets=[{"id":"002-person","label":"人物","anchor":"#s2","method":"1847 — 1931　托马斯·爱迪生","items":[{"title":"两位妻子，两种笔迹","brief":"把实验笔记和家书并排读。创业者的时间，谁替他腾了出来？"},{"title":"一页笔记的限度","brief":"哪一句有当事人的笔迹？哪一句是后人对这段婚姻的解释？"}]},{"id":"002-firm","label":"商业模式","anchor":"#s9","method":"从卖一盏灯，到给一条街供电。","items":[{"title":"谁愿意接线？","brief":"顾客已经有煤气灯。换成电灯，他要先承担哪些成本？"},{"title":"下一张账单","brief":"电站、线路和电表各解决什么问题？漏掉哪一步，生意就收不到钱？"}]},{"id":"002-account","label":"经营数据","anchor":"#s10","method":"爱迪生筹到了钱，电站挣到了钱吗？","items":[{"title":"两家公司，三笔钱","brief":"研究经费、建站融资、工程支出，哪两笔钱不能放在一起算？"},{"title":"一张收据能证明什么","brief":"第一笔电费已经到账。要算出整座电站何时回本，手里还缺哪些数字？"}]},{"id":"002-cases","label":"经营案例","anchor":"#s6","method":"电线铺到门口，房客还在犹豫。","items":[{"title":"门口那几小时，谁付钱","brief":"把房客点头以前的工时和材料单列出来，看看谁在承担试错成本。"},{"title":"留一道反悔的门","brief":"如果房客最后说不，前面的投入还能用到下一户吗？"}]},{"id":"002-talk","label":"访谈对读","anchor":"#s7","method":"1878 年 10 月，门洛帕克的一场采访。","items":[{"title":"爱迪生把灯收了起来","brief":"记者看过了电灯，屋里又点起煤气灯。他们接着聊到了什么？"},{"title":"从记者的笔下回到现场","brief":"哪些细节是记者所见？哪些话由记者转述？给后来的解释留一条界线。"}]},{"id":"002-senra","label":"森拉读书","anchor":"#s8","method":"主读 Founders #3　／　并读 #83、#267","items":[{"title":"倒着读一生","brief":"先看工场里的年轻人，再从晚年回望。森拉重读时，问题变了吗？"},{"title":"替故事找一份旁证","brief":"把节目选取的情节，放回采访、账目和当事人的记录里再读一次。"}]},{"id":"002-ideas","label":"经营原则","anchor":"#s14","method":"一张有争议的账单，能让谁改主意？","items":[{"title":"白天的记录，夜里的灯","brief":"白天的人都问过了。等他们下班，谁还会走进这间办公室？"},{"title":"给判断留个例外","brief":"如果两套记录仍然对不上，凭什么认定是其中一方出错？"}]},{"id":"002-field","label":"实践与复盘","anchor":"#s19","method":"十五分钟，算一次交接和返工的总时间。","steps":[{"when":"今天","action":"用模拟数字各算一遍。多花一分钟复述，能省下几次返工？"},{"when":"第 7 天","action":"请同伴换一组数字，找出改过的流程反而更慢的条件。"},{"when":"第 30 天","action":"再给出一条明确的拒绝。交接后，接手人还能准确复述吗？"}]},{"id":"002-sources","label":"出处与证据","anchor":"#s25","method":"沿着引文，回到当时的人和纸。","items":[{"title":"追到出处","brief":"挑一个数字，找到它对应的年份、单位和原始记载。"},{"title":"换一个证人","brief":"采访里的承诺，后来有账目或档案印证吗？记下仍然缺的一页。"}]}]
+const pub003='/founders/003-joseph-kennedy.html', f3key003='hhq.founders.v3.003-joseph-kennedy.public.'
+const kennedyAssets=[{"id":"003-person","label":"人物","anchor":"#s2","method":"1888 — 1969　约瑟夫·肯尼迪","items":[{"title":"东波士顿的门铃","brief":"街坊遇到难处会去敲谁家的门？后来，肯尼迪自己又在哪扇门前吃了闭门羹？"},{"title":"球场外多了一道围栏","brief":"从给球队募捐到向观众卖票，少年肯尼迪改变了什么？"}]},{"id":"003-firm","label":"商业模式","anchor":"#s9","method":"一栋大楼，应该租给出价最高的人吗？","items":[{"title":"一个展厅能带来多少买家","brief":"把办公租户和家具展商放在一起比。谁会给同一层楼的邻居带来订单？"},{"title":"经理的眼光","brief":"回到芝加哥的商品市场大楼。哪些主意出自经理，哪些决定得由业主来做？"}]},{"id":"003-account","label":"经营数据","anchor":"#s10","method":"同一场交易，谁拿到报酬，谁还在亏损？","items":[{"title":"分开列账","brief":"把卖股所得、股票增值和撮合交易的报酬分列出来，哪一项还缺成本？"},{"title":"看清起止日期","brief":"八个月的合计亏损，能说明整个集团成立后的经营结果吗？"}]},{"id":"003-cases","label":"经营案例","anchor":"#s6","method":"剧场换了头牌，也换了说了算的人。","items":[{"title":"一次报价，两笔交易","brief":"把股票期权的转让和财团的报价放到一张纸上，表决权落在谁手里？"},{"title":"再给阿尔比一页纸","brief":"如果签字前先看到交易后的投票结果，他还会接受同样的价钱吗？"}]},{"id":"003-talk","label":"访谈对读","anchor":"#s7","method":"从一九三四年的两份讲稿，读到六年后的一次采访。","items":[{"title":"他欢迎怎样的批评","brief":"在华盛顿和波士顿，肯尼迪请外界怎样检验他的工作？"},{"title":"苹果派旁边的反例","brief":"两位记者面对同一个人，谁提出了另一种解释？他怎样回答？"}]},{"id":"003-senra","label":"森拉读书","anchor":"#s8","method":"主读 Founders #4　／　并读 #298","items":[{"title":"一句话为何讲了两次开头","brief":"读节目公开文字稿，找出森拉停下来提醒听众的那一处。"},{"title":"父亲为孩子选的路","brief":"把传记里的家庭理想和森拉的取舍分开读。哪些地方还缺原始材料？"}]},{"id":"003-ideas","label":"经营原则","anchor":"#s14","method":"朋友被查时，谁坐在主席的位子上？","items":[{"title":"先写清两个日期","brief":"把肯尼迪离职和委员会发布命令的日期放在一起，再给句子填上主语。"},{"title":"另找一个接手人","brief":"你愿意让熟悉行业的人主管什么？遇到哪一种关系，他就应该让出决定权？"}]},{"id":"003-field","label":"实践与复盘","anchor":"#s19","method":"十五分钟，为第二个人的复核留出时间。","steps":[{"when":"今天","action":"先算二十份材料的初审和五份抽查共要多久，再试着多查两份。"},{"when":"第 7 天","action":"请同伴把总分钟数分到每个人手上，检查最后一份能否完整做完。"},{"when":"第 30 天","action":"回看一次真实的异议。谁听了进去？哪一个决定因此改变了？"}]},{"id":"003-sources","label":"出处与证据","anchor":"#s25","method":"回到那两份公文，再看自己的第二张票。","items":[{"title":"谁作出了决定","brief":"顺着文后的出处找回日期和签发机构。哪些事能归到一个人名下？"},{"title":"什么证据让你改票","brief":"把两次判断并排读。标出影响你选择的那条记录，也写下还想查的一件事。"}]}]
 const sectionNames={home:'首页',calendar:'每日一页',books:'著作',essays:'文章',poems:'诗歌',music:'音乐',morning:'创始人晨读',world:'世界晨报',research:'经营研究',courses:'课程',health:'健康服务',vision:'愿景',about:'关于我',contact:'联系',account:'账号',team:'团队',study:'我的书房',private:'私人晨读',design:'首页风格'}
 const main=$('#main'),box=$('#box'),audio=$('#audio'),head=$('#mast'),end=$('#end')
 const keyPrefix=owner?'hq31ed.owner.':'hq31ed.guest.'
@@ -981,16 +983,16 @@ function home(version){
  let actions=`<div class="actions">${link('#world','世界晨报','world','btn')}${link('#morning','创始人晨读','sunrise','btn line')}</div>`
  let listen=`<button class="hear" data-play="shixu-01"><i>${icon('player-play',16)}</i><span>听一曲《立春》</span></button>`
  let hero=`<div class="land"><div class="wrap"><div class="greet"><div class="timemark">${icon('sunrise',21)}${date}</div><h1>来坐一会儿<span>。</span></h1><p>读一篇文字，听一段音乐。<br>把这一刻，留给自己。</p>${actions}</div>${listen}</div></div>`
- if(d==='journal')hero=`<div class="wrap journal"><div>${kicker('何华清的创始人晨读　／　第二期')}<h1>灯亮之后，谁来收账？</h1><p>托马斯·爱迪生　·　计量、信任与服务交接</p>${actions}${link('/founders/','读最新一期')}</div><img src="/founders/assets/002-thomas-edison/cover.jpg" alt="托马斯·爱迪生 · 创始人晨读"></div>`
+ if(d==='journal')hero=`<div class="wrap journal"><div>${kicker('何华清的创始人晨读　／　第三期')}<h1>谁来查主席的账？</h1><p>约瑟夫·肯尼迪　·　关联交易、独立判断与复核成本</p>${actions}${link('/founders/','读最新一期')}</div><img src="/founders/assets/003-joseph-kennedy/cover.jpg" alt="约瑟夫·肯尼迪 · 创始人晨读"></div>`
  if(d==='night')hero=`<div class="nocturne"><div class="wrap"><img src="${albums[0].cover}" alt="《时序》专辑封面"><div>${kicker('声音里的二十四节气')}<h1>时序</h1><p>${albums[0].tracks[0].desc}</p>${listen}${actions}</div></div></div>`
  const cont=read('recent',[])[0]
- return `${d==='boat'?boatHero31():hero}${three31()}<div class="wrap">${current31()}<section class="firstread"><div>${titleRow('创始人晨读','/founders/','读最新一期')}<div class="story"><a href="/founders/002-thomas-edison.html" class="portrait"><img src="${thumb31('/founders/assets/002-thomas-edison/cover.jpg')}" alt="托马斯·爱迪生 · 创始人晨读"></a><div>${kicker('第 002 期　／　托马斯·爱迪生')}<a href="/founders/002-thomas-edison.html"><h2>灯亮之后，谁来收账？</h2></a><p>电表和手写的卡片，连续两个月对不上。第三个月，你会请谁来核账？</p><div class="actions">${owner?link(mine(),'读私人版'):''}${link('#morning','进入晨读')}</div></div></div></div><div>${titleRow('世界晨报','/morning/','读最新一期')}<div class="topnews">${kicker(news.date.replaceAll('-',' . ')+'　／　'+news.sections[0].group)}<a href="${W31.href(news,0)}"><h3>${esc(news.title)}</h3></a>${link(W31.href(news,1),news.sections[1].title)}</div></div></section>${dailyPromo31()}
+ return `${d==='boat'?boatHero31():hero}${three31()}<div class="wrap">${current31()}<section class="firstread"><div>${titleRow('创始人晨读','/founders/','读最新一期')}<div class="story"><a href="/founders/003-joseph-kennedy.html" class="portrait"><img src="${thumb31('/founders/assets/003-joseph-kennedy/cover.jpg')}" alt="约瑟夫·肯尼迪 · 创始人晨读"></a><div>${kicker('第 003 期　／　约瑟夫·肯尼迪')}<a href="/founders/003-joseph-kennedy.html"><h2>谁来查主席的账？</h2></a><p>五位委员推选第一任主席。你会把最后一票交给最熟悉华尔街的人吗？</p><div class="actions">${owner?link(mine(),'读私人版'):''}${link('#morning','进入晨读')}</div></div></div></div><div>${titleRow('世界晨报','/morning/','读最新一期')}<div class="topnews">${kicker(news.date.replaceAll('-',' . ')+'　／　'+news.sections[0].group)}<a href="${W31.href(news,0)}"><h3>${esc(news.title)}</h3></a>${link(W31.href(news,1),news.sections[1].title)}</div></div></section>${dailyPromo31()}
  <section class="block">${calendar31.shelf()}<div class="shelf">${[villageV5,books[9],books[5],books[2],books[1]].map(cover).join('')}</div></section>
  <section class="block two"><div>${titleRow('写给日常','#essays','文章')} ${[0,14,35].map(i=>essayCard(articles[i])).join('')}</div><div>${titleRow('留一段声音','#music','全部专辑')}${albums.map(a=>albumCard(a)).join('')}</div></section>
  <div class="crosslinks">${[['poems','读一首诗'],['courses','走进课堂'],['health','健康服务'],['about','认识何华清']].map(([k,t])=>link('#'+k,t)).join('')}</div></div>`
 }
 function directions(){
- return page('首页风格','四种相遇','同一间书房，四个开始。选择后会记住这台设备的首页。',`<div class="designs themes31">${[['boat','一叶，一页','/edition-31/art/boat31.jpg','点一下水面，随机遇见著作、文章或诗歌。'],['ink','湖上书房','/edition-31/art/lake.jpg','先坐下，再决定今天读什么。'],['journal','人物特写','/founders/assets/002-thomas-edison/cover.jpg','从一个有悬念的问题，走进创始人的选择。'],['night','一曲开场',albums[0].cover,'把封面交给音乐，适合在晚间打开。']].map(([k,t,img,desc])=>`<a href="#home/${k}"><img src="${img}" alt=""><h2>${t}${read('view31','boat')===k?'　✓':''}</h2><p>${desc}</p>${icon('arrow-narrow-right',30)}</a>`).join('')}</div>`)
+ return page('首页风格','四种相遇','同一间书房，四个开始。选择后会记住这台设备的首页。',`<div class="designs themes31">${[['boat','一叶，一页','/edition-31/art/boat31.jpg','点一下水面，随机遇见著作、文章或诗歌。'],['ink','湖上书房','/edition-31/art/lake.jpg','先坐下，再决定今天读什么。'],['journal','人物特写','/founders/assets/003-joseph-kennedy/cover.jpg','从一个有悬念的问题，走进创始人的选择。'],['night','一曲开场',albums[0].cover,'把封面交给音乐，适合在晚间打开。']].map(([k,t,img,desc])=>`<a href="#home/${k}"><img src="${img}" alt=""><h2>${t}${read('view31','boat')===k?'　✓':''}</h2><p>${desc}</p>${icon('arrow-narrow-right',30)}</a>`).join('')}</div>`)
 }
 
 
@@ -1589,30 +1591,30 @@ function speak(){
 
 const modes=[['brief','晨读精华','时间短，先读三节'],['full','完整读本','从开篇读到研究档案'],['partner','假如他是我的合伙人','从合伙人的追问开始'],['team','团队带教','带一道题去现场']]
 const gates=()=>owner?`<div class="modes">${modes.map(([k,t,d],i)=>`<a href="${mine(k)}"><small>0${i+1}　${icon('arrow-narrow-right',18)}</small><h3>${t}</h3><p>${d}</p></a>`).join('')}</div>`:''
-const gate=()=>`<div class="gate">${kicker('仅限本人或获授权的账号')}<h2>私人晨读</h2><p>登录并验证账号权限后，方可阅读私人内容。</p><div class="actions">${link(site+'/account/founders/','到官网登录','external-link','btn')}${link(pub002,'读公开版')+link('#study','返回我的书房')}</div></div>`
+const gate=()=>`<div class="gate">${kicker('仅限本人或获授权的账号')}<h2>私人晨读</h2><p>登录并验证账号权限后，方可阅读私人内容。</p><div class="actions">${link(site+'/account/founders/','到官网登录','external-link','btn')}${link(pub003,'读公开版')+link('#study','返回我的书房')}</div></div>`
 function morning(){
- return page('每个清晨','创始人晨读','',`<div class="feature"><img src="/founders/assets/002-thomas-edison/cover.jpg" alt="托马斯·爱迪生"><div>${kicker('创始人晨读　／　002　　2026.12.15')}<h2>托马斯·爱迪生</h2><p class="lead" style="text-wrap:balance">电表和手写的卡片，连续两个月对不上。第三个月，你会请谁来核账？</p><div class="actions">${owner?link(mine(),'私人晨读','arrow-narrow-right','btn')+link(pub002,'读公开版','book','btn line'):link(pub002,'读公开版','book','btn')+link(mine(),'私人晨读','lock','btn line')}</div>${link('#research','查访谈、账本与出处')}</div></div>${gates()}<section class="block two"><div>${titleRow('公开晨读','#research','研究索引')}${cardRow(pub002,'灯亮之后，谁来收账？','002 · 托马斯·爱迪生　／　计量、信任与服务交接')}${cardRow(pub,'长椅上的父亲','001 · 沃尔特·迪士尼　／　家庭体验与经营选择')}${cardRow('#world',news.title,'世界晨报　／　'+news.date)}</div><div>${titleRow('回到自己的问题','#study','我的书房')}${cardRow('#study/week','本周专题','周复盘','从这一周的摘录里找一句值得再想的话。')}${cardRow('#study/month','本月经营手记','月沉淀','把经得起检验的判断留下，也记下反例。')}</div></section>`)
+ return page('每个清晨','创始人晨读','',`<div class="feature"><img src="/founders/assets/003-joseph-kennedy/cover.jpg" alt="约瑟夫·肯尼迪"><div>${kicker('创始人晨读　／　003　　2026.12.16')}<h2>约瑟夫·肯尼迪</h2><p class="lead" style="text-wrap:balance">五位委员推选第一任主席。你会把最后一票交给最熟悉华尔街的人吗？</p><div class="actions">${owner?link(mine(),'私人晨读','arrow-narrow-right','btn')+link(pub003,'读公开版','book','btn line'):link(pub003,'读公开版','book','btn')+link(mine(),'私人晨读','lock','btn line')}</div>${link('#research','查访谈、账本与出处')}</div></div>${gates()}<section class="block two"><div>${titleRow('公开晨读','#research','研究索引')}${cardRow(pub003,'谁来查主席的账？','003 · 约瑟夫·肯尼迪　／　关联交易、独立判断与复核成本')}${cardRow(pub002,'灯亮之后，谁来收账？','002 · 托马斯·爱迪生　／　计量、信任与服务交接')}${cardRow(pub,'长椅上的父亲','001 · 沃尔特·迪士尼　／　家庭体验与经营选择')}${cardRow('#world',news.title,'世界晨报　／　'+news.date)}</div><div>${titleRow('回到自己的问题','#study','我的书房')}${cardRow('#study/week','本周专题','周复盘','从这一周的摘录里找一句值得再想的话。')}${cardRow('#study/month','本月经营手记','月沉淀','把经得起检验的判断留下，也记下反例。')}</div></section>`)
 }
 function world(){
  const last=read('last.news',null)
  return page('世界晨报　／　'+news.date,'世界晨报','',`<div class="newslead">${kicker(news.sections[0].group)}<h2>${esc(news.title)}</h2><p class="lead">${esc(news.sections[0].paragraphs[0])}</p><div class="actions">${link('#news/0','从头读','arrow-narrow-right','btn')}${last?link(last.href,'接着读'):''}${link(news.url,'本期原报','external-link')}${link(site+'/morning/','往期晨报','external-link')}</div></div><div class="chapterlist toc">${listCh(news)}</div>`)
 }
 const assetItems=a=>a.items||a.threads||a.entities||a.steps||[]
-const issueSteps=day=>day==='2026-12-14'?ASSETS[7].steps:day==='2026-12-15'?edisonAssets[7].steps:[]
+const issueSteps=day=>day==='2026-12-14'?ASSETS[7].steps:day==='2026-12-15'?edisonAssets[7].steps:day==='2026-12-16'?kennedyAssets[7].steps:[]
 function research(which){
- const firstIssue=String(which||'').startsWith('001-'), list=firstIssue?ASSETS:edisonAssets, src=firstIssue?pub:pub002
+ const firstIssue=String(which||'').startsWith('001-'), secondIssue=String(which||'').startsWith('002-'), list=firstIssue?ASSETS:secondIssue?edisonAssets:kennedyAssets, src=firstIssue?pub:secondIssue?pub002:pub003
  let idx=list.findIndex(x=>x.id===which)
  if(idx<0)idx=0
  const a=list[idx]
- return page(firstIssue?'第 001 期　／　沃尔特·迪士尼':'第 002 期　／　托马斯·爱迪生','经营研究','',`<div class="research"><nav>${list.map((x,i)=>`<a href="#research/${x.id}" aria-current="${idx===i}"><small>${pad(i+1)}</small>${esc(x.label)}</a>`).join('')}</nav><div><div class="filters" role="navigation" aria-label="切换研究期刊"><a href="#research/${edisonAssets[idx].id}" aria-current="${!firstIssue}">002 · 爱迪生</a><a href="#research/${ASSETS[idx].id}" aria-current="${firstIssue}">001 · 迪士尼</a></div>${titleRow(a.label,src+a.anchor,'读完整章节')}${a.method?`<p class="lead">${esc(a.method)}</p>`:''}
- ${assetItems(a).map(x=>cardRow(x.url||src+(x.anchor||a.anchor),x.title||x.name||x.when,x.refs?.join('　')||x.id||'',(x.brief||x.scope||x.action||x.evidence?.join(' · ')||'')+(x.reconsider?'　'+x.reconsider:''),x.url?'external-link':'chevron-right')).join('')}${idx===7?link('#study/action','记下我的试行','pencil','btn')+(firstIssue?link('#study/action/2026-12-14','回看 12 月 14 日实践'):''):''}</div></div>`)
+ return page(firstIssue?'第 001 期　／　沃尔特·迪士尼':secondIssue?'第 002 期　／　托马斯·爱迪生':'第 003 期　／　约瑟夫·肯尼迪','经营研究','',`<div class="research"><nav>${list.map((x,i)=>`<a href="#research/${x.id}" aria-current="${idx===i}"><small>${pad(i+1)}</small>${esc(x.label)}</a>`).join('')}</nav><div><div class="filters" role="navigation" aria-label="切换研究期刊" style="column-gap:clamp(8px,calc(8vw - 18px),22px);font-variant-numeric:tabular-nums"><a href="#research/${kennedyAssets[idx].id}" aria-current="${!firstIssue&&!secondIssue}">003 · 肯尼迪</a><a href="#research/${edisonAssets[idx].id}" aria-current="${secondIssue}">002 · 爱迪生</a><a href="#research/${ASSETS[idx].id}" aria-current="${firstIssue}">001 · 迪士尼</a></div>${titleRow(a.label,src+a.anchor,'读完整章节')}${a.method?`<p class="lead">${esc(a.method)}</p>`:''}
+ ${assetItems(a).map(x=>cardRow(x.url||src+(x.anchor||a.anchor),x.title||x.name||x.when,x.refs?.join('　')||x.id||'',(x.brief||x.scope||x.action||x.evidence?.join(' · ')||'')+(x.reconsider?'　'+x.reconsider:''),x.url?'external-link':'chevron-right')).join('')}${idx===7?link('#study/action','记下我的试行','pencil','btn')+(firstIssue?link('#study/action/2026-12-14','回看 12 月 14 日实践'):secondIssue?link('#study/action/2026-12-15','回看 12 月 15 日实践'):link('#study/action/2026-12-16','回看 12 月 16 日实践')):''}</div></div>`)
 }
 const snap=()=>null
 const f3key='hhq.founders.v3.001-walt-disney.public.'
 function f3value(key,prefix=f3key){try{return localStorage.getItem(prefix+key)||''}catch{return ''}}
-function f3resume(second=false){
- const place=f3value('place',second?f3key002:f3key)
- if(second)return /^s(?:[1-9]|1[0-4]|19|25)$/.test(place)?pub002+'#'+place:''
+function f3resume(issue=1){
+ const place=f3value('place',issue===3?f3key003:issue===2?f3key002:f3key)
+ if(issue>1)return /^s(?:[1-9]|1[0-4]|19|25)$/.test(place)?(issue===3?pub003:pub002)+'#'+place:''
  return /^s(?:1|2|[5-9]|1[0-3]|15|25)$/.test(place)?pub+'#'+place:''
 }
 function f3decisions(prefix=f3key){
@@ -1626,6 +1628,7 @@ function clipList(){
  const decisions=f3decisions()
  if(Array.isArray(decisions))decisions.forEach((x,i)=>open.push({title:'长椅上的父亲 · 第 '+(i+1)+' 次判断',text:x.choice,note:x.why,time:x.time,href:pub+'#vote'}))
  f3decisions(f3key002).forEach((x,i)=>open.push({title:'灯亮之后，谁来收账？ · 第 '+(i+1)+' 次判断',text:x.choice,note:x.why,time:x.time,href:pub002+'#vote'}))
+ f3decisions(f3key003).forEach((x,i)=>open.push({title:'谁来查主席的账？ · 第 '+(i+1)+' 次判断',text:x.choice,note:x.why,time:x.time,href:pub003+(i===0?'#vote':'#revote')}))
  const thoughts=read('hhq31ed.guest.founders.note.001-walt-disney',[],true)
  if(Array.isArray(thoughts)&&thoughts.some(Boolean))open.push({title:'公开晨读 · 本期手记',note:thoughts.filter(Boolean).join('\n'),href:pub+'#mine'})
  return [...read('notes',[]),...own,...open].sort((a,b)=>(b.time||0)-(a.time||0))
@@ -1643,12 +1646,13 @@ function personal(what){
  
  if(view==='recent'&&listen)html+=`<div class="actions">${act('replay','续听《'+listen.title+'》','player-play','btn line')}</div>`
  const starred=f3value('bookmark')==='yes'
- if(view==='fav'&&f3value('bookmark',f3key002)==='yes')html+=cardRow(f3resume(true)||pub002,'灯亮之后，谁来收账？','公开晨读 · 002')
+ if(view==='fav'&&f3value('bookmark',f3key003)==='yes')html+=cardRow(f3resume(3)||pub003,'谁来查主席的账？','公开晨读 · 003')
+ if(view==='fav'&&f3value('bookmark',f3key002)==='yes')html+=cardRow(f3resume(2)||pub002,'灯亮之后，谁来收账？','公开晨读 · 002')
  if(view==='fav'&&starred)html+=cardRow(f3resume()||pub,'长椅上的父亲','公开晨读 · 001')
  html+=arr.map(x=>cardRow(x.href,x.title,x.desc)).join('')||(!html?empty:'')
  }else if(view==='notes')html=notes.length?allNotes(notes):empty
  else html=journal(view)
- const hero=owner?`<div class="deskhero"><div>${kicker('私人晨读　／　第 002 期')}<h2>灯亮之后，谁来收账？</h2><p>托马斯·爱迪生　·　计量、信任与服务交接</p>${s?`<p class="resume">${esc(s.title)}　${Math.min(100,Math.round(s.percent||0))}%</p>`:''}<div class="actions">${link(mine(),s?'继续私人晨读':'打开私人晨读','arrow-narrow-right','btn')}${link(pub002,'读公开版')}</div></div></div>${gates()}`:''
+ const hero=owner?`<div class="deskhero"><div>${kicker('私人晨读　／　第 003 期')}<h2>谁来查主席的账？</h2><p>约瑟夫·肯尼迪　·　关联交易、独立判断与复核成本</p>${s?`<p class="resume">${esc(s.title)}　${Math.min(100,Math.round(s.percent||0))}%</p>`:''}<div class="actions">${link(mine(),s?'继续私人晨读':'打开私人晨读','arrow-narrow-right','btn')}${link(pub003,'读公开版')}</div></div></div>${gates()}`:''
  return `<div class="wrap page"><div class="desktitle"><h1>我的书房</h1><small>${icon('lock',16)} 本机记录　<a href="/account/" style="text-decoration:underline;text-underline-offset:.25em">登录与账号</a></small></div>${deskhead31(last)}${hero}<div class="deskgrid"><div><nav class="filters" id="deskbar">${Object.entries(tabNames).map(([key,t])=>`<a href="#study/${key}" aria-current="${key===view}">${t}${key==='notes'?' '+notes.length:''}</a>`).join('')}</nav>${html}</div><aside><h3>书房目录</h3>${link(W31.mine,'我的晨报','external-link')}${act('catalog','作品总目','books')}${link('#research','经营研究 · 九类资料')}${link('#world','世界晨报')}${link('#books','我的书架')}${link('#account','官网账号','user')}<hr>${act('dump','导出本地记录','download')}${act('import','恢复本地备份','refresh')}<p class="caption">记录随当前浏览器保存。更换设备或清理缓存前，请先导出并妥善保管。</p></aside></div></div>`
 }
 function periodKey(v){
@@ -1675,8 +1679,10 @@ function ledger(){
  HHQNEWS.forEach(issue=>issue.sections.forEach((s,i)=>put('world/'+issue.date+'/'+W31.href(issue,i).split('/').at(-1),'世界晨报',s.title,W31.href(issue,i),issue.url,'公开',issue.date)))
  put('founders/001','创始人晨读','长椅上的父亲',pub,site+pub)
  put('founders/002','创始人晨读','灯亮之后，谁来收账？',pub002,site+pub002)
+ put('founders/003','创始人晨读','谁来查主席的账？',pub003,site+pub003)
  for(const a of ASSETS)put('research/'+a.id,'研究',a.label,'#research/'+a.id,site+pub+a.anchor,'公开','沃尔特·迪士尼')
  for(const a of edisonAssets)put('research/'+a.id,'研究',a.label,'#research/'+a.id,site+pub002+a.anchor,'公开','托马斯·爱迪生')
+ for(const a of kennedyAssets)put('research/'+a.id,'研究',a.label,'#research/'+a.id,site+pub003+a.anchor,'公开','约瑟夫·肯尼迪')
  
  return rows
 }
@@ -2529,8 +2535,10 @@ const plusOrigin='hq31ed.owner.originPlus'
 function unifiedRecent(){
  const list=read('recent',[]).slice(),p=f3resume(),s=snap()
  if(p)list.push({href:p,title:'长椅上的父亲',desc:'公开晨读 · 001',time:Number(f3value('time'))||0})
- const nextPlace=f3resume(true)
+ const nextPlace=f3resume(2)
  if(nextPlace)list.push({href:nextPlace,title:'灯亮之后，谁来收账？',desc:'公开晨读 · 002',time:Number(f3value('time',f3key002))||0})
+ const thirdPlace=f3resume(3)
+ if(thirdPlace)list.push({href:thirdPlace,title:'谁来查主席的账？',desc:'公开晨读 · 003',time:Number(f3value('time',f3key003))||0})
  if(owner&&s)list.push({href:mine(),title:'长椅上的父亲',desc:['私人晨读',s.title,Math.min(100,Math.round(s.percent||0))+'%'].filter(Boolean).join(' · '),time:s.time||0})
  return list.sort((a,b)=>(b.time||0)-(a.time||0))
 }
@@ -2540,7 +2548,7 @@ function three31(){
 }
 function deskhead31(last){
  const rec=last[0]
- return `<section class="doorDesk" aria-label="书房常用入口"><div><small>世界晨报</small>${link(W31.mine,'我的晨报','external-link')}${link('/morning/','读最新一期')}<p>官网验证权限</p></div><div><small style="grid-column:1/-1">创始人晨读</small>${link(mine(),'私人晨读',owner?'arrow-narrow-right':'lock')}${link('/founders/','读最新一期')}<nav aria-label="公开晨读分期" style="display:flex;grid-column:1/-1;gap:0 1.4em;flex-wrap:wrap;font-size:14px"><a href="${pub002}" aria-label="002 · 托马斯·爱迪生" style="display:inline-flex;align-items:center;min-height:44px;color:var(--jade)">002 · 爱迪生</a><a href="${pub}" aria-label="001 · 沃尔特·迪士尼" style="display:inline-flex;align-items:center;min-height:44px;color:var(--jade)">001 · 迪士尼</a></nav></div><div><small>${rec?'接着上次读':'把想法留下来'}</small>${link(rec?.href||'#study/action',rec?.title||'记一次实践')}${link('#study/week','本周复盘')}<p>${rec?esc(rec.desc):'本机保存'}</p></div></section>`
+ return `<section class="doorDesk" aria-label="书房常用入口"><div><small>世界晨报</small>${link(W31.mine,'我的晨报','external-link')}${link('/morning/','读最新一期')}<p>官网验证权限</p></div><div><small style="grid-column:1/-1">创始人晨读</small>${link(mine(),'私人晨读',owner?'arrow-narrow-right':'lock')}${link('/founders/','读最新一期')}<nav aria-label="公开晨读分期" style="display:flex;grid-column:1/-1;gap:0 1.4em;flex-wrap:wrap;font-size:14px"><a href="${pub003}" aria-label="003 · 约瑟夫·肯尼迪" style="display:inline-flex;align-items:center;min-height:44px;color:var(--jade)">003 · 肯尼迪</a><a href="${pub002}" aria-label="002 · 托马斯·爱迪生" style="display:inline-flex;align-items:center;min-height:44px;color:var(--jade)">002 · 爱迪生</a><a href="${pub}" aria-label="001 · 沃尔特·迪士尼" style="display:inline-flex;align-items:center;min-height:44px;color:var(--jade)">001 · 迪士尼</a></nav></div><div><small>${rec?'接着上次读':'把想法留下来'}</small>${link(rec?.href||'#study/action',rec?.title||'记一次实践')}${link('#study/week','本周复盘')}<p>${rec?esc(rec.desc):'本机保存'}</p></div></section>`
 }
 function boatHero31(){
  return `<section class="harbor" id="lake" aria-label="湖上书页"><canvas id="hills" aria-hidden="true"></canvas><canvas id="water" aria-hidden="true"></canvas>
@@ -2812,7 +2820,7 @@ document.addEventListener('click',e=>{
  if(!href||e.ctrlKey||e.shiftKey||e.metaKey||a.target==='_blank')return
  const hash=location.hash||'#home'
  if(/^#(study|home|research|morning|courses)(\/|$)/.test(hash)){
-  if(href.startsWith('reader/index.html')||href.startsWith(pub)||href.startsWith(pub002)||/^#(read|essay|news)\//.test(href)){
+  if(href.startsWith('reader/index.html')||href.startsWith(pub)||href.startsWith(pub002)||href.startsWith(pub003)||/^#(read|essay|news)\//.test(href)){
    const path=a.id==='article'?'#home/last':hash
    try{
     sessionStorage.setItem(owner?plusOrigin:'origin.'+keyPrefix,JSON.stringify({hash:path,y:scrollY,at:Date.now()}))
@@ -3363,7 +3371,7 @@ function editionMount(route){
   tag.innerHTML=`<span>第 ${esc(num)} 期</span><span aria-hidden="true"></span><time class="issue-date">${esc(day)}</time>`
   const im=$('img',feature)
   const front=document.createElement('a')
-  front.href=owner?mine():pub002;front.className='founderImage'
+  front.href=owner?mine():pub003;front.className='founderImage'
   front.setAttribute('aria-label',owner?'打开私人晨读':'打开公开晨读')
   im.replaceWith(front);front.append(im)
   const heading=$('h2',feature)
@@ -3419,10 +3427,11 @@ function edPolish(k){
   })
   if(owner&&$('.deskhero')) {
    const title=$('.deskhero .eyebrow')
-   if(title)title.textContent=snap()?'接着读　／　第 002 期':'本期读本　／　第 002 期'
+   if(title)title.textContent=snap()?'接着读　／　第 003 期':'本期读本　／　第 003 期'
   }
  }
  if(['essays','poems','world','news','home'].includes(k))$$('.row h2,.row h3,.w-bites summary>span:nth-child(2),.topnews h3,.b31-results :is(strong,b),.row b').forEach(edPhrase)
+ if(k==='morning'||k==='home')$$('.founderSpread .lead,.feature .lead,.firstread .story p,.wrap.journal p').forEach(edPhrase)
 }
 
 
@@ -3487,9 +3496,9 @@ const actionsMap={
  scope(s){searchMode=s;cap=50;results()},
  moreResults(){cap+=80;results()}
 }
-function allowed(k){return k.startsWith(keyPrefix)||/^hhq31ed\.guest\.founders\.[a-z]+\.\d{3,}-[a-z0-9-]+$/.test(k)||k.startsWith(f3key002)&&['place','time','bookmark','decisions'].includes(k.slice(f3key002.length))||k.startsWith(f3key)&&['place','time','bookmark','decisions','size','color'].includes(k.slice(f3key.length))}
+function allowed(k){return k.startsWith(keyPrefix)||/^hhq31ed\.guest\.founders\.[a-z]+\.\d{3,}-[a-z0-9-]+$/.test(k)||k.startsWith(f3key003)&&['place','time','bookmark','decisions'].includes(k.slice(f3key003.length))||k.startsWith(f3key002)&&['place','time','bookmark','decisions'].includes(k.slice(f3key002.length))||k.startsWith(f3key)&&['place','time','bookmark','decisions','size','color'].includes(k.slice(f3key.length))}
 function validRecord(k,v){
- const prefix=[f3key,f3key002].find(p=>k.startsWith(p))
+ const prefix=[f3key,f3key002,f3key003].find(p=>k.startsWith(p))
  if(prefix){
   const type=k.slice(prefix.length)
   if(type==='decisions')return Array.isArray(JSON.parse(v))
@@ -3513,9 +3522,10 @@ function indexSite(){
  for(const x of HHQESSAYS)push(x.kind,'#essay/'+x.id,x.title,x.part||x.topic,x.paragraphs)
  HHQNEWS.forEach(issue=>issue.sections.forEach((c,i)=>push('晨读',W31.href(issue,i),c.title,'世界晨报 '+issue.date+' '+c.group,c.paragraphs)))
  window.editionDaily31.index(push)
- if(owner)push('晨读',mine(),'灯亮之后，谁来收账？','私人晨读 托马斯·爱迪生 合伙人 团队带教')
+ if(owner)push('晨读',mine(),'谁来查主席的账？','私人晨读 约瑟夫·肯尼迪 合伙人 团队带教')
  for(const a of ASSETS){push('晨读','#research/'+a.id,a.label,'沃尔特·迪士尼');for(const x of assetItems(a))push('晨读',x.url||pub+(x.anchor||a.anchor),x.title||x.name||x.when,a.label,x.brief||x.scope||x.action||'')}
  for(const a of edisonAssets){push('晨读','#research/'+a.id,a.label,'托马斯·爱迪生');for(const x of assetItems(a))push('晨读',x.url||pub002+(x.anchor||a.anchor),x.title||x.name||x.when,a.label,x.brief||x.scope||x.action||'')}
+ for(const a of kennedyAssets){push('晨读','#research/'+a.id,a.label,'约瑟夫·肯尼迪');for(const x of assetItems(a))push('晨读',x.url||pub003+(x.anchor||a.anchor),x.title||x.name||x.when,a.label,x.brief||x.scope||x.action||'')}
  for(const t of tracks)push('音乐','#music/'+t.a.id,t.title,t.a.title,t.desc)
  return out
 }
@@ -3625,7 +3635,7 @@ function need31(name,url){
  chunks31.set(url,job);return job
 }
 function modules31(target,tasks){
- for(const [routes,name,url] of [[["vision","courses","about","health","zhongyi","team","contact","account"],"extraPage","/edition-31/js/columns-9a1c25b16eb2.js"],[["study","my"],"enhanceReview","/edition-31/js/review-d5befbb82461.js"],[["news","world"],"enhanceDispatch","/edition-31/js/dispatch-d9569ecf2ba2.js"]]){
+ for(const [routes,name,url] of [[["vision","courses","about","health","zhongyi","team","contact","account"],"extraPage","/edition-31/js/columns-9a1c25b16eb2.js"],[["study","my"],"enhanceReview","/edition-31/js/review-430cee372e8c.js"],[["news","world"],"enhanceDispatch","/edition-31/js/dispatch-d9569ecf2ba2.js"]]){
   if(routes.includes(target.slice(1))&&typeof window[name]!=='function')tasks.push(need31(name,url))
  }
 }
@@ -3791,7 +3801,7 @@ function render(){
  window.mountStudio31?.(k,a,b);plusMount(k,a);window.editionDaily31.mount(k)
  calendar31.enter(k)
  if(k==='study'&&a)$('#deskbar').scrollIntoView({block:'start'})
- if(k==='research'&&ASSETS.concat(edisonAssets).some(x=>x.id===a)&&innerWidth<750)$('.research>div').scrollIntoView({block:'start'})
+ if(k==='research'&&ASSETS.concat(edisonAssets,kennedyAssets).some(x=>x.id===a)&&innerWidth<750)$('.research>div').scrollIntoView({block:'start'})
  syncMusic();if(wasSearch){qterm=a||'';searchPanel()}
 }
 document.onclick=e=>{
@@ -3868,7 +3878,7 @@ window.addEventListener('hashchange',render)
     /^\d{3,}-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(f.slug)&&f.slug.split('-')[0]===String(f.number).padStart(3,'0')&&
     [f.title,f.person,f.question,f.image].every(text)&&/^assets\/(?:[\w-]+\/)*[\w.-]+\.(?:webp|png|jpe?g|avif|svg)$/i.test(f.image))
     .sort((a,b)=>b.date.localeCompare(a.date))
-   founder=editions.find(f=>f.number>=2)||null
+   founder=editions.find(f=>f.number>=3)||null
    if(searchData){
     searchData=null
     if(box.open&&box.querySelector('#query')&&box.querySelector('#matches')){
@@ -3885,6 +3895,7 @@ window.addEventListener('hashchange',render)
    const tag=['创始人晨读','第 '+String(f.number).padStart(3,'0')+' 期',f.person,f.date,f.topic].filter(text).join('　')
    push('晨读','/founders/'+f.slug+'.html',f.title,tag,[f.question,f.description].filter(text).join(' '))
   }
+  if(!editions.some(f=>f.number===3))push('晨读',pub003,'谁来查主席的账？','约瑟夫·肯尼迪　创始人晨读')
   if(!editions.some(f=>f.number===2))push('晨读',pub002,'灯亮之后，谁来收账？','托马斯·爱迪生　创始人晨读')
   if(!editions.some(f=>f.number===1))push('晨读',pub,'长椅上的父亲','沃尔特·迪士尼　创始人晨读')
  }
@@ -3974,7 +3985,7 @@ window.addEventListener('hashchange',render)
    hero.dataset.edIssue=f.slug
    root('.eyebrow',hero).textContent='何华清的创始人晨读　／　第 '+String(f.number).padStart(3,'0')+' 期'
    root('h1',hero).textContent=f.title
-   root('p',hero).textContent=[f.person,f.topic].filter(text).join('　·　')
+   root('p',hero).textContent=[f.person,f.topic].filter(text).join('　·　');edPhrase(root('p',hero))
    const img=root('img',hero);liveArt31(img,'/founders/'+f.image);img.alt=f.person+' · 创始人晨读'
   }
   const idx=String(f.number).padStart(3,'0'),src='/founders/'+f.image
@@ -3992,15 +4003,15 @@ window.addEventListener('hashchange',render)
     root('.eyebrow span',box).textContent='第 '+idx+' 期'
     const date=root('.issue-date',box);date.dateTime=f.date;date.textContent=f.date.replaceAll('-','.')
     root('h2 a',box).textContent=f.person
-    root('.lead',box).textContent=f.question
+    root('.lead',box).textContent=f.question;edPhrase(root('.lead',box))
     for(const a of box.querySelectorAll('.founderImage,h2 a,.actions a'))if(a.getAttribute('href')?.startsWith('/founders/'))setLink(a,dest)
-    const old=root('a[href="#research"]',box);if(old)old.textContent=f.number===2?'查访谈、账本与出处':'第 002 期研究索引'
+    const old=root('a[href="#research"]',box);if(old)old.textContent=f.number===3?'查访谈、账本与出处':'第 003 期研究索引'
    }else{
     root('.eyebrow',box).textContent='第 '+idx+' 期　／　'+f.person
     setLink(root('a.portrait',box),dest)
     setLink(root('h2',box)?.closest('a'),dest)
     root('h2',box).textContent=f.title
-    root('p',box).textContent=f.question
+    root('p',box).textContent=f.question;edPhrase(root('p',box))
    }
   }
  }
