@@ -1,6 +1,6 @@
 /* Public pages and authenticated ciphertext only. No password or plaintext from the locked reader is cached. */
 'use strict';
-const SHELL='hhq-books-shell-20261104-symphony-1', STATE='hhq-books-state-v1';
+const SHELL='hhq-books-shell-20261216-geming-2', STATE='hhq-books-state-v1';
 const SHELL_URLS=['/books/','/books/index.html','/books/books.css','/books/catalog.json','/books/offline.html','/books/offline.js','/books/offline.css','/books/manifest.webmanifest','/books/icon.svg','/books/site-bridge.js','/assets/symphony-serif.woff2'];
 const jobs=new Set();
 const validSlug=s=>typeof s==='string'&&/^[a-z0-9-]{1,64}$/.test(s);

@@ -10,7 +10,7 @@ function link(rel, href) {
   if (!element) { element = document.createElement('link'); element.rel = rel; document.head.append(element); }
   element.href = href;
 }
-const bookCovers = {"guangyao-xinkangmei":["/assets/covers/edition-20261213/guangyao-xinkangmei.jpg","广药新康美"],"shenti-shiheng":["/assets/covers/edition-20261213/shenti-shiheng.jpg","身体为什么总在同一个地方失衡"],"renjian-huayan":["/assets/covers/edition-20261213/renjian-huayan.jpg","在人间读华严"],"geming-de-zuzhi-luoji":["/assets/covers/edition-20261213/geming-de-zuzhi-luoji.jpg","革命的组织逻辑"],"jing-mi-de-kuang-chao":["/assets/covers/edition-20261213/jing-mi-de-kuang-chao.jpg","静谧的狂潮"]};
+const bookCovers = {"guangyao-xinkangmei":["/assets/covers/edition-20261213/guangyao-xinkangmei.jpg","广药新康美"],"shenti-shiheng":["/assets/covers/edition-20261213/shenti-shiheng.jpg","身体为什么总在同一个地方失衡"],"renjian-huayan":["/assets/covers/edition-20261213/renjian-huayan.jpg","在人间读华严"],"geming-de-zuzhi-luoji":["/books/geming-de-zuzhi-luoji/share-v2.jpg","革命的组织逻辑"],"jing-mi-de-kuang-chao":["/assets/covers/edition-20261213/jing-mi-de-kuang-chao.jpg","静谧的狂潮"]};
 function update() {
   let data = shareData(location.pathname, location.hash);
   const route=location.hash.match(/^#(books|read)\/([\w-]+)(?:\/([\w-]+))?(?:\?|$)/);
@@ -21,7 +21,7 @@ function update() {
   if(useBook) {
     const section = route?.[1]==='read' && route[3] ? route[3]+'.html' : '';
     const url = 'https://www.hehuaqing.com'+(physical ? location.pathname : '/books/'+id+'/'+section);
-    data={...data, width:'1024',height:'1536',type:'book',image:'https://www.hehuaqing.com'+book[0],url,title:'《'+book[1]+'》 · 何华清'};
+    data={...data, width:id==='geming-de-zuzhi-luoji'?'600':'1024',height:id==='geming-de-zuzhi-luoji'?'600':'1536',type:'book',image:'https://www.hehuaqing.com'+book[0],url,title:'《'+book[1]+'》 · 何华清'};
   }
   const riverChapters = {"prologue":"引子","chapter-01":"第一节","chapter-02":"第二节","chapter-03":"第三节","chapter-04":"第四节","chapter-05":"第五节","chapter-06":"第六节","chapter-07":"第七节","chapter-08":"第八节","chapter-09":"第九节","chapter-10":"第十节"};
   const riverPath = !route && location.pathname.match(/^\/books\/lun-hui-zhi-yan-1\/(?:([\w-]+)\.html)?$/);
