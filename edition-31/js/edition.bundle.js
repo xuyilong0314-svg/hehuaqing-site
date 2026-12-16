@@ -1025,6 +1025,7 @@ window.sameReading31=(left,right)=>!!left&&!!right&&(left===right||originalLink3
 function savedPos31(r){
  const pos=read('at.'+r.href,null)
  if(pos)return pos
+ if(r.b===villageV5){const p=villageLast31();if(p?.href===r.href)return p.pos}
  if(isGm31(r.b))return r.i>0?read('at.#read/'+r.b.id+'/'+(r.i-1),null):null
  if(r.b.id==='yizhou-yihui')return r.c.id.startsWith('ch-')?read('at.#read/'+r.b.id+'/'+(Number(r.c.id.slice(3))-1),null):null
  if(r.b.chapters)return read('at.#read/'+r.b.id+'/'+r.i,null)
@@ -1087,11 +1088,63 @@ function onBooksReady(){
 }
 Object.assign(window,{onBooksLeave,onBooksReady})
 addEventListener('pagehide',rememberShelf31)
-const villageV5={"id":"yuan-shang-ji-mo-de-cun-zhuang-v5","title":"原上寂寞的村庄","contents":"2012—2016 年日记选","cover":"/assets/covers/edition-20261213/yuan-shang-ji-mo-de-cun-zhuang-320.webp","kind":"著作","chapters":{"length":284},"restricted":false,"url":"/books/yuan-shang-ji-mo-de-cun-zhuang-v5/"}
+const villageV5={"id":"yuan-shang-ji-mo-de-cun-zhuang-v5","title":"原上寂寞的村庄","contents":"2012—2016 年日记选　·　六辑与按日补遗","cover":"/assets/covers/edition-20261213/yuan-shang-ji-mo-de-cun-zhuang-320.webp","kind":"著作","chapters":{"length":284},"restricted":false,"url":"/books/yuan-shang-ji-mo-de-cun-zhuang-v5/","desc":"“这本来是自己的日子，为什么非要写得跟文章一样优美，我要的是真实的感觉。”","pdf":"/books/yuan-shang-ji-mo-de-cun-zhuang-v5/downloads/village-v5-20261213.pdf","epub":"/books/yuan-shang-ji-mo-de-cun-zhuang-v5/downloads/village-v5-20261213.epub","jacket":"/assets/covers/edition-20261213/yuan-shang-ji-mo-de-cun-zhuang-640.webp"}
+// The public diary has its own dated contents. The normal book renderer owns
+// navigation, settings, favourites and annotations. Fetch only the part being read.
+const villageRoot31='/books/yuan-shang-ji-mo-de-cun-zhuang-v5/'
+const villageTOC31='village5-toc-402393c1ea5e'
+async function villageReady31(){
+ if(Array.isArray(villageV5.chapters))return
+ const data=await leaf31(villageTOC31)
+ if(Array.isArray(villageV5.chapters))return
+ const chapters=data.rows.map(([id,title,date,part,cut,note,basis,daily,group],i)=>({
+  id,title,date,part:data.parts[part],cut,titlenote:note,basis:basis||'笔记创建日',daily,leaf:data.chunks[group],
+  label:[date,date.replaceAll('-','.'),date.replaceAll('-','/'),date.replaceAll('-',''),villageDate31(date)].join(' '),
+  sample31:i===0?data.sample:'',
+  url:villageRoot31+'reader.html#read/'+id+'/date'
+ }))
+ if(chapters.length!==284||chapters[0]?.id!=='D0097'||new Set(chapters.map(c=>c.id)).size!==284)throw Error('日记目录没有载入完整')
+ villageV5.chapters=chapters
+ villageV5.draw=data.draw
+}
+function villageDate31(day){
+ const [y,m,d]=day.split('-').map(Number)
+ return y+'年'+m+'月'+d+'日'
+}
+function villageLast31(){
+ const p=read('hhq.diary.rc3.v5',null,true)?.pos
+ if(!p||!Array.isArray(villageV5.chapters)||!Number.isInteger(p.k)||p.k<0)return null
+ const i=villageV5.chapters.findIndex(c=>c.id===p.id)
+ if(i<0)return null
+ return {title:villageV5.chapters[i].title,href:readingHref(villageV5,i),pos:{p:p.k,dy:Number.isFinite(p.ratio)?p.ratio:0,top:!p.k&&p.y<7}}
+}
+function villageNav31(){
+ const marked=read('hhq.diary.rc3.v5',{},true)?.marks
+ const count=Array.isArray(marked)?villageV5.chapters.filter(c=>marked.includes(c.id)).length:0
+ return '<details class="v5-more"><summary>按日读与连读</summary><div class="actions">'+
+ [['calendar','按日期读'],['paths','连着读'],['night','隔了一夜'],['find',count?'原有书签 · '+count:'查找与书签'],['about','编选说明']].map(([key,name])=>link(villageRoot31+'reader.html#'+key,name)).join('')+'</div></details>'
+}
+function villageByline31(c){
+ const day=villageDate31(c.date)
+ return '<time datetime="'+esc(c.date)+'">'+day+'</time>　'+esc(c.basis)+(c.cut?'　·　节选':'')+(c.titlenote?'　·　'+esc(c.titlenote):'')
+}
+function villagePara31(c,s,j){
+ const post=c.tailAt>0 && j===c.tailAt?'<div class="v5-post">同篇诗后</div>':''
+ return post+'<p'+(s==='〔中略〕'?' class="v5-cut"':'')+'>'+bindingText(s)+'</p>'
+}
+function villageRandom31(){
+ const b=villageV5,prev=read('last.'+b.id,null)
+ const ids=b.draw.filter(id=>!prev?.href?.endsWith('/'+id))
+ if(!ids.length)return
+ const id=ids[Math.floor(Math.random()*ids.length)]
+ shelf31.pending={origin:shelf31.origin}
+ location.hash='#read/'+b.id+'/'+id
+}
+
 function cover(b){
  if(!b)return ''
  const resume=read('last.'+b.id,null)
- return `<a class="cover" href="${b===villageV5?villageV5.url:b.id==='chuan-yue-shi-kong-de-ai'?'/books/chuan-yue-shi-kong-de-ai/':b.id==='lun-hui-zhi-yan-1'?'/books/lun-hui-zhi-yan-1/':'#book/'+esc(b.id)}" aria-label="查看《${esc(b.title)}》目录${b.restricted?'，需登录授权':''}"><span><img width="1024" height="1536" loading="lazy" src="${esc(thumb31(b.cover))}"${b===villageV5?' fetchpriority="high"':b.cover?.startsWith('/assets/covers/edition-20261213/')?' srcset="'+esc(thumb31(b.cover))+' 1x, '+esc(b.cover)+' 2x"':''} alt="《${esc(b.title)}》封面"></span><h3>${esc(b.title)}</h3><p>${b.restricted?'需登录授权':resume?'上次读到 · '+esc(resume.title):esc(b.contents||b.chapters.length+' 节')}</p></a>`
+ return `<a class="cover" href="${b===villageV5?'#book/'+b.id:b.id==='chuan-yue-shi-kong-de-ai'?'/books/chuan-yue-shi-kong-de-ai/':b.id==='lun-hui-zhi-yan-1'?'/books/lun-hui-zhi-yan-1/':'#book/'+esc(b.id)}" aria-label="查看《${esc(b.title)}》目录${b.restricted?'，需登录授权':''}"><span><img width="1024" height="1536" loading="lazy" src="${esc(thumb31(b.cover))}"${b===villageV5?' fetchpriority="high"':b.cover?.startsWith('/assets/covers/edition-20261213/')?' srcset="'+esc(thumb31(b.cover))+' 1x, '+esc(b.cover)+' 2x"':''} alt="《${esc(b.title)}》封面"></span><h3>${esc(b.title)}</h3><p>${b.restricted?'需登录授权':resume?'上次读到 · '+esc(resume.title):esc(b.contents||b.chapters.length+' 节')}</p></a>`
 }
 const essayCard=e=>cardRow('#essay/'+e.id,e.title,e.part||e.topic,e.desc||e.lead31||e.paragraphs?.[0]||'')
 const filterNav=(k,list,sel='')=>`<nav class="filters" aria-label="筛选作品">${['',...new Set(list)].map(s=>`<a href="#${k}/${esc(s)}" ${sel===s?'aria-current="true"':''}>${esc(s||'全部')}</a>`).join('')}</nav>`
@@ -1193,14 +1246,14 @@ function listCh(b,q='',here=-1,part=''){
   const group=heading31(c)
   if(part&&group!==part||q&&!(c.title+' '+group+' '+(c.label||'')).toLowerCase().includes(q.toLowerCase()))return
   if(group!==prev){s+='<h4>'+(isGm31(b)?'<span>'+esc(group.split('　')[0])+'</span>'+esc(group.split('　').slice(1).join('　')):esc(group))+'</h4>';prev=group}
-  s+=`<a href="${esc(readingHref(b,i))}" ${here===i?'aria-current="true"':''}><small>${isGm31(b)?esc(c.gmUnit):pad(i+1)}</small><span>${esc(c.title)}</span>${icon('chevron-right',17)}</a>`
+  s+=`<a href="${esc(readingHref(b,i))}" ${here===i?'aria-current="true"':''}><small>${isGm31(b)?esc(c.gmUnit):pad(i+1)}</small><span>${esc(c.title)}</span>${b===villageV5?'<time class="v5-date" datetime="'+esc(c.date)+'">'+esc(c.date.replaceAll('-','.'))+'</time>':''}${icon('chevron-right',17)}</a>`
  })
  return s||'<p class="b31-empty">没找到匹配的篇目。可以换一个词，或清除筛选。</p>'
 }
 function toc31(b,here=-1,part='',q=''){
  const parts=[...new Set((b.chapters||b.sections||[]).map(heading31).filter(Boolean))]
- const filters=parts.length>1?`<div class="b31-vols" aria-label="分卷目录">${['',...parts].map((p,i)=>`<button type="button" data-b31-part="${esc(p)}" aria-pressed="${p===part}">${esc(p||'全部')}</button>`).join('')}</div>`:''
- return `<div class="b31-toc${isGm31(b)?' gm-view':''}" data-book-id="${esc(b.id||'')}">${isGm31(b)&&here<0?'<details class="gm-filters"'+(part||q?' open':'')+'><summary>查找章节 · 按编筛选</summary>':''}<label class="b31-query"><input type="search" autocomplete="off" aria-label="查找章节" placeholder="在目录里查找" value="${esc(q)}" data-b31-search><button data-b31-reset type="button">重置</button></label>${filters}${isGm31(b)&&here<0?'</details>':''}<div class="chapterlist">${listCh(b,q,here,part)}</div></div>`
+ const filters=parts.length>1?`<div class="b31-vols" aria-label="分卷目录">${['',...parts].map((p,i)=>`<button type="button" data-b31-part="${esc(p)}" aria-pressed="${p===part}">${b===villageV5&&p?esc(p.split('　')[0])+'<span class="v5-part-name">'+esc(p.slice(p.indexOf('　')))+'</span>':esc(p||'全部')}</button>`).join('')}</div>`:''
+ return `<div class="b31-toc${b===villageV5?' v5-toc':isGm31(b)?' gm-view':''}" data-book-id="${esc(b.id||'')}">${isGm31(b)&&here<0?'<details class="gm-filters"'+(part||q?' open':'')+'><summary>查找章节 · 按编筛选</summary>':''}<label class="b31-query"><input type="search" autocomplete="off" aria-label="查找章节" placeholder="${b===villageV5?'查找篇名或日期':'在目录里查找'}" value="${esc(q)}" data-b31-search><button data-b31-reset type="button">重置</button></label>${filters}${isGm31(b)&&here<0?'</details>':''}<div class="chapterlist">${listCh(b,q,here,part)}</div></div>`
 }
 function updateToc31(el,reset=false){
  const pane=el.closest('.b31-toc'),isBox=box.contains(el),b=isBox?reading?.b:book31(pane.dataset.bookId)
@@ -1216,7 +1269,7 @@ function updateToc31(el,reset=false){
 function detail(b){
  if(!b)return missing()
  const key='book/'+b.id,old=return31(key),part=typeof old.part==='string'&&b.chapters.some(x=>x.part===old.part)?old.part:'',q=typeof old.query==='string'?old.query:''
- const last=read('last.'+b.id,null),back=shelf31.origin?.shelf
+ const last=read('last.'+b.id,null)||(b===villageV5?villageLast31():null),back=shelf31.origin?.shelf
  const allowed=last&&typeof last.href==='string'&&last.href.startsWith('#read/'+b.id+'/')
  shelf31.page={k:'book',id:b.id,key,part,query:q}
  context={title:b.title,href:'#book/'+b.id,desc:b.kind,unit:b.id,source:'book',issue:b.id,version:uid31(b.title+b.contents)}
@@ -1227,13 +1280,13 @@ function detail(b){
  const sample=excerpt?`<details class="b31-sample"><summary>试读 · ${esc(excerpt.title)}</summary><p>${esc(excerpt.sample31||'')}</p>${link(readingHref(b,first),'进入正文')}</details>`:''
  const hero=b.restricted?link(b.url,'去账号验证','external-link','btn'):link(go,allowed?'接着读':'开始阅读','arrow-narrow-right','btn')
  const count=b.chapters.length
- return `<section class="wrap page b31-book${isGm31(b)?" gm-book":""}"><div class="b31-path">${link(back||'#books','回到书架','chevron-left')}${shelf31.origin?.search?searchBack31():''}</div>
- <div class="booklead"><button class="b31-jacket" aria-label="${b.restricted?'放大查看封面':'查看本书目录'}" data-b31-jacket><img width="1024" height="1536" src="${esc(b.cover)}" alt="《${esc(b.title)}》封面"></button><div>${isGm31(b)?'<div class="gm-name">':kicker('何华清　／　'+b.kind)}<h1>${esc(b.title)}</h1>${isGm31(b)?gmIntro31(b)+'</div>':''}<p class="lead">${isGm31(b)?'<span class="gm-question">'+esc(b.desc.split('？')[0])+'？</span>'+esc(b.desc.split('？').slice(1).join('？').replace(/全书五编三十四章。$/,'')):esc(b.desc||'请先验证账号的阅读权限。')}</p>
+ return `<section class="wrap page b31-book${b===villageV5?" v5-book":""}${isGm31(b)?" gm-book":""}"><div class="b31-path">${link(back||'#books','回到书架','chevron-left')}${shelf31.origin?.search?searchBack31():''}</div>
+ <div class="booklead"><button class="b31-jacket" aria-label="${b.restricted?'放大查看封面':'查看本书目录'}" data-b31-jacket><img width="1024" height="1536" src="${esc(b===villageV5?b.jacket:b.cover)}" alt="《${esc(b.title)}》封面"></button><div>${isGm31(b)?'<div class="gm-name">':kicker('何华清　／　'+b.kind)}<h1>${esc(b.title)}</h1>${isGm31(b)?gmIntro31(b)+'</div>':''}<p class="lead">${b===villageV5?esc(b.desc).split('，').map((v,i,a)=>'<span>'+v+(i<a.length-1?'，':'')+'</span>').join(''):isGm31(b)?'<span class="gm-question">'+esc(b.desc.split('？')[0])+'？</span>'+esc(b.desc.split('？').slice(1).join('？').replace(/全书五编三十四章。$/,'')):esc(b.desc||'请先验证账号的阅读权限。')}</p>
  ${b.contents&&!isGm31(b)?'<p class="b31-edition">'+esc(b.contents)+'</p>':''}
- <div class="actions">${hero}${dream?'<button class="btn line b31-lamp" data-b31-light><i aria-hidden="true"></i>点灯，读一梦</button>':''}${favorite(context)}</div>
+ <div class="actions">${hero}${b===villageV5?'<button type="button" class="btn line" data-v5-draw>随手翻一天</button>':''}${dream?'<button class="btn line b31-lamp" data-b31-light><i aria-hidden="true"></i>点灯，读一梦</button>':''}${favorite(context)}</div>
  ${allowed?'<p>上次读到　'+esc(last.title)+'</p>':''}${isGm31(b)?'<div class="gm-secondary">':''}${sample}
- <div class="actions">${['pdf','epub'].map(k=>!b.restricted&&b[k]?link(b[k],'下载 '+k.toUpperCase(),'download'):'').join('')}${b.restricted?'':link(isGm31(b)?b.url+'?offline=1':b.url,'独立书页','external-link')}</div>${isGm31(b)?'</div>':''}</div></div>
- ${b.restricted?'':`<div class="toc" tabindex="-1">${isGm31(b)?'<div class="sectionhead"><h2>目录</h2><span class="gm-ed">第二版　·　五编三十四章</span><svg class="gm-woodcut" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 112" fill="currentColor" aria-hidden="true"><g opacity=".56"><path d="M7 42l21-8 11 1 26-12 10 3 14-4 20 10 19-8 8 1 29-12 10 3 13-3 26 13-26-11-15 3-8-3-28 12-7-1-20 8-22-10-14 4-10-3-24 12-11-1z"/><path d="M131 47l32-16 17 1 51-21 8 1 13-7 32 16-31-13-12 7-11-1-51 20-15-1zM202 31l22-10 10-1-10 3zM246 19l8-7 12 5-12-2zM283 27l22-9 11 5-11-3z"/></g><path d="M102 46l27-9 10 2 31-15-29 17-11-2zM151 50l48-15 19-3 35-8 23 2 31-12 14 5 14-1-14 3-14-4-29 12-21-2-37 8-19 2z"/><path d="M12 59l32-8 14 1-16 2zM64 58l-3-22-3 12 2-1-6 7 8-1zM49 53l2-19 3 11-2-1 4 7zM42 50l2-10 4 12zM113 56l5-23 3 13-2-1 5 9zM124 52l2-14 4 12z"/><path fill-rule="evenodd" d="M65 39l8-7 18 1 5 6h-3v5l-2 1v-6l-4-4-4 6-14-1v8l-2-1v-7zM74 42h3v3h-3zM79 42h2v3h-2zM56 49l6-6 15 2 6 6-4-1v8H61v-8zm7 1v7h14v-7l-4-4-3 5zM65 52h2v3h-2zM72 52h3v6h-3zM79 47l8-6 20 1 7 6-4-1v10H83v-9zm6 1v8h22v-9l-4-4-5 6zM88 50h3v3h-3zM93 50h2v3h-2zM101 50h3v7h-3z"/><path d="M25 64q41-8 94-9 30-1 43-6-12 7-37 8-56 0-100 7zM6 70q64-10 95-10-31 2-49 6zM125 62c29-8 57-4 87-12s51-14 88-15c-28 3-48 8-74 16s-72 5-101 11zM242 53c36-7 52-23 114-24-53 4-62 18-114 24zM257 57q40-13 76-17-49 11-76 17z"/><path d="M16 103C56 77 88 78 115 69Q129 64 82 67C127 60 156 65 112 74 74 79 43 89 16 103zM36 83q27-11 66-14-40 7-66 14zM17 81q27-7 71-8-48 5-71 8z"/><path d="M85 109c63-26 121-23 175-40 26-9 44-14 78-15-25 3-44 5-68 15-64 24-104 14-185 40zM145 103q42-12 78-12-49 7-78 12zM210 96c44-8 78-27 101-29-36 11-54 24-101 29zM259 90l56-19-32 13z"/><g id="geming-porter"><path d="M104 77l4-2 5 3-2-.1-1 3-4-.4-.2-2zM104 81l7 .4 4 7-4-2 1 5-2 .3 4 6-2 1-5-7-3 8-3-.3 4-10-1-4-5 3z"/><path d="M95 85q11-7 25-4l-12 .5zM90 93l8-.8-.8 4-5 .6zM116 90l8-.5-1 4-6 .5z"/><path d="M91 93l4-8 3 8m18-3 4-9 3 9" fill="none" stroke="currentColor" stroke-width="1"/></g><use href="#geming-porter" transform="translate(68 7) scale(.79)"/><use href="#geming-porter" transform="translate(125 18) scale(.6)"/><use href="#geming-porter" transform="translate(172 28) scale(.45)"/><path d="M87 103l42-8-19 5zM131 90l37-8-20 6zM172 80l25-4-11 3z"/></svg></div>':titleRow(b.id==='yizhou-yihui'?'目录 · 76 篇与四篇序文':'目录 · '+count+' 节')}${toc31(b,-1,part,q)}</div>`}</section>`
+ <div class="actions">${['pdf','epub'].map(k=>!b.restricted&&b[k]?link(b[k],'下载 '+k.toUpperCase(),'download'):'').join('')}${b.restricted?'':link(b===villageV5?b.url+'?view=diary':isGm31(b)?b.url+'?offline=1':b.url,'独立书页','external-link')}</div>${isGm31(b)?'</div>':''}${b===villageV5?villageNav31():''}</div></div>
+ ${b.restricted?'':`<div class="toc" tabindex="-1">${isGm31(b)?'<div class="sectionhead"><h2>目录</h2><span class="gm-ed">第二版　·　五编三十四章</span><svg class="gm-woodcut" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 112" fill="currentColor" aria-hidden="true"><g opacity=".56"><path d="M7 42l21-8 11 1 26-12 10 3 14-4 20 10 19-8 8 1 29-12 10 3 13-3 26 13-26-11-15 3-8-3-28 12-7-1-20 8-22-10-14 4-10-3-24 12-11-1z"/><path d="M131 47l32-16 17 1 51-21 8 1 13-7 32 16-31-13-12 7-11-1-51 20-15-1zM202 31l22-10 10-1-10 3zM246 19l8-7 12 5-12-2zM283 27l22-9 11 5-11-3z"/></g><path d="M102 46l27-9 10 2 31-15-29 17-11-2zM151 50l48-15 19-3 35-8 23 2 31-12 14 5 14-1-14 3-14-4-29 12-21-2-37 8-19 2z"/><path d="M12 59l32-8 14 1-16 2zM64 58l-3-22-3 12 2-1-6 7 8-1zM49 53l2-19 3 11-2-1 4 7zM42 50l2-10 4 12zM113 56l5-23 3 13-2-1 5 9zM124 52l2-14 4 12z"/><path fill-rule="evenodd" d="M65 39l8-7 18 1 5 6h-3v5l-2 1v-6l-4-4-4 6-14-1v8l-2-1v-7zM74 42h3v3h-3zM79 42h2v3h-2zM56 49l6-6 15 2 6 6-4-1v8H61v-8zm7 1v7h14v-7l-4-4-3 5zM65 52h2v3h-2zM72 52h3v6h-3zM79 47l8-6 20 1 7 6-4-1v10H83v-9zm6 1v8h22v-9l-4-4-5 6zM88 50h3v3h-3zM93 50h2v3h-2zM101 50h3v7h-3z"/><path d="M25 64q41-8 94-9 30-1 43-6-12 7-37 8-56 0-100 7zM6 70q64-10 95-10-31 2-49 6zM125 62c29-8 57-4 87-12s51-14 88-15c-28 3-48 8-74 16s-72 5-101 11zM242 53c36-7 52-23 114-24-53 4-62 18-114 24zM257 57q40-13 76-17-49 11-76 17z"/><path d="M16 103C56 77 88 78 115 69Q129 64 82 67C127 60 156 65 112 74 74 79 43 89 16 103zM36 83q27-11 66-14-40 7-66 14zM17 81q27-7 71-8-48 5-71 8z"/><path d="M85 109c63-26 121-23 175-40 26-9 44-14 78-15-25 3-44 5-68 15-64 24-104 14-185 40zM145 103q42-12 78-12-49 7-78 12zM210 96c44-8 78-27 101-29-36 11-54 24-101 29zM259 90l56-19-32 13z"/><g id="geming-porter"><path d="M104 77l4-2 5 3-2-.1-1 3-4-.4-.2-2zM104 81l7 .4 4 7-4-2 1 5-2 .3 4 6-2 1-5-7-3 8-3-.3 4-10-1-4-5 3z"/><path d="M95 85q11-7 25-4l-12 .5zM90 93l8-.8-.8 4-5 .6zM116 90l8-.5-1 4-6 .5z"/><path d="M91 93l4-8 3 8m18-3 4-9 3 9" fill="none" stroke="currentColor" stroke-width="1"/></g><use href="#geming-porter" transform="translate(68 7) scale(.79)"/><use href="#geming-porter" transform="translate(125 18) scale(.6)"/><use href="#geming-porter" transform="translate(172 28) scale(.45)"/><path d="M87 103l42-8-19 5zM131 90l37-8-20 6zM172 80l25-4-11 3z"/></svg></div>':titleRow(b===villageV5?'目录 · '+count+' 篇':b.id==='yizhou-yihui'?'目录 · 76 篇与四篇序文':'目录 · '+count+' 节')}${toc31(b,-1,part,q)}</div>`}</section>`
 }
 function openContents(){
  if(!reading)return
@@ -1383,6 +1436,7 @@ function pairMusic31(id){
  if(links)wrap.insertAdjacentHTML('beforeend','<section class="b31-next"><h2>听着读</h2>'+links+'</section>')
 }
 function next31(b,c,seq){
+ if(b===villageV5)return ''
  if(news31(b)||isGm31(b))return ''
  const lines=[]
  const add=(href,label,description,tag)=>{if(href&&href!==readingHref(b,0))lines.push(cardRow(href,label,tag,description))}
@@ -1458,12 +1512,12 @@ function article(b,i=0,n){
  const refs=isGm31(b)?gmNotes31(c):c.refs?.length?'<div class="references">'+c.refs.map(x=>link(x.url,x.title,'arrow-up-right')).join('')+'</div>':''
  const orig=isGm31(b)?c.url+'?offline=1':c.url||b.url
  return `<div class="readtools"><div class="wrap"><a class="crumb" href="${esc(returnH)}" aria-label="返回${esc(title)}">${icon('chevron-left')}<span>${esc(title)}</span></a><div class="readops">${act('contents','目录','list')}${act('typeset','排版','typography')}${act('speak','朗读','headphones')}${favorite(context)}${act('note','摘录','pencil')}</div><small id="percent"></small></div><div class="gauge"></div></div>
- <article ${isGm31(b)?'data-gm-id="'+esc(c.id)+'"':''} class="reading b31-reading ${isGm31(b)?(c.id==='chapter-34'?'gm-article gm-end':'gm-article'):isPoem?'poem':''}"><div class="b31-context">${kicker((world?b.date+'　':'')+(heading31(c)||kind))}${count}</div><h1>${isGm31(b)?gmTitle31(c):esc(c.title)}</h1>
- <div class="b31-meta"><p class="byline">${world?'世界晨报':`何华清　·　约 ${Math.max(1,Math.round(c.paragraphs.join('').length/400))} 分钟`}</p>${side}</div>
+ <article ${isGm31(b)?'data-gm-id="'+esc(c.id)+'"':''} class="reading b31-reading ${b===villageV5?'v5-reading'+(c.v5Poem?' poem':''):isGm31(b)?(c.id==='chapter-34'?'gm-article gm-end':'gm-article'):isPoem?'poem':''}"><div class="b31-context">${kicker((world?b.date+'　':'')+(heading31(c)||kind))}${count}</div><h1>${isGm31(b)?gmTitle31(c):esc(c.title)}</h1>
+ <div class="b31-meta"><p class="byline">${b===villageV5?villageByline31(c):world?'世界晨报':`何华清　·　约 ${Math.max(1,Math.round(c.paragraphs.join('').length/400))} 分钟`}</p>${side}</div>
  <aside class="b31-revision" role="status" hidden></aside>${pic}
- <div class="prose">${c.paragraphs.map((s,j)=>`<div class="par ${marks.has(j)?'marked':''}" data-n="${j}" data-anchor="${anchor31(c,j)}">${isGm31(b)?gmParagraph31(c,s,j):'<p>'+bindingText(s)+'</p>'}${act('note/'+j,'','pencil','bare annotate','摘录第 '+(j+1)+' 段')}</div>`).join('')}</div>
+ <div class="prose">${c.paragraphs.map((s,j)=>`<div class="par ${marks.has(j)?'marked':''}" data-n="${j}" data-anchor="${anchor31(c,j)}">${b===villageV5?villagePara31(c,s,j):isGm31(b)?gmParagraph31(c,s,j):'<p>'+bindingText(s)+'</p>'}${act('note/'+j,'','pencil','bare annotate','摘录第 '+(j+1)+' 段')}</div>`).join('')}</div>
  ${refs}
- <div class="actions readend">${act('note','摘录与手记','pencil')}${cal?headlinks:''}${link('#study/notes','去书房看摘录')}${orig?link(orig,'查看出处','external-link'):''}</div>
+ <div class="actions readend">${act('note','摘录与手记','pencil')}${cal?headlinks:''}${link('#study/notes','去书房看摘录')}${orig?link(orig,b===villageV5?'按日读这一篇':'查看出处','external-link'):''}</div>
  <div class="two adjacent">${idx>0?cardRow(jump(idx-1),seq[idx-1].title,isGm31(b)?seq[idx-1].gmUnit:'上一篇'):'<div></div>'}${idx<seq.length-1?cardRow(jump(idx+1),seq[idx+1].title,isGm31(b)?seq[idx+1].gmUnit:'下一篇'):cardRow(returnH,'返回'+title,'读到这里')}</div>
  ${next31(b,c,seq)}</article>`
 }
@@ -1593,6 +1647,7 @@ document.addEventListener('click',e=>{
    const img=t.closest('[data-b31-zoom]').querySelector('img')
    popup(img.alt,'<div class="b31-zoom"><img src="'+esc(img.getAttribute('src'))+'" alt="'+esc(img.alt)+'"></div>')
  }
+ if(t.closest('[data-v5-draw]')){villageRandom31();return}
  if(t.closest('[data-b31-light]')){
   const b=book31('meng-zhong-deng')
   if(!b?.chapters?.length)return
@@ -1740,6 +1795,7 @@ function journal(v){
 function ledger(){
  const rows=[],put=(id,kind,name,href,url='',scope='公开',part='')=>rows.push({id,kind,name,part,scope,href,url})
  for(const b of books){put('book/'+b.id,'著作',b.title,b.id==='chuan-yue-shi-kong-de-ai'?'/books/chuan-yue-shi-kong-de-ai/':'#book/'+b.id,b.url,b.restricted?'账号验证':'公开')
+ if(b===villageV5)continue
  b.chapters.forEach((c,i)=>put(b.id+'/'+c.id,'章节',c.title,b.id==='chuan-yue-shi-kong-de-ai'?'/books/chuan-yue-shi-kong-de-ai/'+c.id+'.html':readingHref(b,i),c.url||b.url,'公开',b.title))}
  for(const e of HHQESSAYS)put('essay/'+e.id,e.kind,e.title,'#essay/'+e.id,e.url,'公开',e.part||e.topic)
  for(const a of albums)for(const t of a.tracks)put('track/'+t.id,'音乐',t.title,'#music/'+a.id,t.url,'公开',a.title)
@@ -1821,7 +1877,7 @@ async function booksReady31(){
  if(full31)return
  const lib=await leaf31('index')
  if(full31)return
- books=window.HHQBOOKS=lib.books;window.HHQESSAYS=lib.essays
+ books=window.HHQBOOKS=lib.books.concat([villageV5]);window.HHQESSAYS=lib.essays
  articles=lib.essays.filter(x=>x.kind==='文章');poems=lib.essays.filter(x=>x.kind==='诗歌')
  full31=true
 }
@@ -1833,15 +1889,17 @@ function leafItem31(hash){
  if(k==='essay'||k==='article')return byId(HHQESSAYS,id)
  if(k!=='read')return
  const chapters=byId(books,id)?.chapters
- if(chapters)return !u||/^\d+$/.test(u)?chapters[u?legacyUnitYh31(id,u):0]:byId(chapters,u)
+ if(Array.isArray(chapters))return !u||/^\d+$/.test(u)?chapters[u?legacyUnitYh31(id,u):0]:byId(chapters,u)
 }
 async function chapterReady31(hash){
- await booksReady31()
+ if((hash.split('/')[1]||'').split('?')[0]===villageV5.id)await Promise.all([booksReady31(),villageReady31()])
+ else await booksReady31()
  const item=leafItem31(hash)
  if(!item||Array.isArray(item.paragraphs))return
  const section=await leaf31(item.leaf)
  for(const [id,ix,ps,notes] of section){
-  const obj=id===-1?HHQESSAYS[ix]:books[id].chapters[ix]
+  const obj=id==='v5'?villageV5.chapters[ix]:id===-1?HHQESSAYS[ix]:books[id].chapters[ix]
+  if(id==='v5'&&obj?.leaf===item.leaf){obj.refs=notes.refs;obj.tailAt=notes.tailAt;obj.v5Poem=notes.v5Poem}
   if(obj.leaf!==item.leaf||!Array.isArray(ps))throw Error('篇目不匹配')
   if(obj.gmUnit){if(!Array.isArray(notes))throw Error();obj.gmNotes=notes}
   obj.paragraphs=ps
@@ -3581,9 +3639,10 @@ function validRecord(k,v){
 }
 function indexSite(){
  const out=[],push=(group,href,title,tag='',body='')=>out.push({group,href,title,tag,body,search:(title+' '+tag).toLowerCase()})
- push('书籍',villageV5.url,villageV5.title,'著作 何华清 2012—2016 年日记选');push('著作','/books/lun-hui-zhi-yan-1/','轮回之眼I · 远古篇','过河歌　引子与十节正文');push('站内',W31.mine,'我的晨报','私人晨报 官网验证');push('站内','#study/week','本周复盘','周复盘');push('站内','#study/month','月沉淀');push('站内','#study/notes','我的摘录','批注');push('站内','#study/action','实践记录');for(const [k,t] of Object.entries(sectionNames))push('站内','#'+k,t)
+ push('书籍','#book/'+villageV5.id,villageV5.title,'著作 何华清 2012—2016 年日记选');push('著作','/books/lun-hui-zhi-yan-1/','轮回之眼I · 远古篇','过河歌　引子与十节正文');push('站内',W31.mine,'我的晨报','私人晨报 官网验证');push('站内','#study/week','本周复盘','周复盘');push('站内','#study/month','月沉淀');push('站内','#study/notes','我的摘录','批注');push('站内','#study/action','实践记录');for(const [k,t] of Object.entries(sectionNames))push('站内','#'+k,t)
  for(const [t,h] of [['上医健康管理服务表 · 古中医','#health'],['数字性格',site+'/zhongyi/aform/numbers/'],['学员列表',site+'/zhongyi/aform/#/students'],['我的客户',site+'/zhongyi/aform/#/clients'],['我的账号','#account'],['团队工作台','#team']])push('站内',h,t,'服务与账号')
  for(const b of books){
+ if(b===villageV5)continue
  push('书籍',b.id==='chuan-yue-shi-kong-de-ai'?'/books/chuan-yue-shi-kong-de-ai/':'#book/'+b.id,b.title,isGm31(b)?b.kind+' · '+b.subtitle:b.kind,b.desc)
  b.chapters.forEach((c,i)=>push('书籍',b.id==='chuan-yue-shi-kong-de-ai'?'/books/chuan-yue-shi-kong-de-ai/'+c.id+'.html':readingHref(b,i),c.title,b.title+' '+(c.part||''),c.paragraphs))
  }
@@ -3807,7 +3866,7 @@ function mountFast31(html,k){
 function render(){
  calendar31.leave()
  const legacy=location.hash.match(/^#(?:books?|read)\/([a-z0-9-]+)(?:\/([^/?]+))?/)
- if(legacy&&legacy[1]===villageV5.id){location.replace(villageV5.url);return}
+ const enteringVillage=legacy?.[1]===villageV5.id
  if(legacy&&legacy[1]==='yuan-shang-ji-mo-de-cun-zhuang'){
   location.replace('/books/yuan-shang-ji-mo-de-cun-zhuang/');return
  }
@@ -3833,7 +3892,7 @@ function render(){
  modules31(target,tasks)
  if(requiresData){
   const entry=leafItem31(location.hash)
-  if(!full31||(entry&&!Array.isArray(entry.paragraphs)))tasks.push(chapterReady31(location.hash))
+  if(!full31||(enteringVillage&&!Array.isArray(villageV5.chapters))||(entry&&!Array.isArray(entry.paragraphs)))tasks.push(chapterReady31(location.hash))
  }
  window.editionDaily31.prepare(target,tasks)
  if(tasks.length){

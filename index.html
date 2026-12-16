@@ -24,7 +24,7 @@
 <link rel="image_src" href="https://www.hehuaqing.com/share/home-20261112.jpg">
 <link rel="apple-touch-icon" href="https://www.hehuaqing.com/share/home-20261112.jpg">
 <meta name="hhq-version" content="3.1-20261213"><meta name="referrer" content="no-referrer"><title>何华清个人网站｜著作、音乐与生活</title><script>(()=>{
- const src='/edition-31/js/edition.bundle.js?v=geming-20261216-r2', hash=location.hash
+ const src='/edition-31/js/edition.bundle.js?v=diary-866e37914aec', hash=location.hash
  const query=new URLSearchParams(location.search), fragment=new URLSearchParams(hash.slice(1))
  if(query.has('code')||fragment.has('access_token')||fragment.has('error_code')||fragment.has('error'))return
  let done=false,tried=false,hard=false,box,wait,retry,tip,alt,opened=false
@@ -120,7 +120,7 @@
  window.addEventListener('error',fail,true)
  wait=setTimeout(()=>{if(document.body)hint();else document.addEventListener('readystatechange',hint,{once:true})},4200)
 })();
-</script><script defer fetchpriority="high" src="/edition-31/js/edition.bundle.js?v=geming-20261216-r2"></script><script>(()=>{
+</script><script defer fetchpriority="high" src="/edition-31/js/edition.bundle.js?v=diary-866e37914aec"></script><script>(()=>{
  const hash=location.hash,path=hash.slice(1).split('/'),section=path[0]||'home'
  function readView(k,d){try{return JSON.parse(localStorage.getItem('hq31ed.guest.'+k))??d}catch{return d}}
  document.documentElement.classList.toggle('dark',!!readView('dark',false))
@@ -145,6 +145,7 @@
  if(!/^(read|book|essay|article|courses|vision|health|zhongyi|about|contact|team|search)$/.test(section)&&!(section==='books'&&path[1]))return
  if(/^(read|book|books)$/.test(section)&&['yuan-shang-ji-mo-de-cun-zhuang','chuan-yue-shi-kong-de-ai','lun-hui-zhi-yan-1','denghuo-yu-shanlu'].includes(path[1]))return
  const requests=window.firstLeaves31=new Map()
+ if(['book','books','read'].includes(section)&&path[1]==='yuan-shang-ji-mo-de-cun-zhuang-v5')start('village5-toc-402393c1ea5e')
  function start(key){
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000)
   requests.set(String(key),fetch('/edition-31/library/leaf-2/'+key+'.json'+((key==='index'||(+key>=23&&+key<=35))?'?v=geming-20261216-r1':/^4[0-4]$/.test(String(key))?'?v=yihui-20261213-r1':/^[4-8]$/.test(String(key))?'?v=letters-20261213':''),{credentials:'omit',priority:'high',signal:ctrl.signal}).catch(()=>null).finally(()=>clearTimeout(timer)))
@@ -1536,7 +1537,38 @@ html.dark .w31 .w-market i{background:var(--solid);box-shadow:inset 0 0 0 1px va
 #lake #quote .hhq-cal-sentence{display:block;text-wrap:balance}
 
 #mast:empty{min-height:var(--head,60px)}#main:has(>.preparing){min-height:calc(100vh - var(--head,60px))}#lake [aria-busy=true]{opacity:.65}
-#end:empty,#end:empty~#site-utilities{visibility:hidden}#slow-open31{position:fixed;inset:auto 10px calc(12px + env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:calc(100vw - 20px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 13px;padding:3px 14px;border-radius:6px;color:#f6f4ec;background:#283833;z-index:30;box-shadow:0 2px 14px #1c28232e;line-height:1.6}#slow-open31>*{font-size:14px}#slow-open31 a,#slow-open31 button{padding:11px 0;color:#fff5dd;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}#main>[data-first-lines]+.preparing{display:none}#main>[data-first-lines]{padding-bottom:120px}</style><link rel="icon" href="/edition-31/art/seal.svg"><link rel="preload" as="image" href="/edition-31/art/seal.svg"></head>
+#end:empty,#end:empty~#site-utilities{visibility:hidden}#slow-open31{position:fixed;inset:auto 10px calc(12px + env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:calc(100vw - 20px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 13px;padding:3px 14px;border-radius:6px;color:#f6f4ec;background:#283833;z-index:30;box-shadow:0 2px 14px #1c28232e;line-height:1.6}#slow-open31>*{font-size:14px}#slow-open31 a,#slow-open31 button{padding:11px 0;color:#fff5dd;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}#main>[data-first-lines]+.preparing{display:none}#main>[data-first-lines]{padding-bottom:120px}</style><link rel="icon" href="/edition-31/art/seal.svg"><link rel="preload" as="image" href="/edition-31/art/seal.svg"><style id="village-native-31">
+/* V5 uses the shared book, contents and reading styles. */
+.v5-date{color:var(--muted);white-space:nowrap;font-size:.82em;font-variant-numeric:tabular-nums}
+.v5-more{margin:1.05rem 0 0;font-size:16px}
+.v5-more summary{cursor:pointer;display:inline-flex;align-items:center;gap:.7em;color:var(--green);padding:.38em 0;list-style:none}
+.v5-more summary::-webkit-details-marker{display:none}
+.v5-more summary::after{content:'＋';font-size:14px}
+.v5-more[open] summary::after{content:'−'}
+.b31-book .v5-more .actions{margin:8px 0;row-gap:12px}
+.v5-toc .chapterlist a>span{min-width:0;overflow-wrap:anywhere}
+.v5-toc .chapterlist a small{min-width:2.3em;font-variant-numeric:tabular-nums}
+.v5-book .b31-sample p{white-space:pre-line}
+.v5-reading .v5-post{margin:1.9em 0 .8em;padding-top:1.2em;border-top:1px solid var(--rule);font-size:.73em;color:var(--muted);letter-spacing:.1em}
+.v5-reading .v5-cut{font-size:.84em;color:var(--muted)}
+.v5-reading .b31-meta .byline{font-variant-numeric:tabular-nums}
+.v5-reading .references:empty{display:none}
+.v5-book .booklead .lead span{display:inline-block;max-width:100%}
+.v5-toc .b31-vols{max-height:none;overflow:visible}
+@media(max-width:650px){
+ .v5-toc .b31-vols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 8px}
+ .v5-toc .b31-vols button{text-align:center;min-height:44px}
+ .v5-toc .v5-part-name{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+}
+@media(max-width:600px){
+ .v5-book .booklead .actions{gap:12px 17px}
+ .v5-book .booklead .actions .btn{padding-inline:16px}
+ .v5-toc .chapterlist a{gap:9px;font-size:16px}
+ .v5-toc .v5-date{font-size:12px}
+ .v5-toc .chapterlist a small{min-width:2em;font-size:12px}
+ .v5-reading .b31-meta .byline{line-height:1.85}
+}
+</style></head>
 <body class="guest"><a class="skip" href="#main">跳到正文</a><header id="mast"></header><main id="main" tabindex="-1"><div class="wrap preparing"><h1>何华清的书房</h1><p>正在打开书房。也可以先读今天的晨报。</p><div class="actions"><a href="https://www.hehuaqing.com/morning/">世界晨报</a><a href="/founders/">创始人晨读</a><a href="https://www.hehuaqing.com/account/">我的书房</a><button onclick="location.reload()">重新载入</button></div></div></main><footer id="end"></footer><aside id="player" aria-label="音乐播放器" hidden></aside><audio id="audio" preload="none"></audio><dialog id="box"></dialog><div id="toast" role="status"></div>
 <script>(()=>{
  if(!window.startBoat31)return
