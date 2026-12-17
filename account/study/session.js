@@ -1,4 +1,4 @@
-import {mount} from './study.js?v=1';
+import {mount} from './study.js?v=reading-20261217a';
 const desk=document.getElementById('desk');
 let rev=0, api, db, ui, uid, controller, unsubscribe, paused=false, editGuard=false, resume=0;
 function reset(){

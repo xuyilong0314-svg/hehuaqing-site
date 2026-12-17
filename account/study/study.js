@@ -81,10 +81,13 @@ export function mount({rpc,demo=null,leave,alive,lock}){
  const toolbar=()=>lib?.owner?
    `<nav class="tools" aria-label="站主操作">${action('write',icon.write+'写文章','primary')}${action('create',icon.add+'新建栏目')}${action('access',icon.key+'授权管理','trailing')}</nav>`:
    lib?`<nav class="tools" aria-label="读者操作">${action('code',icon.key+'我的读者码','primary')}${action('reload','刷新书房','trailing')}</nav>`:'';
+ const accessLink=()=>!demo&&(legacy.morning?.owner===true||legacy.founders?.owner===true)
+   ? '<a class="link" href="/account/reading-access/">阅读授权　›</a>' : '';
+ const periodicals=()=>legacyRow('morning')+legacyRow('founders')+accessLink();
  const nameOf=id=>id==='morning'?'世界晨报':'创始人晨读';
  function legacyRow(id){
    const v=legacy[id],m=id==='morning';
-   const note=({ready:v?.latest?`${v.latest.replaceAll('-','.')}　·　共 ${v.count} 期`:'已开放',denied:m&&!demo?'申请阅读 · 前往晨报领取读者码':'此账号尚未获授权',pending:m?'读者授权尚未开通':'私人书库暂未就绪',empty:'暂无已发行的刊物',error:'暂时无法核验，可打开原入口'})[v?.status]||'正在核对…';
+   const note=({ready:v?.latest?`${v.latest.replaceAll('-','.')}　·　共 ${v.count} 期`:'已开放',denied:m&&!demo?'可凭注册邮箱或读者码申请':'此账号尚未获授权',pending:m?'读者授权尚未开通':'私人书库暂未就绪',empty:'暂无已发行的刊物',error:'暂时无法核验，可打开原入口'})[v?.status]||'正在核对…';
    const body=row(nameOf(id),note,cover(id,m?'':'clay'));
    return !demo&&['ready','error','empty'].includes(v?.status)||(!demo&&m&&v?.status==='denied')
        ?`<a class="line" href="${escape(v.href)}">${body}</a>`:action('legacy',body,'line',id);
@@ -104,7 +107,7 @@ export function mount({rpc,demo=null,leave,alive,lock}){
    const suffix=lib?.owner?'我的栏目':'获准阅读';
    const tag=lib?`<span>${lib.channels.length} 栏</span>`:'';
    display('home',`<div class="hero"><div><p class="kicker">何华清</p><h1>私人书房</h1><p class="date">${date(t)}　周${'日一二三四五六'[new Date(t).getUTCDay()]}</p></div>${stillLife}</div>
-   ${toolbar()}<div class="shelves"><section>${sectionHead('每日晨读',action('reload','刷新'))}<div id="legacyRows">${legacyRow('morning')}${legacyRow('founders')}</div></section>
+   ${toolbar()}<div class="shelves"><section>${sectionHead('每日晨读',action('reload','刷新'))}<div id="legacyRows">${periodicals()}</div></section>
    <section>${sectionHead(lib?suffix:'自建栏目',tag)}${myColumns()}</section></div>
    ${lib?.issues.length?`<section class="recent">${sectionHead('最近文章','<span>按刊发日期</span>')}${lib.issues.slice(0,4).map(i=>paper(i,true)).join('')}</section>`:''}
    ${demo?`<div class="try"><span>本地体验用的是虚构示例。操作只保留在本页，刷新页面即重置。</span>${action('help','体验指引')}</div>`:''}`);
@@ -116,7 +119,7 @@ export function mount({rpc,demo=null,leave,alive,lock}){
    const advance=setTimeout(()=>{if(ok()&&ticket===n&&status==='loading'&&!demo&&!then)home()},550);
    const pending=['morning','founders'].map(async id=>{
      const v=await checkLegacy(id,rpc);
-     if(ok()&&n===ticket){legacy[id]=v;const el=by('legacyRows');if(el)el.innerHTML=legacyRow('morning')+legacyRow('founders')}
+     if(ok()&&n===ticket){legacy[id]=v;const el=by('legacyRows');if(el)el.innerHTML=periodicals()}
    });
    try{
      const data=await study('library');if(!ok()||n!==ticket)return;
@@ -182,7 +185,7 @@ export function mount({rpc,demo=null,leave,alive,lock}){
     <div class="actions">${action('home','返回')}<button type="submit" class="primary">核对授权</button></div>
     </form>`:action('create','先新建栏目','outline')}
     ${grants.length?'':existing}
-    <p class="note">本页只管理自建栏目。《世界晨报》和《创始人晨读》的权限仍单独管理。${!demo&&legacy.morning?.owner?'<br><a class="link" href="/morning/mine/">前往世界晨报</a>':''}</p>`,demo?'可直接模拟读者申请，也可以切换成读者，亲自生成一次性读者码。':'请读者用自己的账号生成一次性读者码。核实对方身份后，选择开放范围。'),home);
+    <p class="note">本页只管理自建栏目。两份晨刊的权限请在「阅读授权」中管理。${!demo&&legacy.morning?.owner?'<br><a class="link" href="/account/reading-access/">阅读授权</a>':''}</p>`,demo?'可直接模拟读者申请，也可以切换成读者，亲自生成一次性读者码。':'请读者用自己的账号生成一次性读者码。核实对方身份后，选择开放范围。'),home);
    if(!by('scope'))return;
    if(demo&&demo.code&&by('grant').elements.label)by('grant').elements.label.value='示例读者';
    if(demo&&!demo.code){by('grant').insertAdjacentHTML('afterbegin',action('exampleReader','模拟读者申请，填入示例码','link'))}

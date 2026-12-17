@@ -19,7 +19,7 @@ function cover(message,{login=false,retry=false,keep=false}={}){
  for(const url of urls)URL.revokeObjectURL(url);urls.clear();
  tip('');closeTray();$('paper').replaceChildren();frame=null;
  $('shelf').hidden=true;$('day').parentElement.hidden=true;$('day').replaceChildren();
- $('options').hidden=true;$('scope').textContent='';$('cover').hidden=false;
+ $('manage-reading').hidden=true;$('options').hidden=true;$('scope').textContent='';$('cover').hidden=false;
  $('state').textContent=message;$('login').hidden=!login;$('retry').hidden=!retry;
  return epoch;
 }
@@ -29,7 +29,7 @@ function denied(error){
   return;
  }
  const lock=['42501','PGRST301'].includes(error?.code);
- cover(lock?'这个账号暂未获准阅读。':'暂时无法核对阅读权限，请检查网络后重试。',{login:lock,retry:true});
+ cover(lock?'此账号还未开通。可将注册邮箱私下告诉何华清，开通后点「重新核验」。':'暂时无法核对阅读权限，请检查网络后重试。',{login:lock,retry:true});
  if(lock){$('login').textContent='切换网站账号';$('login').href='/account/'}
 }
 async function rpc(e,name,params={}){
@@ -143,7 +143,8 @@ async function openLibrary(want){
   if(!(await listing(e)).issues.some(i=>sameIssue(i,current)))throw {code:'42501'};
   if(e!==epoch)return;
   fill(issues,current.day);
-  $('scope').textContent=owner?'我的私人读本':'已获本期阅读许可';
+  $('manage-reading').hidden=!owner;
+  $('scope').textContent=owner?'我的私人读本':'本期可阅读';
   for(const k of ['pdf','worksheet'])$(k).hidden=!readyForDownload(current,k);
   $('pdf').textContent=current.day==='2026-12-14'&&current.pdf_bytes===1421459?'下载本期 PDF · 手机版':'下载本期 PDF';
   showBook(e,book,old?.day===current.day?old.top:0);resume=null;

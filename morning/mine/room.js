@@ -86,7 +86,10 @@ $('copyCode').onclick=async()=>{
   if(seq===generation)$('codeMsg').textContent='已复制。请私下发给何华清本人。'
  }catch{if(seq===generation)$('codeMsg').textContent='请长按上方读者码，选中后复制。'}
 }
-$('manage').onclick=async()=>{
+$('manage').onclick=()=>{
+ if(role==='owner'&&db&&!clearPanel)location.assign('/account/reading-access/')
+}
+async function openCodeDialog(){
  if(role!=='owner'||!db||clearPanel||$('manage').disabled)return
  const seq=generation
  $('manage').disabled=true
@@ -287,6 +290,10 @@ async function openRoom(){
   db=client
   if(get('edition')===null)put('edition',role==='owner'?'mine':'public')
   $('manage').hidden=role!=='owner'
+  if(role==='owner'&&location.hash==='#code'){
+   history.replaceState(null,'',location.pathname)
+   void openCodeDialog()
+  }
   if(role==='reader')checkAgain(seq)
   preference()
   message('正在取报…','')
