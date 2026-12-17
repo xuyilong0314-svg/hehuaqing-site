@@ -83,6 +83,13 @@ async function mountFounderEntry(db, userId) {
   link.href='/account/founders/';
   link.textContent='私人晨读 →';
   nav.firstElementChild.after(link);
+  if(data.owner===true){
+   const manage=document.createElement('a');
+   manage.className='secondary';
+   manage.href='/account/reading-access/';
+   manage.textContent='阅读授权 →';
+   link.after(manage);
+  }
  }catch{
   // Keep the rest of the account available when the library cannot be reached.
  }

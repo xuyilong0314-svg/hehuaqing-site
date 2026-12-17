@@ -67,6 +67,7 @@ async function start(){
     api=await import('/account/client.js?v=20261121-gender-1')
     if(t!==epoch) return
     if(!api.sessionUserId()) return lock('请用站主账号登录。登录后回到这里，点「重新核验」。',true)
+    api.prepareAccount?.()
     const db=await api.getClient()
     if(t!==epoch)return
     const {data,error}=await db.auth.getSession()
@@ -78,12 +79,13 @@ async function start(){
     sub=db.auth.onAuthStateChange((event,session)=>{
       if(t===epoch && (event==='SIGNED_OUT'||session?.user?.id!==id)) recheck()
     }).data.subscription
-    const c=await rpc(t,'number_character_context')
+    // reading_accounts checks the owner server-side before any directory lookup.
+    // The gated UI stays closed until a validated first page has actually arrived.
+    const first=await read(t,'all','',0)
     if(!live(t))return
-    if(c?.is_owner!==true)return lock('只有站主可以管理两份刊物的阅读权限。',true)
     $('admin').hidden=$('hide').hidden=false;$('gate').hidden=true
     busy=false;setBusy(false)
-    await load()
+    await load('','',first)
     if(live(t)) interval=setInterval(async()=>{
       try{
         if(!live(t))return
@@ -140,13 +142,13 @@ function row(r){
   }
   return item
 }
-async function load(info='',tone=''){
+async function load(info='',tone='',initial=null){
   const t=epoch,s=++seq
   if(!live(t))return
   filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scope===scope)))
   $('pager').hidden=true;$('rows').replaceChildren();note('正在核对名单…')
   try{
-    let d=await read(t,scope,query,page)
+    let d=initial||await read(t,scope,query,page)
     if(!live(t)||s!==seq)return
     if(page>0&&!d.accounts.length){page=Math.max(0,Math.ceil(d.total/d.size)-1);d=await read(t,scope,query,page)}
     if(!live(t)||s!==seq)return
@@ -206,8 +208,12 @@ async function save(){
   if(error?.code==='42501')return caught(t,error)
   try{
     // Never automatically replay a write, even on timeout. Read the selected uid back.
-    const check=await read(t,'all',r.email||r.display_name,0)
-    const after=check.accounts.find(x=>x.uid===r.uid)
+    const refreshed=await read(t,scope,query,page)
+    let after=refreshed.accounts.find(x=>x.uid===r.uid)
+    if(!after){
+      const check=await read(t,'all',r.email||r.display_name,0)
+      after=check.accounts.find(x=>x.uid===r.uid)
+    }
     if(!live(t))return
     const title='《'+labels[key]+'》'
     let text='未能核实本次结果，请刷新名单后再操作。',tone='warn'
@@ -216,7 +222,7 @@ async function save(){
     }else if(error?.code==='40001')text='账号或权限刚有变化，已刷新名单，请重新核对。'
     else if(error?.code==='22023')text='未完成，请核对账号状态和备注。'
     else if(after)text='未收到完整确认。重新核对后，'+after.display_name+' 的'+title+'当前'+(after[key]?'已开通。':'未开通整刊。')
-    await load(text,tone)
+    await load(text,tone,refreshed)
   }catch(e){
     if(live(t))lock('操作已提交，暂时无法核实结果。请先重新核验名单，避免重复操作。')
   }finally{if(t===epoch)setBusy(false)}

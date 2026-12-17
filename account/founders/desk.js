@@ -62,6 +62,25 @@ async function part(e,i,kind,offset=0){
  if(kind!=='html'&&bytes.length!==Math.min(i[kind+'_bytes']-offset*block,block))throw Error();
  return bytes;
 }
+// Keep publication anchors local from the first rendered frame. A raw "#menu"
+// in srcdoc otherwise resolves against /account/founders/ while images load.
+function withLocalJumps(html){
+ const m=html.match(/<body\b[^>]*>([\s\S]*?)<\/body\s*>/i);
+ if(!m)throw Error('missing body');
+ const fragment=document.createElement('template');
+ fragment.innerHTML=m[1];
+ for(const a of fragment.content.querySelectorAll('a')){
+  const h=a.getAttribute('href')||'';
+  if(/^#[\w-]+$/.test(h)){
+   a.removeAttribute('href');a.setAttribute('role','link');a.tabIndex=0;
+   a.setAttribute('data-scroll',h.slice(1));
+  }else if(/^https:\/\//.test(h)&&a.target==='_blank'){
+   a.rel='noopener noreferrer';
+  }else a.removeAttribute('href');
+ }
+ const cut=m.index+m[0].indexOf('>')+1;
+ return html.slice(0,cut)+fragment.innerHTML+html.slice(cut+m[1].length);
+}
 function showBook(e,raw,top){
  const html=new TextDecoder('utf-8',{fatal:true}).decode(raw);
  if(!/^<!doctype html>/i.test(html)||/<(?:script|iframe|frameset|form|embed|object|base|link|audio|video|svg|input)\b|\son[a-z]+\s*=|http-equiv\s*=/i.test(html))throw Error();
@@ -70,33 +89,60 @@ function showBook(e,raw,top){
  const f=document.createElement('iframe');
  f.title='私人晨读正文';f.referrerPolicy='no-referrer';
  f.setAttribute('sandbox','allow-same-origin allow-modals allow-popups allow-popups-to-escape-sandbox');
- f.srcdoc=html.replace(/<html\b[^>]*>/i,m=>m+csp);
- f.onload=()=>{
-  if(e!==epoch||f!==frame)return;
+ f.srcdoc=withLocalJumps(html).replace(/<html\b[^>]*>/i,m=>m+csp+'<style>a[data-scroll]{cursor:pointer}</style>');
+ let bound=null;
+ const live=()=>e===epoch&&f===frame&&!document.hidden;
+ const fail=()=>{if(live())cover('读本未能正常打开，请重新核验。',{retry:true})};
+ function wire(){
+  if(!live())return;
   const d=f.contentDocument;
-  if(!d||!d.querySelector('main')){cover('读本暂时无法显示。',{retry:true});return}
-  d.addEventListener('click',event=>{
+  if(!d)return fail();
+  if(bound===d)return;
+  if(bound)return fail();
+  const main=d.querySelector('main');
+  if(!main){
+   if(d.readyState==='loading'||d.URL==='about:blank')return requestAnimationFrame(wire);
+   return fail();
+  }
+  if(d.getElementById('shelf')||d.getElementById('manage-reading')||
+    (main.dataset.day&&main.dataset.day!==current.day))return fail();
+  bound=d;
+  function follow(event){
+   if(!live())return;
+   const a=event.target?.closest?.('a');
+   const jump=a?.getAttribute('data-scroll');
+   if(event.type==='keydown'&&(!jump||event.key!=='Enter'))return;
    closeTray();
-   const a=event.target.closest('a');
    if(!a)return;
-   const h=a.getAttribute('href')||'';
-   if(/^#[\w-]+$/.test(h)){
-    event.preventDefault();const dest=d.getElementById(h.slice(1));
-    if(dest){dest.scrollIntoView();dest.tabIndex=-1;dest.focus({preventScroll:true})}
-   }else if(!/^https:\/\//.test(h)||a.target!=='_blank'){event.preventDefault()}
-  });
+   if(!jump&&/^https:\/\//.test(a.getAttribute('href')||'')&&a.target==='_blank')return;
+   event.preventDefault();
+   if(!jump)return;
+   const dest=d.getElementById(jump);
+   if(dest){
+    for(let el=dest.parentElement;el;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true;
+    dest.scrollIntoView();dest.tabIndex=-1;dest.focus({preventScroll:true});
+   }
+  }
+  d.addEventListener('click',follow,true);
+  d.addEventListener('keydown',follow,true);
   if(top>0)f.contentWindow.scrollTo(0,top);
- };
+  f.style.visibility='visible';
+  clearTimeout(later);
+ }
+ f.style.visibility='hidden';
+ f.onload=wire;
  $('shelf').hidden=false;$('cover').hidden=true;$('day').parentElement.hidden=false;$('options').hidden=false;
  frame=f;$('paper').replaceChildren(f);
+ requestAnimationFrame(wire);
 }
 function monitor(e){
  clearTimeout(pulse);
  pulse=setTimeout(async()=>{
   if(e!==epoch||document.hidden)return;
   try{
-   const {issues}=await listing(e);
+   const {issues,owner}=await listing(e);
    if(e!==epoch)return;
+   $('manage-reading').hidden=!owner;
    if(!issues.some(i=>sameIssue(i,current)))throw {code:'42501'};
    if(issues.map(i=>i.day).join()!==[...$('day').options].map(o=>o.value).join())fill(issues,current.day);
    monitor(e);
@@ -119,6 +165,7 @@ async function openLibrary(want){
    $('login').textContent='登录我的账号';$('login').href='/account/#founders';
    cover('请用获准阅读的网站账号登录。',{login:true});return;
   }
+  api.prepareAccount?.();
   const client=await api.getClient();if(e!==epoch)return;
   if(!db){
    db=client;
@@ -135,20 +182,22 @@ async function openLibrary(want){
   identity=who=uid;
   const {issues,owner}=await listing(e);
   if(e!==epoch)return;
-  if(!issues.length){cover('暂无可阅读的期刊。',{retry:true});return}
+  if(!issues.length){cover('暂无可阅读的期刊。',{retry:true});$('manage-reading').hidden=!owner;return}
+  // An authenticated owner can leave for management without downloading the book first.
+  $('manage-reading').hidden=!owner;
+  $('state').textContent='正在打开本期正文…';
   const old=resume?.uid===who?resume:null;
   current=issues.find(i=>i.day===(want||old?.day))||issues[0];
-  const book=await part(e,current,'html');
+  // Both RPCs enforce authorization. Keep the edition consistency check.
+  const [book,check]=await Promise.all([part(e,current,'html'),listing(e)]);
   if(e!==epoch)return;
-  if(!(await listing(e)).issues.some(i=>sameIssue(i,current)))throw {code:'42501'};
-  if(e!==epoch)return;
+  if(!check.issues.some(i=>sameIssue(i,current))||check.owner!==owner)throw {code:'42501'};
   fill(issues,current.day);
-  $('manage-reading').hidden=!owner;
   $('scope').textContent=owner?'我的私人读本':'本期可阅读';
   for(const k of ['pdf','worksheet'])$(k).hidden=!readyForDownload(current,k);
   $('pdf').textContent=current.day==='2026-12-14'&&current.pdf_bytes===1421459?'下载本期 PDF · 手机版':'下载本期 PDF';
   showBook(e,book,old?.day===current.day?old.top:0);resume=null;
-  clearTimeout(later);monitor(e);
+  monitor(e);
  }catch(err){if(e===epoch)denied(err)}
 }
 async function download(kind){

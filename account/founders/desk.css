@@ -14,3 +14,10 @@ main,#shelf,#paper,iframe{height:100%;width:100%;border:0}main{height:calc(100% 
 #tray button{display:flex;width:100%;border-bottom:1px solid var(--rule);justify-content:start;min-height:48px}#scope{font-size:14px;color:var(--c);padding:5px 0}#tray small{display:block;color:#53645b;margin-top:14px}#toast{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);min-width:9em;width:max-content;max-width:90%;text-align:center;padding:11px 22px;border-radius:4px;background:var(--ink);color:white}
 @media(max-width:550px){header{font-size:13px;gap:8px}select{font-size:13px}}
 @media print{body{display:none!important}}
+
+#manage-reading{flex:none;font-weight:600;color:var(--ink);white-space:nowrap}
+#manage-reading:hover{color:var(--c)}
+header .switch{flex:1;text-align:center}
+header .switch select{min-width:0}
+@media(max-width:430px){header{gap:9px;padding-inline:12px}#manage-reading{font-size:14px}select{font-size:13px;padding:0}}
+@media(max-width:355px){header{gap:6px;padding-inline:8px}#manage-reading{font-size:13px}.return{gap:3px}#options{gap:2px}}
