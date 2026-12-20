@@ -1,6 +1,28 @@
 {
-  "today": "2026-12-20",
+  "today": "2026-12-21",
   "entries": [
+    {
+      "date": "2026-12-21",
+      "year": "2026",
+      "month": "12",
+      "day": "21",
+      "weekday": "星期一",
+      "lunar": "丙午年十一月十三",
+      "timeZone": "Asia/Shanghai",
+      "book": "穿越时空的爱",
+      "bookId": "chuan-yue-shi-kong-de-ai",
+      "chapter": "二十　村长",
+      "quote": "旧的村庄也请你替我留着。有一天，谁还认得原来的路，想回来看看，让他走得到自己从前站过的地方。",
+      "link": "https://www.hehuaqing.com/books/chuan-yue-shi-kong-de-ai/letter-20.html#b-045",
+      "topic": "故乡",
+      "caption": "要是能回去搭把手，我得走慢点，好跟那小子多聊几句。",
+      "alt": "旧书摊开，页上立起一座小村。两个年纪的男人隔着书脊抬一把木梯。",
+      "thumb": "/calendar/media/2026-12-21/27c59c28-c3dc-4fbd-983d-752659f182d1/thumb.jpg",
+      "share": "/calendar/media/2026-12-21/27c59c28-c3dc-4fbd-983d-752659f182d1/share.jpg",
+      "original": "/calendar/media/2026-12-21/27c59c28-c3dc-4fbd-983d-752659f182d1/original.png",
+      "hd": "/calendar/media/2026-12-21/27c59c28-c3dc-4fbd-983d-752659f182d1/hd.png",
+      "key": "27c59c28-c3dc-4fbd-983d-752659f182d1"
+    },
     {
       "date": "2026-12-20",
       "year": "2026",
