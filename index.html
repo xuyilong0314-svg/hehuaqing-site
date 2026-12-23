@@ -156,15 +156,21 @@
  function protect(key){
   const url='/edition-31/library/leaf-2/'+key+'.json'+((key==='index'||(+key>=23&&+key<=35))?'?v=geming-20261216-r1':/^4[0-4]$/.test(String(key))?'?v=yihui-20261213-r1':/^[4-8]$/.test(String(key))?'?v=letters-20261213':'')
   const job=(async()=>{
-   for(let pass=0;pass<2;pass++){
+   // 最多自动补取一次。只有读者在补取停滞时再次请求，才允许额外一次。
+   for(let pass=0;pass<3;pass++){
     const ctrl=new AbortController()
-    let timer,last
+    let timer,last,manualAgain=false
     const pulse=()=>{last=performance.now();clearTimeout(timer);timer=setTimeout(()=>ctrl.abort(),6500)}
     const manual=e=>{
-     if(!pass&&hash===location.hash&&e.target?.closest?.('#main .preparing [data-do="retry31"]')&&performance.now()-last>=800)ctrl.abort()
+     if(hash!==location.hash||!e.target?.closest?.('#main .preparing [data-do="retry31"]')||performance.now()-last<800||ctrl.signal.aborted)return
+     if(pass===1){
+      if(!e.isTrusted||document.hidden||!navigator.onLine)return
+      manualAgain=true
+     }
+     ctrl.abort()
     }
     pulse()
-    if(!pass)document.addEventListener('click',manual,true)
+    if(pass<2)document.addEventListener('click',manual,true)
     try{
      const r=await fetch(url,{credentials:'omit',mode:'same-origin',referrerPolicy:'no-referrer',redirect:'error',priority:'high',signal:ctrl.signal,cache:pass?'reload':'default'})
      if(!r.ok){
@@ -188,10 +194,10 @@
      }else await copy.json()
      return r
     }catch(error){
-     if(pass||error?.final||hash!==location.hash||document.hidden||!navigator.onLine)throw error
+     if((pass>0&&!manualAgain)||error?.final||hash!==location.hash||document.hidden||!navigator.onLine)throw error
     }finally{
      clearTimeout(timer)
-     if(!pass)document.removeEventListener('click',manual,true)
+     if(pass<2)document.removeEventListener('click',manual,true)
     }
    }
   })()
