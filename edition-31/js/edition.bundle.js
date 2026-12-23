@@ -1879,11 +1879,62 @@ audio.onended=()=>{if(loop){audio.currentTime=0;play(now.id)}else skipSong(1)}
 let full31=false, allText31=false
 const partLoads31=new Map()
 const partPath31='/edition-31/library/leaf-2/'
+// 只为打开中的公开书章响应触控，不中断后台预取、目录或已有的直达链接保护。
+function publicLeafInView31(key,hash){
+ if(!/^[1-9][0-9]*$/.test(String(key))||!full31)return false
+ const [section,id]=hash.slice(1).split('/'),item=leafItem31(hash)
+ const open=x=>x&&!x.restricted&&x.access!=='password'
+ if(!open(item)||item.leaf!==key)return false
+ if(section!=='read')return false
+ const book=byId(books,id)
+ return book?.restricted===false&&book.access!=='password'
+}
+async function interactiveLeaf31(key,url,hash){
+ for(let pass=0;pass<2;pass++){
+  const ctrl=new AbortController(),limit=setTimeout(()=>ctrl.abort(),60000)
+  let idle,last,clicked=false
+  const pulse=()=>{last=performance.now();clearTimeout(idle);idle=setTimeout(()=>ctrl.abort(),6500)}
+  const retry=e=>{
+   if(!e.isTrusted||document.hidden||!navigator.onLine||hash!==location.hash||ctrl.signal.aborted||performance.now()-last<800)return
+   if(!e.target?.closest?.('#main .preparing [data-do="retry31"]')||!publicLeafInView31(key,hash))return
+   clicked=true;ctrl.abort()
+  }
+  pulse()
+  if(pass===0)document.addEventListener('click',retry,true)
+  try{
+   const r=await fetch(url,{credentials:'omit',mode:'same-origin',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal,priority:'high',cache:pass?'reload':'default'})
+   if(!r.ok)throw Error('无法打开章节')
+   pulse()
+   if(!r.body?.getReader||typeof TextDecoder==='undefined')return await r.json()
+   const reader=r.body.getReader(),decoder=new TextDecoder()
+   try{
+    let text=''
+    for(;;){
+     const {value,done}=await reader.read()
+     if(done)return JSON.parse(text+decoder.decode())
+     if(value?.length){pulse();text+=decoder.decode(value,{stream:true})}
+    }
+   }finally{reader.releaseLock()}
+  }catch(error){
+   if(pass||!clicked||hash!==location.hash||document.hidden||!navigator.onLine||!publicLeafInView31(key,hash))throw error
+  }finally{
+   clearTimeout(idle);clearTimeout(limit)
+   if(pass===0)document.removeEventListener('click',retry,true)
+  }
+ }
+}
 const leaf31=async (key,low=false)=>{
  if(seenLeaf31.has(key))return seenLeaf31.get(key)
  if(partLoads31.has(key))return partLoads31.get(key)
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),60000)
- const op=leafFetch31(key,()=>fetch(partPath31+key+'.json'+((key==='index'||(+key>=23&&+key<=35))?'?v=geming-20261216-r1':/^4[0-4]$/.test(String(key))?'?v=yihui-20261213-r1':/^[4-8]$/.test(String(key))?'?v=letters-20261213':''),{credentials:'omit',signal:controller.signal,priority:low?'low':'high'})).then(r=>{if(!r.ok)throw Error('无法打开章节');return r.json()}).finally(()=>{clearTimeout(timer);partLoads31.delete(key)})
+ const url=partPath31+key+'.json'+((key==='index'||(+key>=23&&+key<=35))?'?v=geming-20261216-r1':/^4[0-4]$/.test(String(key))?'?v=yihui-20261213-r1':/^[4-8]$/.test(String(key))?'?v=letters-20261213':'')
+ let job
+ if(!low&&!window.firstLeaves31?.has(String(key))&&publicLeafInView31(key,location.hash)){
+  job=interactiveLeaf31(key,url,location.hash)
+ }else{
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),60000)
+  job=leafFetch31(key,()=>fetch(url,{credentials:'omit',signal:controller.signal,priority:low?'low':'high'})).then(r=>{if(!r.ok)throw Error('无法打开章节');return r.json()}).finally(()=>clearTimeout(timer))
+ }
+ const op=job.finally(()=>partLoads31.delete(key))
  partLoads31.set(key,op)
  return op
 }
