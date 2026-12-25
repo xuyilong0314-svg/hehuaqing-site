@@ -1,6 +1,28 @@
 {
-  "today": "2026-12-24",
+  "today": "2026-12-25",
   "entries": [
+    {
+      "date": "2026-12-25",
+      "year": "2026",
+      "month": "12",
+      "day": "25",
+      "weekday": "星期五",
+      "lunar": "丙午年十一月十七",
+      "timeZone": "Asia/Shanghai",
+      "book": "静谧的狂潮",
+      "bookId": "jing-mi-de-kuang-chao",
+      "chapter": "自慈",
+      "quote": "对众生当然要慈悲\n但是先对自己慈悲\n你自己也是众生",
+      "link": "https://www.hehuaqing.com/#read/jing-mi-de-kuang-chao/poem-005/0",
+      "topic": "自慈",
+      "caption": "剪了一长串小人儿，差点儿把自己落下了。",
+      "alt": "冬日窗光下，六个红纸人站在桌上，脚边落着长影。青衣女子俯下身，手指碰到最后一个纸人的手。她们都挽着发髻，别着一根簪子。",
+      "thumb": "/calendar/media/2026-12-25/4a4365b1-05d3-4a1f-97ad-403b102666eb/thumb.jpg",
+      "share": "/calendar/media/2026-12-25/4a4365b1-05d3-4a1f-97ad-403b102666eb/share.jpg",
+      "original": "/calendar/media/2026-12-25/4a4365b1-05d3-4a1f-97ad-403b102666eb/original.png",
+      "hd": "/calendar/media/2026-12-25/4a4365b1-05d3-4a1f-97ad-403b102666eb/hd.png",
+      "key": "4a4365b1-05d3-4a1f-97ad-403b102666eb"
+    },
     {
       "date": "2026-12-24",
       "year": "2026",
