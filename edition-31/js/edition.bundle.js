@@ -998,8 +998,8 @@ function home(version){
  if(d==='night')hero=`<div class="nocturne"><div class="wrap"><img src="${albums[0].cover}" alt="《时序》专辑封面"><div>${kicker('声音里的二十四节气')}<h1>时序</h1><p>${albums[0].tracks[0].desc}</p>${listen}${actions}</div></div></div>`
  const cont=read('recent',[])[0]
  return `${d==='boat'?boatHero31():hero}${three31()}<div class="wrap">${current31()}<section class="firstread"><div>${titleRow('创始人晨读','/founders/','读最新一期')}<div class="story"><a href="${f3Latest.url}" class="portrait"><img style="aspect-ratio:4 / 3;height:auto;object-fit:contain" src="${thumb31(f3Latest.cover)}" alt="${esc(f3Latest.person)} · 创始人晨读"></a><div>${kicker('第 '+f3Latest.num+' 期　／　'+f3Latest.person)}<a href="${f3Latest.url}"><h2>${esc(f3Latest.title)}</h2></a><p>${esc(f3Latest.question)}</p><div class="actions">${owner?link(mine(),'读私人版'):''}${link('#morning','进入晨读')}</div></div></div></div><div>${titleRow('世界晨报','/morning/','读最新一期')}<div class="topnews">${kicker(news.date.replaceAll('-',' . ')+'　／　'+news.sections[0].group)}<a href="${W31.href(news,0)}"><h3>${esc(news.title)}</h3></a>${link(W31.href(news,1),news.sections[1].title)}</div></div></section>${dailyPromo31()}
- <section class="block">${calendar31.shelf()}<div class="shelf">${[villageV5,books[9],books[5],books[2],books[1]].map(cover).join('')}</div></section>
- <section class="block two"><div>${titleRow('写给日常','#essays','文章')} ${cardRow('/yiri-yiwen/','一日一问','何华清　／　五十辑精修本','家里三个孩子，手里一块糖，给谁呢？')}${[0,14,35].map(i=>essayCard(articles[i])).join('')}</div><div>${titleRow('留一段声音','#music','全部专辑')}${albums.map(a=>albumCard(a)).join('')}</div></section>
+ <section class="block">${calendar31.shelf()}<div class="shelf featured-six">${[yiwen31,villageV5,books[9],books[5],books[2],books[1]].map(cover).join('')}</div></section>
+ <section class="block two"><div>${titleRow('写给日常','#essays','文章')}${[0,14,35].map(i=>essayCard(articles[i])).join('')}</div><div>${titleRow('留一段声音','#music','全部专辑')}${albums.map(a=>albumCard(a)).join('')}</div></section>
  <div class="crosslinks">${[['poems','读一首诗'],['courses','走进课堂'],['health','健康服务'],['about','认识何华清']].map(([k,t])=>link('#'+k,t)).join('')}</div></div>`
 }
 function directions(){
@@ -1099,6 +1099,11 @@ function onBooksReady(){
 }
 Object.assign(window,{onBooksLeave,onBooksReady})
 addEventListener('pagehide',rememberShelf31)
+const yiwen31={id:'yiri-yiwen',title:'一日一问',kind:'著作',contents:'五十辑精修本',chapters:{length:983},restricted:false,cover:'/yiri-yiwen/art/cover.jpg',url:'/yiri-yiwen/',pdf:'/yiri-yiwen/book/yiri-yiwen.pdf',epub:'/yiri-yiwen/book/yiri-yiwen.epub'}
+function yiwenPlace31(){
+ const a=read('yiwen-place2',null,true)
+ return Array.isArray(a)&&a.length===2&&a.every(Number.isInteger)&&a[0]>0&&a[0]<=50&&a[1]>0&&a[1]<=25?{title:'第'+a[0]+'辑 · 第'+a[1]+'篇'}:null
+}
 const villageV5={"id":"yuan-shang-ji-mo-de-cun-zhuang-v5","title":"原上寂寞的村庄","contents":"2012—2016 年日记选　·　六辑与按日补遗","cover":"/assets/covers/edition-20261213/yuan-shang-ji-mo-de-cun-zhuang-320.webp","kind":"著作","chapters":{"length":284},"restricted":false,"url":"/books/yuan-shang-ji-mo-de-cun-zhuang-v5/","desc":"“这本来是自己的日子，为什么非要写得跟文章一样优美，我要的是真实的感觉。”","pdf":"/books/yuan-shang-ji-mo-de-cun-zhuang-v5/downloads/village-v5-20261213.pdf","epub":"/books/yuan-shang-ji-mo-de-cun-zhuang-v5/downloads/village-v5-20261213.epub","jacket":"/assets/covers/edition-20261213/yuan-shang-ji-mo-de-cun-zhuang-640.webp"}
 // The public diary has its own dated contents. The normal book renderer owns
 // navigation, settings, favourites and annotations. Fetch only the part being read.
@@ -1154,8 +1159,8 @@ function villageRandom31(){
 
 function cover(b){
  if(!b)return ''
- const resume=read('last.'+b.id,null)
- return `<a class="cover" href="${b===villageV5?'#book/'+b.id:b.id==='chuan-yue-shi-kong-de-ai'?'/books/chuan-yue-shi-kong-de-ai/':b.id==='lun-hui-zhi-yan-1'?'/books/lun-hui-zhi-yan-1/':'#book/'+esc(b.id)}" aria-label="查看《${esc(b.title)}》目录${b.restricted?'，需登录授权':''}"><span><img width="1024" height="1536" loading="lazy" src="${esc(thumb31(b.cover))}"${b===villageV5?' fetchpriority="high"':b.cover?.startsWith('/assets/covers/edition-20261213/')?' srcset="'+esc(thumb31(b.cover))+' 1x, '+esc(b.cover)+' 2x"':''} alt="《${esc(b.title)}》封面"></span><h3>${esc(b.title)}</h3><p>${b.restricted?'需登录授权':resume?'上次读到 · '+esc(resume.title):esc(b.contents||b.chapters.length+' 节')}</p></a>`
+ const resume=b===yiwen31?yiwenPlace31():read('last.'+b.id,null)
+ return `<a class="cover" href="${b===yiwen31?b.url:b===villageV5?'#book/'+b.id:b.id==='chuan-yue-shi-kong-de-ai'?'/books/chuan-yue-shi-kong-de-ai/':b.id==='lun-hui-zhi-yan-1'?'/books/lun-hui-zhi-yan-1/':'#book/'+esc(b.id)}" aria-label="查看《${esc(b.title)}》目录${b.restricted?'，需登录授权':''}"><span><img width="1024" height="1536" loading="lazy" src="${esc(thumb31(b.cover))}"${b===villageV5?' fetchpriority="high"':b.cover?.startsWith('/assets/covers/edition-20261213/')?' srcset="'+esc(thumb31(b.cover))+' 1x, '+esc(b.cover)+' 2x"':''} alt="《${esc(b.title)}》封面"></span><h3>${esc(b.title)}</h3><p>${b.restricted?'需登录授权':resume?'上次读到 · '+esc(resume.title):esc(b.contents||b.chapters.length+' 节')}</p></a>`
 }
 const essayCard=e=>cardRow('#essay/'+e.id,e.title,e.part||e.topic,e.desc||e.lead31||e.paragraphs?.[0]||'')
 const filterNav=(k,list,sel='')=>`<nav class="filters" aria-label="筛选作品">${['',...new Set(list)].map(s=>`<a href="#${k}/${esc(s)}" ${sel===s?'aria-current="true"':''}>${esc(s||'全部')}</a>`).join('')}</nav>`
@@ -1189,10 +1194,10 @@ function collection(k,sel=''){
  const key=k+'/'+sel+'/'+order
  shelf31.page={k,key,sel,order};shelf31.origin=null
  if(last.sel!==sel||last.order!==order)save('list31.'+k,{sel,order})
- const rows=bookshelf?order31([villageV5,books[9],books[5],books[2],books[1],books[8],books[4],books[6],books[0],books[7],books[3]].filter(Boolean).filter(b=>!sel||(sel==='诗集'?b.kind==='诗集':sel==='可直接阅读'?!b.restricted:sel==='需授权'?b.restricted:Boolean(read('last.'+b.id,null)))),order):essaySet31(k,sel,order)
+ const rows=bookshelf?order31([yiwen31,villageV5,books[9],books[5],books[2],books[1],books[8],books[4],books[6],books[0],books[7],books[3]].filter(Boolean).filter(b=>!sel||(sel==='诗集'?b.kind==='诗集':sel==='可直接阅读'?!b.restricted:sel==='需授权'?b.restricted:Boolean(b===yiwen31?yiwenPlace31():read('last.'+b.id,null)))),order):essaySet31(k,sel,order)
  shelf31.page.ids=rows.map(x=>x.id)
  const panel=`<div class="b31-controls">${filterNav(k,groups,sel)}${orderBox31(order,bookshelf)}</div>
- <div class="b31-results"><small role="status">${esc(sel||'全部')}　·　${rows.length} ${bookshelf?'本':poem?'首':'篇'}</small>${bookshelf?link('#calendar','每日一页','calendar'):k==='essays'?link('/yiri-yiwen/','一日一问','chevron-right'):''}${poem?selectRandom31(rows,'',sel?'在本卷抽一首':'随机读一首'):''}</div>`
+ <div class="b31-results"><small role="status">${esc(sel||'全部')}　·　${rows.length} ${bookshelf?'本':poem?'首':'篇'}</small>${bookshelf?link('#calendar','每日一页','calendar'):''}${poem?selectRandom31(rows,'',sel?'在本卷抽一首':'随机读一首'):''}</div>`
  const body=rows.length?`<div class="${bookshelf?'shelf':'columns'}">${rows.map(bookshelf?cover:essayCard).join('')}</div>`:`<div class="b31-empty"><p>这里等你翻开第一本书。</p>${link('#books/','浏览全部著作')}</div>`
  return page(bookshelf?'何华清的作品':poem?'六卷　／　八十二首':'四十篇文章与导读',bookshelf?'著作':poem?'诗歌':'文章','',panel+body)
 }
@@ -1808,6 +1813,7 @@ function journal(v){
 
 function ledger(){
  const rows=[],put=(id,kind,name,href,url='',scope='公开',part='')=>rows.push({id,kind,name,part,scope,href,url})
+ put('book/'+yiwen31.id,'著作',yiwen31.title,yiwen31.url,yiwen31.url)
  for(const b of books){put('book/'+b.id,'著作',b.title,b.id==='chuan-yue-shi-kong-de-ai'?'/books/chuan-yue-shi-kong-de-ai/':'#book/'+b.id,b.url,b.restricted?'账号验证':'公开')
  if(b===villageV5)continue
  b.chapters.forEach((c,i)=>put(b.id+'/'+c.id,'章节',c.title,b.id==='chuan-yue-shi-kong-de-ai'?'/books/chuan-yue-shi-kong-de-ai/'+c.id+'.html':readingHref(b,i),c.url||b.url,'公开',b.title))}
@@ -3705,6 +3711,7 @@ function validRecord(k,v){
 }
 function indexSite(){
  const out=[],push=(group,href,title,tag='',body='')=>out.push({group,href,title,tag,body,search:(title+' '+tag).toLowerCase()})
+ push('书籍',yiwen31.url,yiwen31.title,'著作 何华清 五十辑精修本')
  push('书籍','#book/'+villageV5.id,villageV5.title,'著作 何华清 2012—2016 年日记选');push('著作','/books/lun-hui-zhi-yan-1/','轮回之眼I · 远古篇','过河歌　引子与十节正文');push('站内',W31.mine,'我的晨报','私人晨报 官网验证');push('站内','#study/week','本周复盘','周复盘');push('站内','#study/month','月沉淀');push('站内','#study/notes','我的摘录','批注');push('站内','#study/action','实践记录');for(const [k,t] of Object.entries(sectionNames))push('站内','#'+k,t)
  for(const [t,h] of [['上医健康管理服务表 · 古中医','#health'],['数字性格',site+'/zhongyi/aform/numbers/'],['学员列表',site+'/zhongyi/aform/#/students'],['我的客户',site+'/zhongyi/aform/#/clients'],['我的账号','#account'],['团队工作台','#team']])push('站内',h,t,'服务与账号')
  for(const b of books){
@@ -3932,6 +3939,7 @@ function mountFast31(html,k){
 function render(){
  calendar31.leave()
  const legacy=location.hash.match(/^#(?:books?|read)\/([a-z0-9-]+)(?:\/([^/?]+))?/)
+ if(legacy?.[1]===yiwen31.id){location.replace(yiwen31.url);return}
  const enteringVillage=legacy?.[1]===villageV5.id
  if(legacy&&legacy[1]==='yuan-shang-ji-mo-de-cun-zhuang'){
   location.replace('/books/yuan-shang-ji-mo-de-cun-zhuang/');return
