@@ -1,9 +1,13 @@
+import {preparePhoto} from './photo-prepare.js';
+import {inWechat,prepareReturn,rememberPicker,forgetPicker,clearMyPicker,matchPicker,showReturn,offerReturn} from './photo-return.js';
 import {requestUUID} from './self/core.js?v=20261118-progress-2';
 import {mountScoreboardEntries} from '../../account/scoreboard-entry.js?v=2';
 import {installFormValidation} from './form-validation.js?v=20261121-field-focus-1';
 import {transferPhoto,savePhotoRecord,photoUploadMessage,photoDiagnostic} from './photo-transfer.js?v=20261121-photo-2';
 import {safeHealthRoute,captureReturn,pendingReturn,rememberReturn,clearReturn} from '../../account/return-to.js?v=20261119-ux-1';
-const loginDestination=captureReturn();
+let allowPhotoReturn=false;
+const resumeLogin=inWechat&&location.hash==='#/resume-photo'&&(!location.search||location.search==='?continue=photo');
+const loginDestination=resumeLogin?'':captureReturn();
 if(new URLSearchParams(location.search).has('return')){const entry=new URL(location.href);entry.searchParams.delete('return');history.replaceState(history.state,'',entry.pathname+entry.search+entry.hash);}
 import {beginLoading,singleFlight,withLoading} from '../../account/loading.js?v=20261119-ux-1';
 import {birthDateField,syncBirthDate,ageFromBirthDate} from './birth-date.js?v=20261121-member-age-1';
@@ -98,7 +102,7 @@ function clientsPage(){
 function filterClients(){const kind=new URLSearchParams(cleanHash().split('?')[1]||'').get('kind')==='self'?'self':'client',q=(document.querySelector('#client-search')?.value||'').trim().toLowerCase();const list=ownCases(kind).filter(c=>[c.name,c.code,c.class_name].join(' ').toLowerCase().includes(q));document.querySelector('#client-list').innerHTML=list.length?list.map(recordRow).join(''):'<div class="empty">没有符合条件的记录。</div>';}
 
 const photoBatchKey=(c=currentCase,stage=activeStage)=>c?c.id+':'+stage:'';
-function clearPhotoBatches(){photoController?.abort();photoController=null;for(const batch of photoBatches.values())for(const item of batch.items)URL.revokeObjectURL(item.preview);photoBatches.clear();}
+function clearPhotoBatches(){leavePicker();clearMyPicker();photoScope=null;if(photoController){photoController.abort();photoController=null;busy=false;}for(const batch of photoBatches.values())for(const item of batch.items)URL.revokeObjectURL(item.preview);photoBatches.clear();}
 const hasPendingPhotos=()=>[...photoBatches.values()].some(b=>uploadCounts(b.items).pending>0);
 const live=()=>config.ready===true;
 const isTeacher=()=>demo?teacherDemo:staff;
@@ -108,7 +112,10 @@ function friendly(e){if(/^Auth/.test(e?.name||'')||String(e?.code||'').startsWit
 function errBox(message){return '<div class="error" role="alert">'+esc(message)+'</div>';}
 function dateText(v){return v?esc(v.replaceAll('-','.')):'未约定';}
 function cleanHash(){return location.hash.replace(/^#/,'')||'/';}
-function finishLogin(){const target=pendingReturn()||loginDestination;clearReturn();if(target&&!target.startsWith('/zhongyi/aform/#')){location.assign(target);return;}go(safeHealthRoute(target.split('#')[1])||requestedRoute);}
+function finishLogin(){
+ const target=pendingReturn()||loginDestination;clearReturn();
+ if(resumeLogin&&cleanHash()==='/resume-photo'){go('/resume-photo');return;}
+ if(target&&!target.startsWith('/zhongyi/aform/#')){location.assign(target);return;}go(safeHealthRoute(target.split('#')[1])||requestedRoute);}
 function go(path){if(dirty&&!confirm('有尚未保存的内容，确定离开吗？'))return;dirty=false;if(cleanHash()===path)render();else location.hash=path;}
 installFormGuides(document,()=>!busy);
 function fieldCaption(label,name,example){
@@ -501,7 +508,7 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){memberViewEpoch++;loadId++;activeMember=null;root.innerHTML=shell('<p class="small muted">返回后将重新读取学员资料。</p>','students');}
  else if(user)render();
 });
-window.addEventListener('hashchange',()=>{memberViewEpoch++;});
+window.addEventListener('hashchange',()=>{memberViewEpoch++;if(picker)leavePicker();});
 setInterval(verifyMemberDetail,15000);
 
 function syncScoreboardEntry(){
@@ -512,7 +519,21 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncScoreb
 
 const renderFlights=singleFlight();
 function render(){const path=cleanHash();if(path==='/registration-result')return renderContent();return renderFlights(path+(path.startsWith('/member/')?'|'+memberViewEpoch:''),async()=>{const feedback=beginLoading({readOnly:true,theme:path.startsWith('/member/')?'numbers':/\/self(?:\?|$)/.test(path)?'self':undefined,title:path.startsWith('/member/')?'正在打开学员后台':path.startsWith('/case/')?'正在打开这份档案':'正在打开档案页面',detail:'已经收到您的点击，正在准备页面。'});try{return await renderContent(feedback);}finally{feedback.finish();syncScoreboardEntry();}});}
-async function renderContent(feedback){document.body.classList.remove('plan-capture');const token=++loadId;activeMember=null;let path=cleanHash(),taskFocus='';lastHash=location.hash;if(path==='/privacy'){root.innerHTML=privacy();return;}if(path==='/registration-result'){if(!registrationResult&&db){await checkRegistration();return;}root.innerHTML=registrationPage();return;}if(path==='/forgot'){authMode='forgot';root.innerHTML=authPage();return;}if(path==='/login'){root.innerHTML=authPage();return;}if(profileError&&!demo){root.innerHTML=connectionPage();return;}if(path==='/auth'&&user&&!demo&&authMode!=='setup'){const target=pendingReturn()||loginDestination;if(target&&!target.startsWith('/zhongyi/aform/#')){clearReturn();location.assign(target);return;}path=safeHealthRoute(target.split('#')[1])||requestedRoute;clearReturn();history.replaceState(null,'','#'+path);lastHash=location.hash;}if(path==='/auth'){root.innerHTML=authPage();return;}if(path==='/'&&!demo&&!user){root.innerHTML=welcome();return;}if(!demo&&!user){const next=safeHealthRoute(path);if(next){requestedRoute=next;rememberReturn('/zhongyi/aform/#'+next);}root.innerHTML=authPage();return;}const wasLoaded=loaded;if(!loaded){root.innerHTML='<div class="hhq-loading-spacer"></div>';feedback?.update('正在读取您的档案','取回已有记录后，会自动显示。');try{await refresh();}catch(e){if(token===loadId)root.innerHTML=shell(errBox(friendly(e))+'<button class="btn mt" data-action="reload">重新读取</button>');return;}}if(token!==loadId)return;const parts=path.split('?')[0].split('/');if(['clients','records','collect','home','due','library'].includes(parts[1]))recordListRoute=path;if(parts[1]!=='case')currentCase=null;if(parts[1]==='member'){await openMemberDetail(parts[2],token,feedback);if(token!==loadId)return;}else if(parts[1]==='case'){const c=cases.find(x=>x.id===parts[2]);if(!c){root.innerHTML=shell('<div class="empty">未找到档案，或当前账号无权查看。</div>');return;}if(wasLoaded&&!demo&&currentCase?.id!==c.id){
+async function renderContent(feedback){document.body.classList.remove('plan-capture');const token=++loadId;activeMember=null;let path=cleanHash(),taskFocus='';lastHash=location.hash;if(path==='/privacy'){root.innerHTML=privacy();return;}if(path==='/registration-result'){if(!registrationResult&&db){await checkRegistration();return;}root.innerHTML=registrationPage();return;}if(path==='/forgot'){authMode='forgot';root.innerHTML=authPage();return;}if(path==='/login'){root.innerHTML=authPage();return;}if(profileError&&!demo){root.innerHTML=connectionPage();return;}if(path==='/auth'&&user&&!demo&&authMode!=='setup'){const target=pendingReturn()||loginDestination;if(target&&!target.startsWith('/zhongyi/aform/#')){clearReturn();location.assign(target);return;}path=safeHealthRoute(target.split('#')[1])||requestedRoute;clearReturn();history.replaceState(null,'','#'+path);lastHash=location.hash;}if(path==='/auth'){root.innerHTML=authPage();return;}if(path==='/'&&!demo&&!user){root.innerHTML=welcome();return;}if(!demo&&!user){const next=safeHealthRoute(path);if(next){requestedRoute=next;rememberReturn('/zhongyi/aform/#'+next);}root.innerHTML=authPage();return;}const wasLoaded=loaded;if(!loaded){root.innerHTML='<div class="hhq-loading-spacer"></div>';feedback?.update('正在读取您的档案','取回已有记录后，会自动显示。');try{await refresh();}catch(e){if(token===loadId)root.innerHTML=shell(errBox(friendly(e))+'<button class="btn mt" data-action="reload">重新读取</button>');return;}}if(token!==loadId)return;
+ let resumed=null;
+ if(!wasLoaded&&!demo&&user&&inWechat&&allowPhotoReturn){
+  const viewer=user.id;
+  resumed=await matchPicker(viewer,cases,path,(c,stage)=>stageDays(c,obs).includes(Number(stage.slice(1))));
+  if(token!==loadId||user?.id!==viewer||location.hash!==lastHash)return;
+  if(resumed){
+   path=resumed.destination;history.replaceState(null,'','#'+path);lastHash=location.hash;
+   clearReturn();
+  }else if(path==='/resume-photo'){
+   path='/home';history.replaceState(null,'','#/home');lastHash=location.hash;
+   notify('未找到可继续的操作，请从自己的档案进入。');
+  }
+ }
+ const parts=path.split('?')[0].split('/');if(['clients','records','collect','home','due','library'].includes(parts[1]))recordListRoute=path;if(parts[1]!=='case')currentCase=null;if(parts[1]==='member'){await openMemberDetail(parts[2],token,feedback);if(token!==loadId)return;}else if(parts[1]==='case'){const c=cases.find(x=>x.id===parts[2]);if(!c){root.innerHTML=shell('<div class="empty">未找到档案，或当前账号无权查看。</div>');return;}if(wasLoaded&&!demo&&currentCase?.id!==c.id){
  const viewer=user?.id;
  try{
   const [observations,storedPhotos]=await Promise.all([fetchAll('observations','*',c.id),fetchAll('photos','*',c.id)]);
@@ -529,7 +550,15 @@ async function renderContent(feedback){document.body.classList.remove('plan-capt
   query.delete('focus');
   query.set('stage',activeStage);
   history.replaceState(null,'','#/case/'+c.id+'?'+query);lastHash=location.hash;
- }if(tab==='review'&&!isTeacher()){root.innerHTML=shell(errBox('没有老师权限。'));return;}selfLoadError='';feedback?.update('正在读取客户反馈','正在连接这份档案的观察记录与自评。');if(!demo){try{const rows=await loadSelf(db,c.id);if(token!==loadId)return;selfResponses=rows;}catch(e){if(token!==loadId)return;selfResponses=[];selfLoadError='客户自评暂未载入，请点击刷新客户反馈重试。';}}feedback?.update('正在准备照片与记录','内容就绪后，页面会自动展开。');try{await signPhotos(photos.filter(p=>p.case_id===c.id));}catch(e){notify('部分照片暂时未载入，请重试。');}if(token!==loadId)return;root.innerHTML=detailsPage(c,tab);lockSelfQuote();}else if(parts[1]==='clients'){root.innerHTML=clientsPage();}else if(parts[1]==='comparisons'){const previewPhotos=cases.flatMap(c=>{const v=comparisonAt(caseTimeline(c.id,obs,photos));return [v.baseline?.photos[0],v.selected?.photos[0]].filter(Boolean);});try{await signPhotos([...new Map(previewPhotos.map(p=>[p.id,p])).values()]);}catch(e){notify('部分照片暂时未载入，您仍可查看评分。');}if(token!==loadId)return;root.innerHTML=comparisonsPage();}else if(parts[1]==='new')root.innerHTML=shell(newForm(),'new');else if(parts[1]==='edit'){const c=cases.find(x=>x.id===parts[2]);root.innerHTML=shell(c&&(demo||c.owner_id===user?.id)?newForm(c):errBox('您没有编辑权限。'));}else if(['collect','records','library'].includes(parts[1])){root.innerHTML=collection(parts[1]==='library');if(isTeacher())filterCollection();}else if(parts[1]==='students'){root.innerHTML=studentsPage();if(isTeacher())filterMembers();}else if(parts[1]==='trash')root.innerHTML=trashPage();else if(parts[1]==='account'){root.innerHTML=accountPage();if(!demo)mountEmailPanel(db,document.querySelector('#aform-email-status'));else document.querySelector('#aform-email-status').innerHTML='<h2>邮箱验证</h2><p>体验模式不发送邮件。</p>';}else root.innerHTML=dashboard(parts[1]==='due');syncBirthDate(document.querySelector('#case-form'),{fromValue:true});rememberForm();updateSaveState();centerActiveStage();window.scrollTo({top:0,behavior:'instant'});
+ }if(tab==='review'&&!isTeacher()){root.innerHTML=shell(errBox('没有老师权限。'));return;}selfLoadError='';feedback?.update('正在读取客户反馈','正在连接这份档案的观察记录与自评。');if(!demo){try{const rows=await loadSelf(db,c.id);if(token!==loadId)return;selfResponses=rows;}catch(e){if(token!==loadId)return;selfResponses=[];selfLoadError='客户自评暂未载入，请点击刷新客户反馈重试。';}}feedback?.update('正在准备照片与记录','内容就绪后，页面会自动展开。');try{await signPhotos(photos.filter(p=>p.case_id===c.id));}catch(e){notify('部分照片暂时未载入，请重试。');}if(token!==loadId)return;photoScope=null;
+ if(tab==='record'&&!demo&&inWechat){
+  const scope=await prepareReturn(user?.id,c,activeStage);
+  if(token!==loadId||location.hash!==lastHash)return;
+  photoScope=scope;
+ }
+ root.innerHTML=detailsPage(c,tab);lockSelfQuote();bindPhotoInputs();}else if(parts[1]==='clients'){root.innerHTML=clientsPage();}else if(parts[1]==='comparisons'){const previewPhotos=cases.flatMap(c=>{const v=comparisonAt(caseTimeline(c.id,obs,photos));return [v.baseline?.photos[0],v.selected?.photos[0]].filter(Boolean);});try{await signPhotos([...new Map(previewPhotos.map(p=>[p.id,p])).values()]);}catch(e){notify('部分照片暂时未载入，您仍可查看评分。');}if(token!==loadId)return;root.innerHTML=comparisonsPage();}else if(parts[1]==='new')root.innerHTML=shell(newForm(),'new');else if(parts[1]==='edit'){const c=cases.find(x=>x.id===parts[2]);root.innerHTML=shell(c&&(demo||c.owner_id===user?.id)?newForm(c):errBox('您没有编辑权限。'));}else if(['collect','records','library'].includes(parts[1])){root.innerHTML=collection(parts[1]==='library');if(isTeacher())filterCollection();}else if(parts[1]==='students'){root.innerHTML=studentsPage();if(isTeacher())filterMembers();}else if(parts[1]==='trash')root.innerHTML=trashPage();else if(parts[1]==='account'){root.innerHTML=accountPage();if(!demo)mountEmailPanel(db,document.querySelector('#aform-email-status'));else document.querySelector('#aform-email-status').innerHTML='<h2>邮箱验证</h2><p>体验模式不发送邮件。</p>';}else root.innerHTML=dashboard(parts[1]==='due');syncBirthDate(document.querySelector('#case-form'),{fromValue:true});rememberForm();updateSaveState();centerActiveStage();window.scrollTo({top:0,behavior:'instant'});
+ if(!resumed&&!demo&&user&&inWechat&&allowPhotoReturn&&['/','/home'].includes(path))offerReturn(root);
+ if(resumed)showReturn(resumed.ticket,photos.filter(p=>p.case_id===currentCase.id&&p.stage===activeStage).length);
  const target=taskFocus==='observation'?root.querySelector('#observation-entry'):
   taskFocus==='progress'?root.querySelector('.service-progress'):null;
  if(target){
@@ -573,6 +602,7 @@ async function saveObservation(form,intent,{quiet=false,formData=null,products=n
  if(demo){saved={...existing,...payload,id:existing?.id||requestUUID(),version:(existing?.version||0)+1};const adjusted=applyActualFollowup(c,obs,saved,existing);saved=adjusted.record;c.progress=adjusted.progress;}
  else if(existing)saved=checkResult(await db.from('observations').update({...payload,version:existing.version+1}).eq('id',existing.id).eq('version',existing.version).select().single());
  else saved=checkResult(await db.from('observations').insert(payload).select().single());
+ if(preparingPhoto&&(!form.isConnected||currentCase?.id!==c.id||saved.case_id!==c.id||saved.stage!==activeStage))throw Error('当前档案已切换，请重新核对保存结果。');
  obs=obs.filter(o=>o.id!==saved.id);obs.push(saved);form.dataset.id=saved.id;if(form.elements?.week_compare_drafts)form.elements.week_compare_drafts.value='';dirty=false;rememberForm(form);stageMemory.set(c.id,activeStage);
  if(quiet){updateSaveState();updateCaseActivity();return saved;}
  await refresh();
@@ -620,35 +650,119 @@ async function generatePlanImage(saveFirst=false,button=null){
  }finally{feedback.finish();busy=false;if(button){button.disabled=false;button.textContent=oldLabel;}updateSaveState();}
 }
 async function compress(file){
- cleanImageType(file);
- const url=URL.createObjectURL(file);
- try {
-  const image=new Image();
-  image.src=url;
-  await image.decode();
-  const scale=Math.min(1,1600/Math.max(image.naturalWidth,image.naturalHeight));
-  const canvas=document.createElement('canvas');
-  canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
-  canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
-  const context=canvas.getContext('2d');
-  context.fillStyle='#ffffff';
-  context.fillRect(0,0,canvas.width,canvas.height);
-  context.drawImage(image,0,0,canvas.width,canvas.height);
-  const encode=quality=>new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
-  const jpeg=await encode(.88);
-  if(!jpeg?.size)throw Error('图片处理失败，请更换一张照片。');
-  // Large images get a second JPEG pass at the same dimensions.
-  if(jpeg.size>480*1024){
-   const smaller=await encode(.78);
-   if(smaller?.size&&smaller.size<jpeg.size)return smaller;
-  }
-  return jpeg;
- } finally {
-  URL.revokeObjectURL(url);
- }
+ checkPhotoFile(file);
+ return preparePhoto(file);
 }
+function checkPhotoFile(file){
+ // Android providers sometimes omit the MIME. The decoder also verifies the header.
+ const ext=/\.(jpe?g|png|webp)$/i.exec(file.name)?.[1]?.toLowerCase();
+ if(inWechat && ext && /^(?:application\/octet-stream|image\/jpg)?$/i.test(file.type)){
+  const type='image/'+(ext==='jpg'?'jpeg':ext);
+  cleanImageType({name:file.name,type,size:file.size});
+ }else cleanImageType(file);
+}
+// A native file input owns the original tap in WeChat. No synthetic click after
+// asynchronous saves, no popup, and no replacement of the input on foreground.
+let picker=null, photoScope=null, holdPhotoViewUntil=0, returnTimer=0, backgroundForm=null;
+const pickerInputs='#photo-input,#camera-input,#multi-photo-input';
+function stopPicking(){
+ clearTimeout(returnTimer);picker=null;choosingPhoto=false;
+ holdPhotoViewUntil=Date.now()+12000;
+}
+function leavePicker(){
+ if(picker)forgetPicker(picker.scope);
+ stopPicking();
+}
+function bindPhotoInputs(){
+ if(!inWechat)return;
+ const form=root.querySelector('#observation-form'),single=form?.querySelector('#photo-input');
+ if(!single)return;
+ const multi=single.cloneNode(false);multi.id='multi-photo-input';multi.multiple=true;
+ single.multiple=false;single.accept='image/*';
+ function native(button,input,text,action){
+  const label=document.createElement('label');
+  label.className=button.className+' native-photo';label.dataset.action=action;
+  label.textContent=text;input.setAttribute('aria-label',text);input.hidden=false;
+  label.append(input);return label;
+ }
+ const choose=form.querySelector('[data-action="pick-photo"]'),camera=form.querySelector('[data-action="take-photo"]');
+ const main=native(choose,single,'选择舌象照片','pick-photo');
+ const many=native(choose,multi,'多选','pick-multiple');
+ choose.replaceWith(main,many);
+ camera.replaceWith(native(camera,form.querySelector('#camera-input'),'拍摄舌象','take-photo'));
+ main.parentElement.classList.add('photo-choice-row');
+}
+function stillHere(intent){
+ return intent && intent.input.isConnected && intent.input.form===document.querySelector('#observation-form') &&
+  intent.viewer===(demo?'demo':user?.id) && intent.batch===photoBatchKey() && intent.hash===location.hash;
+}
+function protectEdits(form){
+ if(!form.reportValidity())return;
+ const existing=obs.find(o=>o.case_id===currentCase.id&&o.stage===activeStage);
+ const box=document.querySelector('#dialog');
+ const action=existing?.status==='submitted'?'保存本次修改':'暂存草稿';
+ dialog('<h2>先保留刚才填写的内容</h2><p>微信切换到相册时可能重新打开页面。请先'+action+'，再选照片。回访进度不变。</p><div class="dialog-actions"><button type="button" class="btn secondary" data-action="close-dialog">继续填写</button><button type="button" class="btn" id="photo-save-first">'+action+'</button></div>');
+ box.querySelector('#photo-save-first').onclick=async e=>{
+  if(busy||!form.isConnected||form!==document.querySelector('#observation-form'))return;
+  const controls=[...form.elements].filter(el=>!el.disabled&&el.tagName!=='FIELDSET');
+  const formData=new FormData(form),products=readProducts(form);
+  busy=true;e.currentTarget.disabled=true;controls.forEach(el=>el.disabled=true);
+  try{
+   await saveObservation(form,existing?.status||'draft',{quiet:true,formData,products,preparingPhoto:true});
+   if(form.isConnected)notify('内容已保存。请再点一次选图或拍摄。');
+  }catch(err){if(form.isConnected)notify('保存未完成。'+friendly(err));}
+  finally{controls.forEach(el=>el.disabled=false);busy=false;if(box.open)box.close();updateSaveState();}
+ };
+}
+document.addEventListener('click',e=>{
+ const input=e.target;
+ if(!input.matches?.(pickerInputs)){
+  if(picker && input.closest?.('a,button') && !busy)leavePicker();
+  return;
+ }
+ const form=input.form;
+ if(!form || form!==document.querySelector('#observation-form') || busy || !currentCase?.consent_photo ||
+     (!demo && (!user || currentCase.owner_id!==user.id))){e.preventDefault();return;}
+ if(inWechat&&!demo){
+  syncFormDirty();
+  if(dirty){e.preventDefault();protectEdits(form);return;}
+ }
+ leavePicker();
+ document.getElementById('photo-reopened')?.remove();
+ picker={input,scope:photoScope,viewer:demo?'demo':user?.id,batch:photoBatchKey(),hash:location.hash};
+ choosingPhoto=true;
+ rememberPicker(photoScope);
+},true);
+function checkPickerReturn(){
+ const intent=picker;
+ if(!intent||intent.timedOut||document.hidden)return;
+ clearTimeout(returnTimer);
+ // Some embedded browsers deliver "input" or only a populated FileList.
+ if(intent.input.files?.length && stillHere(intent)){void selectPhotos(intent.input);return;}
+ returnTimer=setTimeout(()=>{
+  if(intent!==picker||document.hidden||!stillHere(intent))return;
+  if(intent.input.files?.length){void selectPhotos(intent.input);return;}
+  // Do not replace the input. Late callbacks are still accepted on this form.
+  intent.timedOut=true;choosingPhoto=false;holdPhotoViewUntil=Date.now()+12000;
+  forgetPicker(intent.scope);
+  notify('暂未收到照片。如果没有取消，请重新选择或直接拍摄。');
+ },6500);
+}
+window.addEventListener('focus',checkPickerReturn);
+window.addEventListener('pageshow',checkPickerReturn);
+document.addEventListener('visibilitychange',checkPickerReturn);
+document.addEventListener('input',e=>{
+ if(inWechat && e.target===picker?.input && e.target.files?.length)void selectPhotos(e.target);
+},true);
 function updatePhotoFeedback(item){
- if(item?.status==='success'&&item.blob){const preview=URL.createObjectURL(item.blob);URL.revokeObjectURL(item.preview);item.preview=preview;item.file={name:item.file.name,size:item.file.size,lastModified:item.file.lastModified};item.blob=null;}
+ if(item && !photoController?.signal.aborted && ['preparing','uploading','confirming'].includes(item.status) && item.lastTicketPhase!==item.status){
+  item.lastTicketPhase=item.status;rememberPicker(photoScope,item.status);
+ }
+ if(item?.blob&&!item.preview){
+  item.preview=URL.createObjectURL(item.blob);
+  item.file={name:item.file.name,size:item.file.size,lastModified:item.file.lastModified};
+ }
+ if(item?.status==='success')item.blob=null;
  const el=document.querySelector('#upload-status');
  if(el&&currentCase)el.innerHTML=photoBatchMarkup(currentCase,activeStage);
 }
@@ -660,6 +774,7 @@ function refreshWeekReview(){
 function updatePhotoGrid(){
  const grid=document.querySelector('#observation-form .photo-grid');
  const currentPhotos=photos.filter(p=>p.case_id===currentCase.id&&p.stage===activeStage);if(grid)grid.innerHTML=currentPhotos.map(photoThumb).join('');const ref=document.querySelector('#photoReference');if(ref&&!ref.value&&currentPhotos.length)ref.value=currentPhotos.map(p=>p.file_no).join(' / ');
+ if(currentPhotos.length){const shot=document.querySelector('#observation-form input[name="photoStatus"][value="已拍"]');if(shot)shot.checked=true;}
  refreshWeekReview();
 }
 async function persistPhoto(item,phase,c,stage,{signal,viewerId}={}){
@@ -688,7 +803,7 @@ async function performPhotoUpload(){
  if(!form.reportValidity()){batch.error='请先补全页面标出的必填项，再重试上传。';updatePhotoFeedback();return;}
  const c=currentCase,stage=activeStage,existing=obs.find(o=>o.case_id===c.id&&o.stage===stage);
  const snapshot=new FormData(form),products=readProducts(form),controls=[...form.querySelectorAll('input,select,textarea,button')].map(el=>[el,el.disabled]);
- const controller=new AbortController(),viewerId=user?.id;photoController=controller;
+ const controller=new AbortController(),viewerId=user?.id,scope=photoScope;photoController=controller;
  busy=true;batch.running=true;batch.loadingBlessing=null;batch.error='';batch.slow=false;batch.phase='saving';
  controls.forEach(([el])=>el.disabled=true);form.querySelector('.photo-grid')?.setAttribute('aria-busy','true');updatePhotoFeedback();
  document.querySelector('#upload-status')?.scrollIntoView({block:'center'});
@@ -697,13 +812,18 @@ async function performPhotoUpload(){
   if(!c.consent_photo)throw Error('请先取得本人照片保存授权。');
   if(!demo&&c.owner_id!==user?.id)throw Error('当前账号没有上传权限。');
   if(photos.filter(p=>p.case_id===c.id&&p.stage===stage).length+batch.items.filter(i=>i.status!=='success'&&!photos.some(p=>p.id===i.id)).length>3)throw Error('每次观察最多3张照片，请移出多余的待传照片。');
+  if(document.hidden)backgroundForm=form;
+  rememberPicker(photoScope,'selected');
   if(dirty||!existing)await saveObservation(form,existing?.status||'draft',{quiet:true,formData:snapshot,products,preparingPhoto:true});
   batch.phase='uploading';updatePhotoFeedback();
   if(controller.signal.aborted)return;
   await runPhotoBatch({items:batch.items,signal:controller.signal,prepare:compress,persist:(item,phase)=>persistPhoto(item,phase,c,stage,{signal:controller.signal,viewerId}),onChange:updatePhotoFeedback,message:photoUploadMessage});
  }catch(error){batch.error=friendly(error);}
  finally{
-  clearTimeout(slowTimer);batch.running=false;busy=false;if(photoController===controller)photoController=null;if(controller.signal.aborted||(!demo&&user?.id!==viewerId)||currentCase?.id!==c.id)return;controls.forEach(([el,disabled])=>el.disabled=disabled);form.querySelector('.photo-grid')?.removeAttribute('aria-busy');
+  clearTimeout(slowTimer);forgetPicker(scope);holdPhotoViewUntil=Date.now()+12000;batch.running=false;
+  if(photoController===controller){photoController=null;busy=false;}
+  if(controller.signal.aborted||(!demo&&user?.id!==viewerId)||currentCase?.id!==c.id||activeStage!==stage||!form.isConnected)return;
+  controls.forEach(([el,disabled])=>el.disabled=disabled);form.querySelector('.photo-grid')?.removeAttribute('aria-busy');
   updatePhotoGrid();updatePhotoFeedback();updateCaseActivity();if(!dirty)rememberForm(form);updateObservationProgress();
   const photoFeedback=document.querySelector('#upload-status .upload-result-actions')||document.querySelector('#upload-status');
   photoFeedback?.scrollIntoView({block:'center'});
@@ -712,19 +832,27 @@ async function performPhotoUpload(){
  }
 }
 async function selectPhotos(input){
- const files=[...input.files];choosingPhoto=false;input.value='';
+ const intent=picker;
+ if(intent?.input!==input||!stillHere(intent))return;
+ const files=[...input.files];stopPicking();input.value='';
+ forgetPicker(intent.scope);
  if(!files.length||busy||!document.querySelector('#observation-form'))return;
  const key=photoBatchKey();let batch=photoBatches.get(key);
  if(!batch){batch={items:[],running:false,error:''};photoBatches.set(key,batch);}
  try{
   if(!currentCase.consent_photo)throw Error('请先取得本人照片保存授权。');
   if(!demo&&currentCase.owner_id!==user?.id)throw Error('当前账号没有上传权限。');
-  files.forEach(cleanImageType);
+  files.forEach(checkPhotoFile);
   const fresh=files.filter(file=>!batch.items.some(item=>(item.status!=='success'||photos.some(p=>p.id===item.saved?.id))&&item.file.name===file.name&&item.file.size===file.size&&item.file.lastModified===file.lastModified));
   if(!fresh.length){notify('这些照片已在本次上传列表中，无需重复选择。');return;}
   const current=photos.filter(p=>p.case_id===currentCase.id&&p.stage===activeStage).length;
   if(current+uploadCounts(batch.items).pending+fresh.length>3)throw Error('每次观察最多3张照片，请减少选择或移出待传照片。');
-  const shot=document.querySelector('#observation-form input[name="photoStatus"][value="已拍"]');if(shot)shot.checked=true;dirty=true;batch.items.push(...createPhotoTasks(fresh));batch.error='';updatePhotoFeedback();await performPhotoUpload();
+  // Adding a photo alone must not reserialize a saved observation.
+  syncFormDirty();
+  if(dirty || !obs.some(o=>o.case_id===currentCase.id&&o.stage===activeStage)){
+   const shot=document.querySelector('#observation-form input[name="photoStatus"][value="已拍"]');if(shot)shot.checked=true;
+  }
+  batch.items.push(...createPhotoTasks(fresh));batch.error='';updatePhotoFeedback();await performPhotoUpload();
  }catch(error){batch.error=friendly(error);updatePhotoFeedback();notify(batch.error);}
 }
 function dialog(html,light=false){const d=document.querySelector('#dialog');d.className=light?'lightbox':'';d.innerHTML=html;d.showModal();}
@@ -735,7 +863,7 @@ async function exportCaseContent(){if(!isTeacher())throw Error('需要老师权�
 async function saveReview(form){if(!isTeacher())throw Error('没有老师权限。');const f=new FormData(form),payload={case_id:currentCase.id,org_status:f.get('org_status'),tags:String(f.get('tags')).split(/[,，]/).map(s=>s.trim()).filter(Boolean),comment:f.get('comment'),updated_at:new Date().toISOString()};if(demo){const old=reviews.find(r=>r.case_id===currentCase.id);if(old)Object.assign(old,payload);else reviews.push(payload);}else checkResult(await db.from('teacher_reviews').upsert({...payload,updated_by:user.id}));dirty=false;rememberForm(form);await refresh();notify('整理已保存');}
 function patchCase(payload){return withLoading({theme:'save',title:'正在保存档案设置'},()=>patchCaseContent(payload));}
 async function patchCaseContent(payload){const c=currentCase;if(demo)Object.assign(c,payload,{version:c.version+1});else checkResult(await db.from('cases').update({...payload,version:c.version+1}).eq('id',c.id).eq('version',c.version).select().single());await refresh();dirty=false;render();}
-document.addEventListener('click',async e=>{const b=e.target.closest('button,a');const a=e.target.closest('a[href^="#/"]');if(busy&&b){e.preventDefault();notify('正在保存或上传，请稍候。');return;}if(a){e.preventDefault();go(a.getAttribute('href').slice(1));return;}if(b?.matches('[data-retry-photo-preview]')){await retryPhotoPreview(b);return;}const z=e.target.closest('[data-zoom]');if(z){dialog('<img src="'+esc(z.dataset.zoom)+'" alt="观察照片放大查看"><div class="dialog-actions"><button class="btn secondary" data-action="close-dialog">关闭</button></div>',true);return;}if(!b||b.dataset.selfAction)return;try{if(b.dataset.journeyCase){const c=cases.find(x=>x.id===b.dataset.journeyCase);if(c&&(demo||c.owner_id===user?.id))await openJourneyOwner(c,{db,demo,dialog,notify});return;}if(b.dataset.shapeCombo){const form=document.querySelector('#observation-form');form.querySelector('[name="form"]').value=b.dataset.shapeCombo;form.querySelectorAll('[name="shape_elements"]').forEach(x=>x.checked=b.dataset.shapeCombo.includes(x.value));dirty=true;updateObservationProgress();return;}if(b.dataset.memberDelete){await openMemberDeletion(b.dataset.memberDelete);return;}if(b.dataset.removeUpload){const batch=photoBatches.get(photoBatchKey()),item=batch?.items.find(i=>i.id===b.dataset.removeUpload);if(item&&item.status!=='success'){URL.revokeObjectURL(item.preview);batch.items=batch.items.filter(i=>i!==item);batch.error='';if(!batch.items.length)photoBatches.delete(photoBatchKey());updatePhotoFeedback();}return;}if(b.dataset.deleteCase){confirmCaseTrash(cases.find(c=>c.id===b.dataset.deleteCase),true);return;}if(b.dataset.confirmTrash){await moveCaseToTrash([...cases,...archivedCases].find(c=>c.id===b.dataset.confirmTrash),b.dataset.archived==='true');return;}if(b.dataset.restoreCase){confirmCaseTrash(archivedCases.find(c=>c.id===b.dataset.restoreCase),false);return;}if(b.dataset.auth){authMode=['signup','forgot'].includes(b.dataset.auth)?b.dataset.auth:'login';authMessage='';go(cleanHash()==='/login'?'/login':'/auth');return;}if(b.dataset.rating){const group=b.closest('.rating-buttons');group.querySelectorAll('button').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});group.querySelector('input').value=b.dataset.value;dirty=true;updateObservationProgress();return;}if(b.dataset.tab){go('/case/'+currentCase.id+'/'+b.dataset.tab+'?stage='+activeStage);return;}if(b.dataset.stage){if(dirty&&!confirm('当前观察尚未保存，确定切换吗？'))return;activeStage=b.dataset.stage;dirty=false;go('/case/'+currentCase.id+'?stage='+activeStage);return;}if(b.dataset.removeProduct!==undefined){const target=b.closest('[data-product-scope]');if(target?.dataset.productScope==='plan'&&productTemplate(target.querySelector('[name^="plan_product_name_"]')?.value)){notify('原表固定产品请选“未用”，无需删除。');return;}const form=document.querySelector('#observation-form'),scope=b.dataset.scope||'actual',rows=readProducts(form,scope);rows.splice(Number(b.dataset.removeProduct),1);replaceProductRows(scope,rows);if(scope==='plan')draftPlanProducts=rows;else draftProducts=rows;dirty=true;updateObservationProgress();return;}if(b.dataset.deletePhoto){if(!confirm('确定删除这张照片？此操作无法撤销。'))return;const p=photos.find(x=>x.id===b.dataset.deletePhoto);if(demo){if(p.url?.startsWith('blob:'))URL.revokeObjectURL(p.url);photos=photos.filter(x=>x.id!==p.id);}else{await withLoading({theme:'records',title:'正在删除这张照片'},async()=>{checkResult(await db.storage.from('case-photos').remove([p.storage_path]));checkResult(await db.from('photos').delete().eq('id',p.id));await refresh();});}render();return;}switch(b.dataset.action){case 'verification-continue':await continueRegistration(b.dataset.destination);break;case 'verification-login':returnToLogin();break;case 'verification-retry':await retryRegistration();break;case 'reconnect-account':await reconnectAccount();break;case 'plan-product-view':showPlanProductGroup(b);break;case 'plan-image':await generatePlanImage(false,b);break;case 'plan-image-save':await generatePlanImage(true,b);break;case 'plan-capture':document.body.classList.add('plan-capture');window.scrollTo({top:0,behavior:'instant'});break;case 'plan-capture-exit':document.body.classList.remove('plan-capture');window.scrollTo({top:0,behavior:'instant'});break;case 'copy-browser-link':await copyBrowserLink(b);break;case 'retry-photos':await performPhotoUpload();break;case 'copy-photo-diagnostic':{const batch=photoBatches.get(photoBatchKey());if(batch){const info=photoDiagnostic(batch);try{await navigator.clipboard.writeText(info);notify('排查信息已复制，不含照片和个人资料。');}catch{dialog('<h2>照片上传排查</h2><pre style="white-space:pre-wrap">'+esc(info)+'</pre><button class="btn" data-action="close-dialog">关闭</button>');}}break;}case 'archive-case':confirmCaseTrash(currentCase,true);break;case 'start':live()?go('/auth'):beginDemo(false);break;case 'student-demo':beginDemo(false);break;case 'exit-demo':if((dirty||hasPendingPhotos())&&!confirm('退出后，体验记录会丢失。确定退出吗？'))break;photos.forEach(p=>{if(p.url?.startsWith('blob:'))URL.revokeObjectURL(p.url);});clearPhotoBatches();demo=false;teacherDemo=false;dirty=false;cases=[];archivedCases=[];obs=[];photos=[];selfResponses=[];loaded=false;go('/');break;case 'logout':if(hasPendingPhotos()&&!confirm('还有未成功上传的照片，退出后需重新选择。确定退出吗？'))break;checkResult(await withLoading({theme:'account',title:'正在退出账号'},()=>db.auth.signOut({scope:'local'})));user=null;loaded=false;cases=[];archivedCases=[];obs=[];photos=[];selfResponses=[];signed.clear();go('/');break;case 'reload':case 'refresh-workspace':{const feedback=beginLoading({readOnly:true,title:'正在刷新档案',button:b});try{if(!demo&&user)await loadProfile();loaded=false;await render();}finally{feedback.finish();}break;}case 'pick-photo':case 'take-photo':choosingPhoto=true;document.querySelector(b.dataset.action==='pick-photo'?'#photo-input':'#camera-input').click();break;case 'add-product':case 'add-product-template':{const form=document.querySelector('#observation-form'),scope=b.dataset.scope||'actual',rows=readProducts(form,scope);let names=PRODUCTS.slice(0,6);if(b.dataset.action==='add-product'){let name=document.querySelector(scope==='plan'?'#plan-product-select':'#product-select').value;if(name==='other'){
+document.addEventListener('click',async e=>{const b=e.target.closest('button,a');const a=e.target.closest('a[href^="#/"]');if(busy&&b){e.preventDefault();notify('正在保存或上传，请稍候。');return;}if(a){e.preventDefault();go(a.getAttribute('href').slice(1));return;}if(b?.matches('[data-retry-photo-preview]')){await retryPhotoPreview(b);return;}const z=e.target.closest('[data-zoom]');if(z){dialog('<img src="'+esc(z.dataset.zoom)+'" alt="观察照片放大查看"><div class="dialog-actions"><button class="btn secondary" data-action="close-dialog">关闭</button></div>',true);return;}if(!b||b.dataset.selfAction)return;try{if(b.dataset.journeyCase){const c=cases.find(x=>x.id===b.dataset.journeyCase);if(c&&(demo||c.owner_id===user?.id))await openJourneyOwner(c,{db,demo,dialog,notify});return;}if(b.dataset.shapeCombo){const form=document.querySelector('#observation-form');form.querySelector('[name="form"]').value=b.dataset.shapeCombo;form.querySelectorAll('[name="shape_elements"]').forEach(x=>x.checked=b.dataset.shapeCombo.includes(x.value));dirty=true;updateObservationProgress();return;}if(b.dataset.memberDelete){await openMemberDeletion(b.dataset.memberDelete);return;}if(b.dataset.removeUpload){const batch=photoBatches.get(photoBatchKey()),item=batch?.items.find(i=>i.id===b.dataset.removeUpload);if(item&&item.status!=='success'){URL.revokeObjectURL(item.preview);batch.items=batch.items.filter(i=>i!==item);batch.error='';if(!batch.items.length)photoBatches.delete(photoBatchKey());updatePhotoFeedback();}return;}if(b.dataset.deleteCase){confirmCaseTrash(cases.find(c=>c.id===b.dataset.deleteCase),true);return;}if(b.dataset.confirmTrash){await moveCaseToTrash([...cases,...archivedCases].find(c=>c.id===b.dataset.confirmTrash),b.dataset.archived==='true');return;}if(b.dataset.restoreCase){confirmCaseTrash(archivedCases.find(c=>c.id===b.dataset.restoreCase),false);return;}if(b.dataset.auth){authMode=['signup','forgot'].includes(b.dataset.auth)?b.dataset.auth:'login';authMessage='';go(cleanHash()==='/login'?'/login':'/auth');return;}if(b.dataset.rating){const group=b.closest('.rating-buttons');group.querySelectorAll('button').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});group.querySelector('input').value=b.dataset.value;dirty=true;updateObservationProgress();return;}if(b.dataset.tab){go('/case/'+currentCase.id+'/'+b.dataset.tab+'?stage='+activeStage);return;}if(b.dataset.stage){if(dirty&&!confirm('当前观察尚未保存，确定切换吗？'))return;activeStage=b.dataset.stage;dirty=false;go('/case/'+currentCase.id+'?stage='+activeStage);return;}if(b.dataset.removeProduct!==undefined){const target=b.closest('[data-product-scope]');if(target?.dataset.productScope==='plan'&&productTemplate(target.querySelector('[name^="plan_product_name_"]')?.value)){notify('原表固定产品请选“未用”，无需删除。');return;}const form=document.querySelector('#observation-form'),scope=b.dataset.scope||'actual',rows=readProducts(form,scope);rows.splice(Number(b.dataset.removeProduct),1);replaceProductRows(scope,rows);if(scope==='plan')draftPlanProducts=rows;else draftProducts=rows;dirty=true;updateObservationProgress();return;}if(b.dataset.deletePhoto){if(!confirm('确定删除这张照片？此操作无法撤销。'))return;const p=photos.find(x=>x.id===b.dataset.deletePhoto);if(demo){if(p.url?.startsWith('blob:'))URL.revokeObjectURL(p.url);photos=photos.filter(x=>x.id!==p.id);}else{await withLoading({theme:'records',title:'正在删除这张照片'},async()=>{checkResult(await db.storage.from('case-photos').remove([p.storage_path]));checkResult(await db.from('photos').delete().eq('id',p.id));await refresh();});}render();return;}switch(b.dataset.action){case 'verification-continue':await continueRegistration(b.dataset.destination);break;case 'verification-login':returnToLogin();break;case 'verification-retry':await retryRegistration();break;case 'reconnect-account':await reconnectAccount();break;case 'plan-product-view':showPlanProductGroup(b);break;case 'plan-image':await generatePlanImage(false,b);break;case 'plan-image-save':await generatePlanImage(true,b);break;case 'plan-capture':document.body.classList.add('plan-capture');window.scrollTo({top:0,behavior:'instant'});break;case 'plan-capture-exit':document.body.classList.remove('plan-capture');window.scrollTo({top:0,behavior:'instant'});break;case 'copy-browser-link':await copyBrowserLink(b);break;case 'retry-photos':await performPhotoUpload();break;case 'copy-photo-diagnostic':{const batch=photoBatches.get(photoBatchKey());if(batch){const info=photoDiagnostic(batch);try{await navigator.clipboard.writeText(info);notify('排查信息已复制，不含照片和个人资料。');}catch{dialog('<h2>照片上传排查</h2><pre style="white-space:pre-wrap">'+esc(info)+'</pre><button class="btn" data-action="close-dialog">关闭</button>');}}break;}case 'archive-case':confirmCaseTrash(currentCase,true);break;case 'start':live()?go('/auth'):beginDemo(false);break;case 'student-demo':beginDemo(false);break;case 'exit-demo':if((dirty||hasPendingPhotos())&&!confirm('退出后，体验记录会丢失。确定退出吗？'))break;photos.forEach(p=>{if(p.url?.startsWith('blob:'))URL.revokeObjectURL(p.url);});clearPhotoBatches();demo=false;teacherDemo=false;dirty=false;cases=[];archivedCases=[];obs=[];photos=[];selfResponses=[];loaded=false;go('/');break;case 'logout':if(hasPendingPhotos()&&!confirm('还有未成功上传的照片，退出后需重新选择。确定退出吗？'))break;checkResult(await withLoading({theme:'account',title:'正在退出账号'},()=>db.auth.signOut({scope:'local'})));user=null;loaded=false;cases=[];archivedCases=[];obs=[];photos=[];selfResponses=[];signed.clear();go('/');break;case 'reload':case 'refresh-workspace':{const feedback=beginLoading({readOnly:true,title:'正在刷新档案',button:b});try{if(!demo&&user)await loadProfile();loaded=false;await render();}finally{feedback.finish();}break;}case 'pick-photo':case 'take-photo':document.querySelector(b.dataset.action==='pick-photo'?'#photo-input':'#camera-input').click();break;case 'add-product':case 'add-product-template':{const form=document.querySelector('#observation-form'),scope=b.dataset.scope||'actual',rows=readProducts(form,scope);let names=PRODUCTS.slice(0,6);if(b.dataset.action==='add-product'){let name=document.querySelector(scope==='plan'?'#plan-product-select':'#product-select').value;if(name==='other'){
   const productNameExample=form.hasAttribute('data-observation-guides')
    ?'<details class="form-guide-inline"><summary class="form-guide-trigger" aria-label="查看产品名称的填写示例">示例</summary>'+
     '<p>按原记录或包装写完整品名。例如原记录写“样品 A”，这里填“样品 A”。添加后再逐项记录方案。</p></details>'
@@ -767,9 +895,20 @@ document.addEventListener('change',async e=>{const t=e.target;try{if(t.matches('
 }if(t.matches('[data-study-choice]'))syncStudyField(t);if(t.name==='axis'&&t.closest('#observation-form'))syncAxisChoices(t.form,t);if(t.closest('#case-form,#observation-form,#review-form,#profile-form')){dirty=true;updateObservationProgress();}if(t.id==='comparison-visit'){go('/case/'+currentCase.id+'/compare?visit='+encodeURIComponent(t.value));return;}if(t.id==='member-state')filterMembers();if(['kind-filter','month-filter'].includes(t.id))filterDashboard();if(['class-filter','student-filter','consent-filter','stage-filter','date-start','date-end'].includes(t.id))filterCollection();if(t.dataset.compare!==undefined){const p=photos.find(p=>p.id===t.value),i=t.dataset.compare,im=document.querySelector('#compare-image-'+i),url=p.url||signed.get(p.storage_path)||'';im.src=url;im.dataset.zoom=url;document.querySelector('#compare-caption-'+i).innerHTML=dateText(p.taken_on)+' · '+stageName(p.stage)+'<br>记录人：'+esc(p.uploader_name||currentCase.partner_name);}}catch(err){busy=false;notify(friendly(err));}});
 document.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const f=e.target,submitter=e.submitter,buttons=[...f.querySelectorAll('button[type=submit]')];const feedback=beginLoading({title:f.id==='auth-form'?(authMode==='signup'?'正在注册账号':authMode==='forgot'?'正在发送重设邮件':'正在确认登录'):'正在保存您的记录',detail:'已收到本次操作，请不要重复提交。',button:submitter||buttons[0]});busy=true;buttons.forEach(b=>b.disabled=true);const er=f.querySelector('#form-error');if(er)er.innerHTML='';try{if(f.id==='delete-member-form')await deleteMember(f);else if(f.id==='case-form')await saveCase(f);else if(f.id==='observation-form')await saveObservation(f,submitter?.value);else if(f.id==='review-form')await saveReview(f);else if(f.id==='profile-form'){const p=profileFromForm(f);if(!demo){const saved=await savePersonalProfile(db,p,{expectedUserId:f.dataset.userId});if(user?.id!==saved.user.id)return;user=saved.user;}Object.assign(profile,p);dirty=false;await render();notify(demo?'体验资料已保存，仅保留在当前页面。':'资料已保存，网站账号与上医健康管理服务表已同步。');}else if(f.id==='auth-form'){if(!live())throw Error('正式入口尚未开放，请先使用体验版。');const data=new FormData(f),email=String(data.get('email')).trim(),password=data.get('password');if(authMode==='signup'){if(password!==data.get('confirm_password'))throw Error('两次密码不一致，请重新输入。');const r=checkResult(await db.auth.signUp({email,password,options:{data:signupProfileFromForm(f),emailRedirectTo:authReturnUrl(location)}}));if(r.session){user=r.user;loaded=false;await checkRegistration();}else{rememberPendingEmail(email);location.assign(verificationUrl(location));}}else if(authMode==='setup'){if(!user)throw Error('开通链接已失效，请重新获取邮件。');if(password!==data.get('confirm_password'))throw Error('两次密码不一致，请重新输入。');checkResult(await db.auth.updateUser({password}));await loadProfile();authMode='login';authMessage='';loaded=false;finishLogin();}else if(authMode==='forgot'){checkResult(await db.auth.resetPasswordForEmail(email,{redirectTo:authReturnUrl(location)}));authMessage='若邮箱已注册，将收到密码重设邮件。请从邮件链接设置新密码。';render();}else{const r=checkResult(await db.auth.signInWithPassword({email,password}));user=r.user;await loadProfile();loaded=false;finishLogin();}}}catch(err){if(err?.code==='email_not_confirmed')rememberPendingEmail(f.elements.email?.value);if(profileError){f.reset();if(authMode!=='setup')history.replaceState(null,'','#'+requestedRoute);await render();}else if(er){er.innerHTML=errBox(err instanceof ProfileError?err.message:f.id==='delete-member-form'?memberError(err):friendly(err));if(f.classList.contains('quick-followup'))focusObservationArea(er);}else notify(friendly(err));}finally{feedback.finish();busy=false;buttons.forEach(b=>b.disabled=f.id==='auth-form'&&!live()||f.id==='delete-member-form'&&!matchingEmail(f.elements.confirm_email?.value,memberDeletion?.email));updateSaveState();}});
 window.addEventListener('beforeunload',e=>{if(dirty||busy||hasPendingPhotos()){e.preventDefault();e.returnValue='';}});
-document.addEventListener('cancel',e=>{if(e.target.type==='file')choosingPhoto=false;},true);
+document.addEventListener('cancel',e=>{if(e.target===picker?.input)leavePicker();},true);
 window.addEventListener('hashchange',()=>{if(busy){history.replaceState(null,'',lastHash||'#/home');notify('正在保存或上传，请稍候。');return;}if(dirty&&!confirm('有尚未保存的修改，确定离开吗？')){history.replaceState(null,'',lastHash||'#/home');return;}dirty=false;render();});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!demo&&!dirty&&!busy&&user&&cleanHash()==='/account'){loadProfile().then(()=>{if(!dirty&&!busy)return render();}).catch(()=>notify('资料暂未刷新，请检查网络后重试。'));}if(document.visibilityState==='visible'&&!demo&&currentCase&&!dirty&&!busy&&!choosingPhoto&&!hasPendingPhotos()&&user){signed.clear();render();}});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){
+  backgroundForm=(choosingPhoto||photoController)?document.querySelector('#observation-form'):null;
+  return;
+ }
+ const fromPhoto=backgroundForm && backgroundForm.isConnected;
+ backgroundForm=null;
+ if(!demo&&!dirty&&!busy&&user&&cleanHash()==='/account'){loadProfile().then(()=>{if(!dirty&&!busy)return render();}).catch(()=>notify('资料暂未刷新，请检查网络后重试。'));}if(document.visibilityState==='visible'&&!demo&&currentCase&&!dirty&&!busy&&!choosingPhoto&&!hasPendingPhotos()&&user){
+ // Returning from a chooser must not re-create the form or discard its FileList.
+ if(fromPhoto || (document.querySelector('#observation-form') && Date.now()<holdPhotoViewUntil))return;
+ signed.clear();render();
+}});
 function connectionPage(){
   return '<div class="wrap"><header class="site-head">'+brand+'<a class="text-btn" href="../../#home">返回网站 ↗</a></header><main class="auth-shell"><section class="panel" role="alert"><div class="eyebrow">连接暂未完成</div><h1 style="font-size:30px;margin-top:14px">稍后，继续记录。</h1><p>登录信息仍保留，请检查网络后重试。</p><button class="btn full" data-action="reconnect-account">重新连接</button></section></main></div>';
 }
@@ -808,6 +947,7 @@ const bootFlights=singleFlight();
 function boot(){return bootFlights('boot',async()=>{const feedback=beginLoading({readOnly:true,title:'正在打开健康档案',detail:'正在连接您的账号。'});try{return await bootPage(feedback);}finally{feedback.finish();}});}
 async function bootPage(feedback){
   const callback=authCallback(location.hash);
+  allowPhotoReturn=!callback.received&&!callback.signup&&!callback.error&&!new URLSearchParams(location.search).has('code');
   const verificationEntry=callback.signup||Boolean(callback.error)||cleanHash()==='/registration-result';
   if(verificationEntry){registrationResult={state:'pending'};root.innerHTML=registrationPage();}
   if(live()){
@@ -824,7 +964,7 @@ async function bootPage(feedback){
         if(event==='SIGNED_OUT'){
           clearSession();
           if(!demo){dirty=false;history.replaceState(null,'','#/auth');setTimeout(()=>render(),0);}
-        }else if(event==='USER_UPDATED'&&session&&user?.id===session.user.id){user=session.user;if(!busy&&!dirty)setTimeout(async()=>{try{await loadProfile();if(!busy&&!dirty)await render();}catch{notify('资料暂未刷新，请检查网络后重试。');}},0);}
+        }else if(event==='USER_UPDATED'&&session&&user?.id===session.user.id){user=session.user;if(!busy&&!dirty&&!choosingPhoto)setTimeout(async()=>{try{await loadProfile();if(!busy&&!dirty&&!choosingPhoto)await render();}catch{notify('资料暂未刷新，请检查网络后重试。');}},0);}
         else if(event==='TOKEN_REFRESHED'&&session&&user?.id===session.user.id)user=session.user;
         else if(event==='SIGNED_IN'&&session)setTimeout(async()=>{if(user?.id===session.user.id)return;clearSession();user=session.user;try{await loadProfile();}catch{}await render();},0);
       });

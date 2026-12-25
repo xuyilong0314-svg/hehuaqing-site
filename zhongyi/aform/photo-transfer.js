@@ -43,6 +43,7 @@ export function photoUploadMessage(error, item) {
   if (status === 413 || code === 'photo_too_large') return '这张照片较大，请选择较小的照片后重试。';
   if (code === 'photo_mismatch') return '云端照片与本次文件不一致。请移出这张待传照片，再重新选择。';
   if (code === 'photo_rate_limited' || status === 429) return '照片服务正在限制请求频率。请保留本页，稍后再点「重试未成功照片」。';
+  if (code === 'photo_resolution') return '照片分辨率超过当前设备的处理能力，请选择一张较小的照片。';
   if (item?.failedPhase === 'preparing') return '手机未能处理这张照片。请移出这张照片，再从相册选取可打开的 JPG、PNG 或 WebP。';
   if (item?.failedPhase === 'confirming' && canRetry(error)) return '照片已传到存储，档案还没确认保存。请保留本页，重试会接着确认。';
   if (code === 'photo_timeout') return '照片传输超时，尚未确认保存。请保留本页，连接恢复后重试。';

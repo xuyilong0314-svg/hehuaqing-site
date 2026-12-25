@@ -1590,7 +1590,66 @@ html.dark .w31 .w-market i{background:var(--solid);box-shadow:inset 0 0 0 1px va
 #main :is(.journal:has(>img[src$="/012-elon-musk/cover.jpg"])>div>h1,.story a[href="/founders/012-elon-musk.html"]>h2){word-break:keep-all}
 #main :is(.doorDesk a[href="/founders/012-elon-musk.html"],.research .filters a[href^="#research/012-"]){container-type:inline-size}
 @container (min-width:9em){#main :is(.doorDesk a[href="/founders/012-elon-musk.html"],.research .filters a[href^="#research/012-"])::after{content:"· 火箭";margin-inline-start:.3em;white-space:nowrap}}
-</style></head>
+</style><script>
+/* WeChat keeps the form in this browsing context. Never alter shared links or account callbacks. */
+(()=>{
+ if(!/MicroMessenger/i.test(navigator.userAgent))return;
+ document.addEventListener('click',e=>{
+   const a=e.target.closest?.('a[href]');
+   if(!a || a.origin!==location.origin || a.pathname!=='/zhongyi/aform/' ||
+      a.hasAttribute('download') || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
+   a.removeAttribute('target');
+   a.setAttribute('href',a.pathname+a.search+a.hash);
+ },true);
+ const key='hhq-photo-resume-v1';
+ const ticket=store=>{
+  try {
+   const value=JSON.parse(window[store].getItem(key));
+   const age=Date.now()-value?.at;
+   if(age>=0 && age<300000 && /^[a-f0-9]{32}$/.test(value.nonce) && /^[a-f0-9]{64}$/.test(value.binding))return value;
+   if(value)window[store].removeItem(key);
+  }catch{}
+ };
+ const target='/zhongyi/aform/#/resume-photo';
+ function recover(autoresume=false){
+  const old=document.getElementById('hhq-return-prompt');
+  old?.remove();
+  if([...new URLSearchParams(location.search).keys()].some(k=>!['from','isappinstalled','scene'].includes(k)) ||
+     !['/index.html','/'].includes(location.pathname) ||
+     !['','#home','#health','#zhongyi'].includes(location.hash))return;
+  const same=ticket('sessionStorage'), shared=ticket('localStorage');
+  if(!same && !shared)return;
+  // A one-shot continuation is limited to the original tab. Never auto-open on another device or tab.
+  if(autoresume && same && (!shared || shared.nonce===same.nonce)){
+    try {
+      const attempted=key+'-once';
+      if(sessionStorage.getItem(attempted)!==same.nonce){
+       sessionStorage.setItem(attempted,same.nonce);
+       location.replace(target);return;
+      }
+    }catch{}
+  }
+  const note=document.createElement('aside');
+  note.id='hhq-return-prompt';
+  note.setAttribute('role','status');
+  note.style.cssText='position:fixed;inset:calc(10px + env(safe-area-inset-top,0px)) 12px auto;z-index:10000;margin:auto;max-width:420px;padding:12px 14px;background:#fffef8;color:#173c33;box-shadow:0 2px 18px #173c3330;border:1px solid #bbcabe;border-radius:12px;font:15px/1.6 system-ui';
+  note.innerHTML='刚才的操作可能中断了。<div style="display:flex;align-items:center;justify-content:space-between"><a style="display:inline-flex;align-items:center;min-height:44px;color:#17513e;font-weight:600" href="/zhongyi/aform/#/resume-photo">返回服务表继续 →</a><button type="button" style="padding:10px;min-height:44px;color:#425e54;background:none;border:0">关闭</button></div>';
+  note.querySelector('button').onclick=()=>{
+    for(const store of ['localStorage','sessionStorage']){
+     try{if(ticket(store)?.nonce===(same||shared).nonce)window[store].removeItem(key);}catch{}
+    }
+    note.remove();
+  };
+  document.body.append(note);
+  setTimeout(()=>note.remove(),Math.max(0,(shared||same).at+300000-Date.now()));
+ }
+ addEventListener('pageshow',()=>recover(true));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)recover();});
+ addEventListener('storage',event=>{if(event.key===key&&!event.newValue)document.getElementById('hhq-return-prompt')?.remove();});
+ addEventListener('hashchange',()=>document.getElementById('hhq-return-prompt')?.remove());
+})();
+</script>
+</head>
 <body class="guest"><a class="skip" href="#main">跳到正文</a><header id="mast"></header><main id="main" tabindex="-1"><div class="wrap preparing"><h1>何华清的书房</h1><p>正在打开书房。也可以先读今天的晨报。</p><div class="actions"><a href="https://www.hehuaqing.com/morning/">世界晨报</a><a href="/founders/">创始人晨读</a><a href="https://www.hehuaqing.com/account/">我的书房</a><a href="/zhongyi/aform/">上医服务表</a><button onclick="location.reload()">重新载入</button></div></div></main><footer id="end"></footer><aside id="player" aria-label="音乐播放器" hidden></aside><audio id="audio" preload="none"></audio><dialog id="box"></dialog><div id="toast" role="status"></div>
 <script>(()=>{
  if(!window.startBoat31)return
