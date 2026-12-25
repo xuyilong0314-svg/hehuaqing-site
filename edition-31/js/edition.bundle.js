@@ -2734,7 +2734,7 @@ function unifiedRecent(){
  return list.sort((a,b)=>(b.time||0)-(a.time||0))
 }
 function three31(){
- const list=[['#world','世界晨报','world',W31.mine,'我的晨报','external-link'],['#morning','创始人晨读','sunrise',mine(),'私人晨读',owner?'arrow-narrow-right':'lock'],['#study','我的书房','book','#study/notes','我的摘录','arrow-narrow-right']]
+ const list=[['#world','世界晨报','world',W31.mine,'我的晨报','external-link'],['#morning','创始人晨读','sunrise',mine(),'私人晨读',owner?'arrow-narrow-right':'lock'],['#study','我的书房','book','#study/notes','我的摘录','arrow-narrow-right'],['/zhongyi/aform/','上医服务表','heart','#health','健康服务','arrow-narrow-right']]
  return `<nav aria-label="常用入口" class="doorways wrap">${list.map(([h,t,i,a,b,c])=>`<div><a href="${h}">${icon(i,25)}<b>${t}</b></a>${link(a,b,c,'underLink')}</div>`).join('')}</nav>`
 }
 function deskhead31(last){
