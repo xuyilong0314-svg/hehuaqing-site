@@ -999,7 +999,7 @@ function home(version){
  const cont=read('recent',[])[0]
  return `${d==='boat'?boatHero31():hero}${three31()}<div class="wrap">${current31()}<section class="firstread"><div>${titleRow('创始人晨读','/founders/','读最新一期')}<div class="story"><a href="${f3Latest.url}" class="portrait"><img style="aspect-ratio:4 / 3;height:auto;object-fit:contain" src="${thumb31(f3Latest.cover)}" alt="${esc(f3Latest.person)} · 创始人晨读"></a><div>${kicker('第 '+f3Latest.num+' 期　／　'+f3Latest.person)}<a href="${f3Latest.url}"><h2>${esc(f3Latest.title)}</h2></a><p>${esc(f3Latest.question)}</p><div class="actions">${owner?link(mine(),'读私人版'):''}${link('#morning','进入晨读')}</div></div></div></div><div>${titleRow('世界晨报','/morning/','读最新一期')}<div class="topnews">${kicker(news.date.replaceAll('-',' . ')+'　／　'+news.sections[0].group)}<a href="${W31.href(news,0)}"><h3>${esc(news.title)}</h3></a>${link(W31.href(news,1),news.sections[1].title)}</div></div></section>${dailyPromo31()}
  <section class="block">${calendar31.shelf()}<div class="shelf">${[villageV5,books[9],books[5],books[2],books[1]].map(cover).join('')}</div></section>
- <section class="block two"><div>${titleRow('写给日常','#essays','文章')} ${[0,14,35].map(i=>essayCard(articles[i])).join('')}</div><div>${titleRow('留一段声音','#music','全部专辑')}${albums.map(a=>albumCard(a)).join('')}</div></section>
+ <section class="block two"><div>${titleRow('写给日常','#essays','文章')} ${cardRow('/yiri-yiwen/','一日一问 · 一块糖','何华清　／　十二问','家里三个孩子，手里一块糖，给谁呢？')}${[0,14,35].map(i=>essayCard(articles[i])).join('')}</div><div>${titleRow('留一段声音','#music','全部专辑')}${albums.map(a=>albumCard(a)).join('')}</div></section>
  <div class="crosslinks">${[['poems','读一首诗'],['courses','走进课堂'],['health','健康服务'],['about','认识何华清']].map(([k,t])=>link('#'+k,t)).join('')}</div></div>`
 }
 function directions(){
@@ -1192,7 +1192,7 @@ function collection(k,sel=''){
  const rows=bookshelf?order31([villageV5,books[9],books[5],books[2],books[1],books[8],books[4],books[6],books[0],books[7],books[3]].filter(Boolean).filter(b=>!sel||(sel==='诗集'?b.kind==='诗集':sel==='可直接阅读'?!b.restricted:sel==='需授权'?b.restricted:Boolean(read('last.'+b.id,null)))),order):essaySet31(k,sel,order)
  shelf31.page.ids=rows.map(x=>x.id)
  const panel=`<div class="b31-controls">${filterNav(k,groups,sel)}${orderBox31(order,bookshelf)}</div>
- <div class="b31-results"><small role="status">${esc(sel||'全部')}　·　${rows.length} ${bookshelf?'本':poem?'首':'篇'}</small>${bookshelf?link('#calendar','每日一页','calendar'):''}${poem?selectRandom31(rows,'',sel?'在本卷抽一首':'随机读一首'):''}</div>`
+ <div class="b31-results"><small role="status">${esc(sel||'全部')}　·　${rows.length} ${bookshelf?'本':poem?'首':'篇'}</small>${bookshelf?link('#calendar','每日一页','calendar'):k==='essays'?link('/yiri-yiwen/','一日一问','chevron-right'):''}${poem?selectRandom31(rows,'',sel?'在本卷抽一首':'随机读一首'):''}</div>`
  const body=rows.length?`<div class="${bookshelf?'shelf':'columns'}">${rows.map(bookshelf?cover:essayCard).join('')}</div>`:`<div class="b31-empty"><p>这里等你翻开第一本书。</p>${link('#books/','浏览全部著作')}</div>`
  return page(bookshelf?'何华清的作品':poem?'六卷　／　八十二首':'四十篇文章与导读',bookshelf?'著作':poem?'诗歌':'文章','',panel+body)
 }
