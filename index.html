@@ -24,7 +24,7 @@
 <link rel="image_src" href="https://www.hehuaqing.com/share/home-20261112.jpg">
 <link rel="apple-touch-icon" href="https://www.hehuaqing.com/share/home-20261112.jpg">
 <meta name="hhq-version" content="3.1-20261213"><meta name="referrer" content="no-referrer"><title>何华清个人网站｜著作、音乐与生活</title><script>(()=>{
- const src='/edition-31/js/edition.bundle.js?v=reader-9ac3ca5ca2b5-shelf-637b22471c', hash=location.hash
+ const src='/edition-31/js/edition.bundle.js?v=reader-c901aa1c3a66', hash=location.hash
  const query=new URLSearchParams(location.search), fragment=new URLSearchParams(hash.slice(1))
  if(query.has('code')||fragment.has('access_token')||fragment.has('error_code')||fragment.has('error'))return
  let done=false,tried=false,hard=false,box,wait,retry,tip,alt,opened=false
@@ -120,7 +120,7 @@
  window.addEventListener('error',fail,true)
  wait=setTimeout(()=>{if(document.body)hint();else document.addEventListener('readystatechange',hint,{once:true})},4200)
 })();
-</script><script defer fetchpriority="high" src="/edition-31/js/edition.bundle.js?v=reader-9ac3ca5ca2b5-shelf-637b22471c"></script><script>(()=>{
+</script><script defer fetchpriority="high" src="/edition-31/js/edition.bundle.js?v=reader-c901aa1c3a66"></script><script>(()=>{
  const hash=location.hash,path=hash.slice(1).split('/'),section=path[0]||'home'
  function readView(k,d){try{return JSON.parse(localStorage.getItem('hq31ed.guest.'+k))??d}catch{return d}}
  document.documentElement.classList.toggle('dark',!!readView('dark',false))
@@ -1655,6 +1655,9 @@ html.dark .w31 .w-market i{background:var(--solid);box-shadow:inset 0 0 0 1px va
 @media(min-width:981px){.block .shelf.featured-six{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:3%}}
 @media(min-width:741px) and (max-width:980px){.block .shelf.featured-six{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .shelf .cover[href="/yiri-yiwen/"]>span{background:#f7f1e1}
+
+#main :is(.journal:has(>img[src$="/013-mark-zuckerberg/cover.jpg"])>div>h1,.story a[href="/founders/013-mark-zuckerberg.html"]>h2){word-break:keep-all;text-wrap:balance}
+#main .story>div:has(>a[href="/founders/013-mark-zuckerberg.html"]){container-type:inline-size}#main .story a[href="/founders/013-mark-zuckerberg.html"]>h2{font-size:min(clamp(25px,2.3vw,40px),13.25cqi)}
 </style></head>
 <body class="guest"><a class="skip" href="#main">跳到正文</a><header id="mast"></header><main id="main" tabindex="-1"><div class="wrap preparing"><h1>何华清的书房</h1><p>正在打开书房。也可以先读今天的晨报。</p><div class="actions"><a href="https://www.hehuaqing.com/morning/">世界晨报</a><a href="/founders/">创始人晨读</a><a href="https://www.hehuaqing.com/account/">我的书房</a><a href="/zhongyi/aform/">上医服务表</a><button onclick="location.reload()">重新载入</button></div></div></main><footer id="end"></footer><aside id="player" aria-label="音乐播放器" hidden></aside><audio id="audio" preload="none"></audio><dialog id="box"></dialog><div id="toast" role="status"></div>
 <script>(()=>{
