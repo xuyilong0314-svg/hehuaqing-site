@@ -3,8 +3,8 @@ import {browserSessionStorage,sessionPersistence} from './session-storage.js?v=2
 import {readPersonalProfile} from './profile.js?v=20261121-gender-1';
 import {authIssue} from './auth-support.js?v=20261119-ux-1';
 import {ANALYTICS_URL,ANALYTICS_KEY,OWNER_DEVICE_KEY} from '../analytics/config.js?v=20261031-20';
-import {publicApiFetch} from '../zhongyi/aform/auth.js?v=20261119-ux-1';
-import {connectedAccountInput} from './connection.js?v=20261112-stability-1';
+import {publicApiFetch} from '../zhongyi/aform/auth.js?v=20261230-route-2';
+import {connectedAccountInput} from './connection.js?v=20261230-route-2';
 export const storageKey='sb-'+new URL(ANALYTICS_URL).hostname.split('.')[0]+'-auth-token';
 let promise,context=null,authRevision=0,pendingRefresh=null,lastSession=null;const listeners=new Set();
 // This is an identity-change guard only; Auth and RLS still authorize every request.

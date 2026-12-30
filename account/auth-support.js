@@ -1,5 +1,5 @@
-import {publicApiFetch} from '../zhongyi/aform/auth.js?v=20261119-ux-1';
-import {resetAccountConnection} from './connection.js?v=20261112-stability-1';
+import {publicApiFetch} from '../zhongyi/aform/auth.js?v=20261230-route-2';
+import {resetAccountConnection} from './connection.js?v=20261230-route-2';
 // Only public error categories and anonymous connection checks. No credentials are retained.
 export const isWeChat = (ua = '') => /MicroMessenger/i.test(ua);
 
@@ -26,7 +26,7 @@ export function authIssue(error) {
   if (code === 'captcha_failed') return issue('AUTH-CAPTCHA', '账号安全检查未通过，请稍后重试。');
   if (code === 'email_address_not_authorized') return issue('AUTH-MAIL-SERVICE', '邮件服务暂时无法处理，请联系网站管理员。');
   if (status >= 500 || ['unexpected_failure','hook_timeout','hook_timeout_after_retry'].includes(code) || /Database error/i.test(message)) return issue('AUTH-SERVICE', '账号服务暂时异常，填写的内容已保留。请稍后再试。', true);
-  if (name === 'AuthRetryableFetchError' || name === 'AbortError' || name === 'TimeoutError' || code === 'request_timeout' || /Failed to fetch|Load failed|NetworkError|network request|连接未成功|timed? ?out/i.test(message)) return issue('AUTH-CONNECTION', '暂时连接不到账号服务，填写的内容已保留。请先检查连接，再使用原邮箱重试。', true);
+  if (name === 'AuthRetryableFetchError' || name === 'AbortError' || name === 'TimeoutError' || code === 'request_timeout' || /Failed to fetch|Load failed|NetworkError|network request|连接未成功|timed? ?out/i.test(message)) return issue('AUTH-CONNECTION', '连接中断，填写的内容已保留。请用原邮箱再试一次，系统会重新选择线路。若仍失败，可切换 Wi-Fi 和手机流量后重试。', true);
   if (/LockAcquireTimeout|NavigatorLockAcquireTimeout/.test(name) || /acquir.*lock/i.test(message)) return issue('AUTH-BROWSER-BUSY', '账号连接正被另一页面使用，请关闭其他登录页后重试。', true);
   return issue('AUTH-UNEXPECTED' + (status ? '-' + status : ''), '暂时未能完成，填写的内容已保留。请检查账号连接，并将下方问题编号告知管理员。', true);
 }
@@ -45,7 +45,7 @@ export async function checkAuthConnection(config, fetcher = fetch, timeoutMs = 2
     if (!response.ok) return {ok: false, reference: 'CHECK-HTTP-' + response.status, text: '账号服务有响应，但暂时无法正常使用，请稍后重试。'};
     const settings = await response.json();
     if (settings.disable_signup || settings.external?.email !== true) return {ok: false, reference: 'CHECK-SIGNUP-OFF', text: '已连通账号服务，但邮箱注册暂未开放。'};
-    return {ok: true, reference: 'CHECK-OK', text: settings.mailer_autoconfirm ? '已连通账号服务，邮箱注册已开放。请使用原邮箱继续。' : '已连通账号服务，邮箱注册已开放。注册后请打开邮箱中的验证链接。', elapsedMs: Date.now() - started};
+    return {ok: true, reference: 'CHECK-OK', text: settings.mailer_autoconfirm ? '账号服务已响应，邮箱注册已开放。请用原邮箱继续，登录结果以提交后为准。' : '账号服务已响应，邮箱注册已开放。请继续登录或注册，注册后请打开邮箱中的验证链接。', elapsedMs: Date.now() - started};
   } catch (error) {
     return {ok: false, reference: controller.signal.aborted ? 'CHECK-TIMEOUT' : 'CHECK-CONNECTION', text: '这个页面暂时无法连通账号服务。可切换网络，或从微信右上角“⋯”选择在浏览器中打开后重试。'};
   } finally { clearTimeout(timer); }

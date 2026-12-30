@@ -26,7 +26,7 @@ export function friendly(error) {
   'record_in_trash':'这条记录已删除，请先到回收站恢复。','project_in_trash':'所在项目已删除，请先恢复项目。','already_in_trash':'这条记录已在回收站中，请刷新查看。','not_in_trash':'这条记录已经恢复，请刷新查看。','trash_kind_required':'目前支持删除项目和具体任务。','unknown_action':'当前服务暂不支持这项操作，请刷新或联系负责人。','invalid_transition':'进度已改变，请刷新后查看。','confirmed_decision_required':'先确认相关决定，再安排执行。',
   'separate_receiver_required':'请为成果选择另一位接手人。','source_mismatch':'讨论与当前项目不一致。',
   'already_joined':'已提交申请或已经加入，请刷新查看。','request_conflict':'这次提交内容已改变，请重新打开表单。',
-  'invalid_date':'请填写有效的完成日期。','Failed to fetch':'连接中断，输入仍保留。请检查网络后重试。',
+  'invalid_date':'请填写有效的完成日期。','Failed to fetch':'连接中断，输入仍保留。请再试一次，系统会重新选择线路。',
   'fetch failed':'网络连接未成功，请稍后重试。','PGRST202':'团队服务尚未启用，请联系管理员完成接入。',
   'account_unavailable':'全站账号服务未能加载，请刷新重试。'
  };
