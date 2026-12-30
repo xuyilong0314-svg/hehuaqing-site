@@ -1,5 +1,36 @@
 [
   {
+    "number": 15,
+    "slug": "015-john-d-rockefeller",
+    "date": "2026-12-31",
+    "title": "一桶油，两本账",
+    "person": "约翰·洛克菲勒",
+    "topic": "规模与竞争",
+    "question": "别人的货上了车，你该收钱吗？",
+    "description": "一张运价表，一份每天寄出的运单副本。沿着煤油走一趟，看看铁路省了什么，谁又被挡在了站台外。",
+    "image": "assets/015-john-d-rockefeller/cover.jpg",
+    "sources": [
+      "https://en.wikisource.org/wiki/The_History_of_the_Standard_Oil_Company/Volume_1/Appendix/Number_5",
+      "https://rockarch.org/resources/about-the-rockefellers/john-d-rockefeller-sr/",
+      "https://www.lib.uchicago.edu/ead/pdf/ofcpreshjb-0045-009.pdf#page=97",
+      "https://www.penguinrandomhouse.com/books/26804/titan-by-ron-chernow/",
+      "https://www.gutenberg.org/cache/epub/17090/pg17090-images.html",
+      "https://en.wikisource.org/wiki/The_History_of_the_Standard_Oil_Company/Volume_1/Chapter_2",
+      "https://www.founderspodcast.com/episodes/16-titan-the-life-of-john-d-rockefeller",
+      "https://tile.loc.gov/storage-services/service/ndnp/dlc/batch_dlc_haiti_ver01/data/sn83030214/00175039429/1908112101/0397.pdf#page=1",
+      "https://en.wikisource.org/wiki/The_History_of_the_Standard_Oil_Company/Volume_1/Chapter_3",
+      "https://tile.loc.gov/storage-services/service/ndnp/dlc/batch_dlc_vizsla_ver02/data/sn83045462/00280655879/1907081001/0029.pdf#page=1",
+      "https://www.founderspodcast.com/episodes/248-john-d-rockefeller-titan",
+      "https://www.founderspodcast.com/episodes/148-john-d-rockefeller-autobiography",
+      "https://www.founderspodcast.com/episodes/368-rockefellers-autobiography",
+      "https://www.founderspodcast.com/episodes/254-john-d-rockefeller-the-founding-father-of-the-rockefellers",
+      "https://tile.loc.gov/storage-services/service/ll/usrep/usrep221/usrep221001/usrep221001.pdf#page=1",
+      "https://ideas.repec.org/a/ucp/jlawec/v39y1996i1p1-47.html",
+      "https://digitalcommons.usu.edu/econ_facpubs/575/"
+    ],
+    "public": true
+  },
+  {
     "number": 14,
     "slug": "014-leonardo-da-vinci",
     "date": "2026-12-30",
