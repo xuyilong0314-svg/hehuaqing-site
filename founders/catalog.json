@@ -1,5 +1,36 @@
 [
   {
+    "number": 14,
+    "slug": "014-leonardo-da-vinci",
+    "date": "2026-12-30",
+    "title": "画到哪一天？",
+    "person": "列奥纳多·达·芬奇",
+    "topic": "交付与探索",
+    "question": "客户在等，下一笔还值得画吗？",
+    "description": "巴黎的天使伸出一根手指，伦敦的天使却没有。翻开米兰的契约和收据，看看画室里多出来的日子由谁承担。",
+    "image": "assets/014-leonardo-da-vinci/cover.jpg",
+    "sources": [
+      "https://collections.louvre.fr/ark%3A/53355/cl010062373",
+      "https://www.nationalgallery.org.uk/paintings/leonardo-da-vinci-the-virgin-of-the-rocks",
+      "https://archiviodistatomilano.cultura.gov.it/fileadmin/risorse/Attivita/Pubblicazioni/Annuario/Annuario_2019.pdf",
+      "https://www.metmuseum.org/essays/leonardo-da-vinci-1452-1519",
+      "https://www.simonandschuster.com/books/Leonardo-da-Vinci/Walter-Isaacson/9781501139178",
+      "https://www.uffizi.it/en/artworks/leonardo-adoration-of-the-magi",
+      "https://mostre.museogalileo.it/bibliotecaleonardo/index.php/en/a-world-of-books/leonardo-the-reader-from-the-book-to-the-codex",
+      "https://www.nationalgallery.org.uk/exhibitions/past/leonardo-experience-a-masterpiece/unlocking-leonardo",
+      "https://www.rct.uk/collection/919082/the-aortic-valve",
+      "https://www.cbsnews.com/news/transcript-walter-isaacson-face-the-nation-nov-26-2017/",
+      "https://www.founderspodcast.com/episodes/15-leonardo-da-vinci-the-biography",
+      "https://www.founderspodcast.com/episodes/5-steve-jobs",
+      "https://colossus.com/episode/senra-leonardo-da-vinci-the-biography/",
+      "https://www.press.org/sites/default/files/20171218_isaacson.pdf",
+      "https://www.nationalgallery.org.uk/paintings/giovanni-ambrogio-de-predis-an-angel-in-red-with-a-lute",
+      "https://cenacolovinciano.org/en/museum/the-works/the-last-supper-leonardo-da-vinci-1452-1519/",
+      "https://cenacolovinciano.org/en/museum/backstage/"
+    ],
+    "public": true
+  },
+  {
     "number": 13,
     "slug": "013-mark-zuckerberg",
     "date": "2026-12-26",
