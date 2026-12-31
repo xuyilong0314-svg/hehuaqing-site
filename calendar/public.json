@@ -1,6 +1,28 @@
 {
-  "today": "2026-12-31",
+  "today": "2027-01-01",
   "entries": [
+    {
+      "date": "2027-01-01",
+      "year": "2027",
+      "month": "1",
+      "day": "01",
+      "weekday": "星期五",
+      "lunar": "丙午年十一月廿四",
+      "timeZone": "Asia/Shanghai",
+      "book": "原上寂寞的村庄",
+      "bookId": "yuan-shang-ji-mo-de-cun-zhuang-v5",
+      "chapter": "2014-09-15 · 十步杀一人 千里不留行。",
+      "quote": "我还记得 我总是独自一个人的，我会在楼梯下面玩叠纸牌，然后把它给推倒，从头再来。",
+      "link": "https://www.hehuaqing.com/books/yuan-shang-ji-mo-de-cun-zhuang-v5/days.html#D0112",
+      "topic": "童年",
+      "caption": "新年头一天，忽然想去楼梯下，陪那个小家伙玩一会儿。",
+      "alt": "冬日的窗光落在木楼梯下。穿蓝棉袄的孩子蹲在地上，双手悬在刚刚立住的一对纸牌旁。朝外的牌上有一颗红心，右边几张花背纸牌还散在地上。",
+      "thumb": "/calendar/media/2027-01-01/b801fcb3-863f-4943-999c-da1ceab988ec/thumb.jpg",
+      "share": "/calendar/media/2027-01-01/b801fcb3-863f-4943-999c-da1ceab988ec/share.jpg",
+      "original": "/calendar/media/2027-01-01/b801fcb3-863f-4943-999c-da1ceab988ec/original.png",
+      "hd": "/calendar/media/2027-01-01/b801fcb3-863f-4943-999c-da1ceab988ec/hd.png",
+      "key": "b801fcb3-863f-4943-999c-da1ceab988ec"
+    },
     {
       "date": "2026-12-31",
       "year": "2026",
