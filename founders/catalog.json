@@ -1,5 +1,37 @@
 [
   {
+    "number": 16,
+    "slug": "016-jeff-bezos",
+    "date": "2027-01-01",
+    "title": "新书旁的旧书",
+    "person": "杰夫·贝索斯",
+    "topic": "自营与平台",
+    "question": "旧书能不能摆在自营新书旁？",
+    "description": "采购员还有一箱新书，顾客却在同一页看到一册半价的旧书。沿着一行报价，回到亚马逊当年的争执。",
+    "image": "assets/016-jeff-bezos/cover.jpg",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1018724/000119312506084815/dex991.htm",
+      "https://achievement.org/achiever/jeffrey-p-bezos/",
+      "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "https://press.aboutamazon.com/2001/3/amazon-marketplace-a-winner-for-customers-sellers-and-industry-new-service-grows-over-200-percent-in-first-four-months",
+      "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_22_7777/IP_22_7777_EN.pdf",
+      "https://www.aboutamazon.com/news/policy-news-views/statement-by-jeff-bezos-to-the-u-s-house-committee-on-the-judiciary",
+      "https://www.princeton.edu/news/2010/05/30/2010-baccalaureate-remarks",
+      "https://press.aboutamazon.com/1997/1/amazon-com-expands-its-senior-management-team-with-the-addition-of-five-vice-presidents",
+      "https://lexfridman.com/jeff-bezos-transcript/",
+      "https://www.founderspodcast.com/episodes/17-jeff-bezos-and-the-age-of-amazon",
+      "https://www.hachettebookgroup.com/titles/brad-stone/the-everything-store/9780316239905/",
+      "https://www.founderspodcast.com/episodes/179-jeff-bezos",
+      "https://www.founderspodcast.com/episodes/321-working-with-jeff-bezos",
+      "https://www.founderspodcast.com/episodes/374-rare-jeff-bezos-interview",
+      "https://www.founderspodcast.com/episodes/388-jeff-bezoss-shareholder-letters-all-of-them",
+      "https://www.sec.gov/Archives/edgar/data/1018724/000095014903000355/v87419ore10vk.htm",
+      "https://www.aboutamazon.com/news/company-news/2018-letter-to-shareholders",
+      "https://www.cmu.edu/entertainment-analytics/documents/technology-impact-on-entertainment/internet-exchanges-for-used-books.pdf"
+    ],
+    "public": true
+  },
+  {
     "number": 15,
     "slug": "015-john-d-rockefeller",
     "date": "2026-12-31",
