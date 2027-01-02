@@ -1,5 +1,35 @@
 [
   {
+    "number": 17,
+    "slug": "017-yvon-chouinard",
+    "date": "2027-01-02",
+    "title": "岩缝里的铁钉",
+    "person": "伊冯·乔伊纳德",
+    "topic": "产品转型",
+    "question": "最畅销的铁钉，还要继续卖吗？",
+    "description": "一枚好钉经得起反复敲打，山却经不起。翻到 1972 年的邮购目录，看两个卖铁钉的人怎样劝老顾客放下锤子。",
+    "image": "assets/017-yvon-chouinard/cover.jpg",
+    "sources": [
+      "https://www.patagonia.com/stories/sports/climbing/a-word/story-116598.html",
+      "https://www.patagonia.com/clean-climbing/",
+      "https://www.patagonia.com/company-history/",
+      "https://www.marketinghalloffame.org/inductees-leading-marketers/yvon-chouinard-2015-marketing-hall-of-fame-inductee/",
+      "https://www.newyorker.com/magazine/2016/09/19/patagonias-philosopher-king",
+      "https://www.patagonia.com/media/pdf/patagonia-progress-report-2025.pdf",
+      "https://www.latimes.com/archives/la-xpm-1994-01-28-vw-16503-story.html",
+      "https://www.climateone.org/api/transcript/25903",
+      "https://www.climbaz.com/chouinard72/chouinard.html",
+      "https://www.climateone.org/people/yvon-chouinard",
+      "https://www.founderspodcast.com/episodes/18-let-my-people-go-surfing-the-education-of-a-reluctant-businessman",
+      "https://www.founderspodcast.com/episodes/60-yvon-chouinard-what-weve-learned-from-patagonias-first-40-years",
+      "https://www.founderspodcast.com/episodes/297-yvon-chouinard-patagonia",
+      "https://www.patagonia.com/ownership/",
+      "https://www.patagonia.com/our-footprint/corporate-social-responsibility-history.html",
+      "https://publications.americanalpineclub.org/articles/12197342400"
+    ],
+    "public": true
+  },
+  {
     "number": 16,
     "slug": "016-jeff-bezos",
     "date": "2027-01-01",
